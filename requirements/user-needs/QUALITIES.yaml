@@ -6,348 +6,348 @@ level: r1
 documents: [requirements/user-needs.md]
 requirements:
 - object_key: UN_QUALITIES_1
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: EVIDENCE
   object_text: Sees which objects a figure counts.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_2
-  object_version: '1.1.2'
+  object_version: '1.1.3'
   function: QUALITIES
   feature: EVIDENCE
   object_text: Sees every import or change of data - who, when, what - and the state before it.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted
 - object_key: UN_QUALITIES_3
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: SAFETY
   object_text: Relies on a gap in the trace never being shown as covered.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_4
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: SAFETY
   object_text: Relies on what is unknown being shown as unknown - never as zero, empty or passed.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_5
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: SAFETY
   object_text: Relies on a filter never hiding an object without saying so.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_6
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: SAFETY
   object_text: Relies on being told of every error that occurred while the data was read in.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_7
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: SAFETY
   object_text: Relies on every figure measuring what its label says.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_8
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: SAFETY
   object_text: Relies on data that is out of date never being shown as current.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_9
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: SECURITY
   object_text: Gives access only to authorised people, each known by an identity of their own.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted
 - object_key: UN_QUALITIES_10
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: SECURITY
   object_text: Sees only the data it is allowed to see (for instance, of its own organization).
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted
 - object_key: UN_QUALITIES_11
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: SECURITY
   object_text: Keeps the records and their history for a set period, readable throughout.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted
 - object_key: UN_QUALITIES_12
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: SECURITY
   object_text: Gets the security fixes for the version in use, over a period known in advance.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_13
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: SECURITY
   object_text: Reports a vulnerability, and learns how it is handled.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_14
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: SECURITY
   object_text: Is recorded only for a stated purpose and period, and only those who need it see the
     record.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted
 - object_key: UN_QUALITIES_15
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Runs it where no database server can be reached.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_16
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Keeps several data sets side by side and apart - generated data and data read in,
     each baseline on its own.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_17
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Gets it running without help from those who built it.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_18
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Moves to a new version without losing or changing the data.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_19
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Knows when it is not available, and why.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_20
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Finds the cause of a failure from the log of treporting.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_21
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Knows which features an installation is licensed for, and uses only those.
   priority: 'later'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 4_selfhosted
 - object_key: UN_QUALITIES_22
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Knows the version and the licence of the treporting in use.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_23
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Restores the data after a loss.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_24
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Brings together what is kept in different places (for instance, DOORS, git, SVN or
     codebeamer).
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_25
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Maps the attributes and values of a customer's system without changing the core.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_26
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Checks a configuration against the data of the system before it is used.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_27
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Keeps the configurations and catalogues of each customer apart from the others and
     from the product.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_28
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: OPERATE
   object_text: Sets up the levels and the chain of the process the customer uses.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_29
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: USE
   object_text: Understands what to do on a first look, without being told.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_30
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: USE
   object_text: Reads the same data in the vocabulary of the development process in use.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_31
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: USE
   object_text: Knows whether the data shown is complete or still loading.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_32
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: USE
   object_text: Knows which data set a view answers from.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_33
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: USE
   object_text: Grasps the state of thousands of requirements, tests and results at a glance, and
     finds where to look closer.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_34
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   function: QUALITIES
   feature: USE
   object_text: Asks an assistant about the data in plain words, and gets the figures a view shows,
     with the view and the filters that show the same.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
