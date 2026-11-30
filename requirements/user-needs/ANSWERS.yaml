@@ -1,0 +1,418 @@
+# User needs of the function ANSWERS (r1), prefix UN_ANSWERS. What explains them is in ../user-needs.md.
+# Format: formats.md of specs-and-deploy-process
+schema: schemas/user-needs.schema.json
+type: requirements
+level: r1
+documents: [requirements/user-needs.md]
+requirements:
+- object_key: UN_ANSWERS_1
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: STATUS
+  object_text: Sees how far each requirement has got along the chain of the process in use, in a
+    baseline.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_2
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: STATUS
+  object_text: 'Sees what is still open in a baseline: no lower requirement, no code, no test, no
+    passed result.'
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_3
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: STATUS
+  object_text: Sees where the chain from requirement to test result breaks.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_4
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: STATUS
+  object_text: Compares how far it has got, and what is open, between two baselines.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_5
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: STATUS
+  object_text: Sees how fast the open work gets done (for instance, to judge whether the date of a
+    baseline holds).
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_6
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: STATUS
+  object_text: Sees where the open work of a baseline lies (for instance, to assign resources where
+    they are needed).
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_7
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: STATUS
+  object_text: Sees the state of the requirements and the tests of each level, by their status.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_8
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: STATUS
+  object_text: 'Sees what got worse since the last baseline: a test that failed after it passed, a
+    link that broke.'
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_9
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: STATUS
+  object_text: Sees what follows a changed requirement and was not looked at again.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_10
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: TRACE
+  object_text: Follows the trace down from the user need, across all levels, to the test result.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_11
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: TRACE
+  object_text: Sees what verifies a requirement (for instance, a test or a review).
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_12
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: TRACE
+  object_text: Knows from which requirements, up to the user need, a test is derived.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_13
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: TRACE
+  object_text: Sees whether a requirement is already verified on another level.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_14
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: TRACE
+  object_text: Shows that every hazard and threat is controlled by a measure, down to a test result.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_15
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: TRACE
+  object_text: Relies on a safety class being carried down the trace without gaps.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_16
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: TRACE
+  object_text: Sees which code implements a requirement.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_17
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: TRACE
+  object_text: Relies on function, feature, priority, platform and launch being carried down the trace
+    without gaps.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_18
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: COMPLIANCE
+  object_text: Sees which work products were reviewed (for instance, requirements, documents or
+    code), against which criteria, with which result.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_19
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: COMPLIANCE
+  object_text: Sees which findings of a baseline were evaluated, by whom and where.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_20
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: COMPLIANCE
+  object_text: Follows a finding of a review to its end - the change it caused, and the review that
+    found it resolved.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_21
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: COMPLIANCE
+  object_text: Sees which clauses of the standards in use are met by a requirement, and which are
+    not.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_22
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: COMPLIANCE
+  object_text: Sees who approved what, and whether a review came first.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_23
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: CONFIG
+  object_text: Knows which work products, at which revision, belong to which baseline.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_24
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: CONFIG
+  object_text: Knows where each work product is kept (for instance, DOORS or git).
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_25
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: CONFIG
+  object_text: Sees what changed from one baseline to the next.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_26
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: CONFIG
+  object_text: Sees how a project is split into its parts (for instance, subsystems, components or
+    units).
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_27
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: CONFIG
+  object_text: Sees the baselines of a project over time.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_28
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: CONFIG
+  object_text: Sees the history of a requirement across baselines.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_29
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: SCOPE
+  object_text: Narrows the data to organization and projects (where).
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_30
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: SCOPE
+  object_text: Narrows the data to baselines for releases and libraries (when).
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_31
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: SCOPE
+  object_text: Narrows the data to functions, features, priorities and safety class (what).
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_32
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: SCOPE
+  object_text: Groups the data by feature.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_33
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: SCOPE
+  object_text: Sees at all times what the data are narrowed to.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_34
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: SCOPE
+  object_text: Narrows the data to platforms, launches and streams (which).
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_35
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: SHARE
+  object_text: Hands a report on to people who do not use the system.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_36
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: SHARE
+  object_text: Shares a view, with the same narrowing, with someone who uses the system.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_37
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: SHARE
+  object_text: Takes the data into another tool (for instance, a spreadsheet).
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_38
+  object_version: '1.1.2'
+  function: ANSWERS
+  feature: SHARE
+  object_text: Knows who made a report, when, from which data, with which version of treporting and
+    with which parameters.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 3_selfhosted
+- object_key: UN_ANSWERS_39
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: SHARE
+  object_text: Gets complete copies of the records, readable by people and by machines.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_40
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: SHARE
+  object_text: Gets the same report from the same data and the same version of treporting.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo

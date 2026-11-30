@@ -5,7 +5,8 @@ itself. The document is written for everyone, above all for whoever derives the 
 requirements (r2) from them.
 
 The needs themselves - ids `UN_<function>_n` - are in [user-needs/](user-needs/), one file per
-function, `user-needs/<function>.yaml`, in the format of [formats.md](https://github.com/treporting/specs-and-deploy-process/blob/main/formats.md); the field `function` of a need names its class.
+function, `user-needs/<function>.yaml`, in the format of [formats.md](https://github.com/treporting/specs-and-deploy-process/blob/main/formats.md); the field `function` of a need names its kind, the field
+`feature` its class.
 
 ## Classes
 
@@ -21,26 +22,26 @@ roles, and the roles were those of one kind of organization. Grouping by activit
 differ from organization to organization as well.
 
 Two kinds of class: what treporting answers about the data of a customer, and what treporting
-itself has to be - the qualities of the product, after ISO/IEC 25010.
+itself has to be - the qualities of the product, after ISO/IEC 25010. The kind is the field
+`function` of a need, the class its field `feature`.
 
-**Table classes** - each class, the field `function` of its needs, and the question they answer
+**Table classes** - each kind and its classes, and the question their needs answer
 
-| Class | Question |
-|---|---|
-| *What treporting answers* | |
-| STATUS | How far has it got, what is open? |
-| TRACE | What is linked to what? |
-| COMPLIANCE | Was it done as the standard and the process demand? |
-| CONFIG | What belongs to which baseline, what changed? |
-| SCOPE | How are the data narrowed? |
-| SHARE | How does a result reach others? |
-| *What treporting has to be* | |
-| EVIDENCE | Where does a figure come from, and can it be repeated? |
-| SAFETY | Does what is shown never mislead? |
-| SECURITY | Are the data and the access protected? |
-| OPERATE | Does treporting run, and can it be maintained? |
-| SETUP | Does it fit the systems of a customer? |
-| USE | Is it understood without being told? |
+| Function | Feature | Question |
+|---|---|---|
+| ANSWERS - what treporting answers | STATUS | How far has it got, what is open? |
+| | TRACE | What is linked to what? |
+| | COMPLIANCE | Was it done as the standard and the process demand? |
+| | CONFIG | What belongs to which baseline, what changed? |
+| | SCOPE | How are the data narrowed? |
+| | SHARE | How does a result reach others? |
+| QUALITIES - what treporting has to be | EVIDENCE | Where does a figure come from, and can it be repeated? |
+| | SAFETY | Does what is shown never mislead? |
+| | SECURITY | Are the data and the access protected? |
+| | OPERATE | Does treporting run, can it be maintained, and does it fit the systems of a customer? |
+| | USE | Is it understood without being told? |
+
+OPERATE holds the needs of the class SETUP of version 10.1.1 of this document.
 
 Each user need is in one class. A need names no role: it says what is needed, not who needs it.
 
@@ -57,21 +58,21 @@ analysis, its threats share level h1 with the hazards (`safety/hazard-and-risk-a
 ## Terms
 
 - **record**: in the user needs, what treporting keeps as evidence - the data read in, their history, and who did
-  what and when. A record can name a person; what it keeps of a person is what UN_SECURITY_6
-  limits. The log that treporting writes while it runs is not a record (UN_OPERATE_6).
+  what and when. A record can name a person; what it keeps of a person is what UN_QUALITIES_14
+  limits. The log that treporting writes while it runs is not a record (UN_QUALITIES_20).
 - **finding**: something found wrong in a work product, such as a requirement, a test or code. Someone
   evaluates it: they decide whether it is a defect and what is to be done. The evaluation is written
   down somewhere. There are three kinds:
   - **of the customer**: made in the customer's process, by a review, an assessment or a tool such as a
     static analysis. It is kept in the customer's tools. treporting shows it and its evaluation, but
-    makes and evaluates none (UN_COMPLIANCE_2, UN_COMPLIANCE_3).
+    makes and evaluates none (UN_ANSWERS_19, UN_ANSWERS_20).
   - **of treporting**: treporting finds it in the data of the customer, for instance a rule of
-    plausibility that does not hold (UN_SAFETY_1).
+    plausibility that does not hold (UN_QUALITIES_3).
   - **of our own process**: a review of treporting finds it. It is not meant in the user needs.
 - **report**: a document made of views of the data, to be read without the system. There are three
   kinds:
   - **of treporting**: treporting makes it of the views chosen, from the data of the customer
-    (UN_SHARE_1, UN_SHARE_4, UN_SHARE_6).
+    (UN_ANSWERS_35, UN_ANSWERS_38, UN_ANSWERS_40).
   - **of the customer**: made in the customer's own process or tools. It is not meant in the user
     needs.
   - **of our own process**: made by our tools about treporting, such as a test report. It is not
@@ -86,7 +87,7 @@ analysis, its threats share level h1 with the hazards (`safety/hazard-and-risk-a
 
   For example, SR_11 is verified by test but has no test case: the trace has a gap at SR_11. The
   opposite of a gap is covered.
-- **maturity**: how far a requirement has got along the chain of the process in use (UN_STATUS_1).
+- **maturity**: how far a requirement has got along the chain of the process in use (UN_ANSWERS_1).
   The chain is the row of headers of the trace, such as SYS.2, SWE.1, SWE.3, SWE.4 TC and SWE.4 TR.
   A requirement reaches a step where it has an object under that header; a test result only where
   it passed. How the steps are counted is decided below the two tables.
@@ -108,7 +109,7 @@ analysis, its threats share level h1 with the hazards (`safety/hazard-and-risk-a
 | | Option | SYS_6 | What is lost |
 |---|---|---|---|
 | C1 | the weakest branch: a step counts only where every branch reaches it (SYS_48) | 67 % | nothing is hidden; one late branch holds the requirement back |
-| C2 | the strongest branch | 100 % | the gap at SR_13 is shown as covered (UN_SAFETY_1) |
+| C2 | the strongest branch | 100 % | the gap at SR_13 is shown as covered (UN_QUALITIES_3) |
 | C3 | the average of the branches | 83 % | the gap at SR_13 is hidden in the mean |
 
 **Decision**: B and C1. A step counts only up to the first gap of the row, and only where every
@@ -116,11 +117,11 @@ branch below the requirement reaches it. The rule is fixed; no user can choose a
 
 **Why**:
 
-- UN_STATUS_1 asks how far a requirement has got along the chain; only what stands without a gap
+- UN_ANSWERS_1 asks how far a requirement has got along the chain; only what stands without a gap
   has got that far
 - under A, a passed test result counts where something below it is missing: the figure does not
-  measure what its label says (UN_SAFETY_5)
-- C1 hides no branch; C2 shows a gap as covered (UN_SAFETY_1), C3 hides it in the mean
+  measure what its label says (UN_QUALITIES_7)
+- C1 hides no branch; C2 shows a gap as covered (UN_QUALITIES_3), C3 hides it in the mean
 - a rule each user could choose would give the same figure a different meaning per project, and
   figures of two projects or two releases could no longer be compared
 
@@ -144,3 +145,4 @@ branch below the requirement reaches it. The rule is fixed; no user can choose a
 | 8.1.1 | 2026-11-13 | specs-and-deploy is named specs-and-deploy-process | specs-and-deploy-process#641 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 9.1.1 | 2026-11-17 | The needs in one file per function | #18 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 10.1.1 | 2026-11-17 | Keys without a leading zero | specs-and-deploy-process#679 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 11.1.1 | 2026-11-30 | Two functions, ANSWERS and QUALITIES, and the classes as their features; SETUP in OPERATE; new keys | #102 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
