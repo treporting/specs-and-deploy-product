@@ -73,7 +73,7 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 | Meaning | when and by whom an object was created in its source system, and when and by whom it was last modified there |
 | Value | a time with its zone; the name of a person as the source system gives it |
 | Comes from | the source system, as it records it - DOORS, for instance, keeps *Created On*, *Created By*, *Last Modified On*, *Last Modified By*; for a file in GIT the commit gives them |
-| Note | not the time of the import: that is in the import record. The names are personal data, kept only for the purposes set (UN_SECURITY_6, SYS_44) |
+| Note | not the time of the import: that is in the import record. The names are personal data, kept only for the purposes set (UN_QUALITIES_14, SYS_44) |
 | Used by | REG_FDADI_1, data attributable to whom it comes from; SYS_16, what changed between two baselines |
 | Prototype | new - REG_FDADI_1: data attributable to whom it comes from |
 
@@ -447,3 +447,4 @@ the generator is taken over.
 | 8.1.1 | 2026-11-17 | Keys without a leading zero | specs-and-deploy-process#679 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 9.1.1 | 2026-11-18 | created_at, created_by, modified_at, modified_by: the reason UN_SECURITY_6, for the deleted UN_ALL_4 | #21 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 10.1.1 | 2026-11-21 | Source system, not source | #33 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 11.1.1 | 2026-11-30 | The key of the user need: UN_QUALITIES_14 | #102 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

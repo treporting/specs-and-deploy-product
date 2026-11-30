@@ -13,8 +13,8 @@ documents:
 - name: requirements/user-needs.md
   type: explanation
   level: r1
-  object_version: '10.1.1'
-  object_hash: 'af2031d'
+  object_version: '11.1.1'
+  object_hash: 'dad9d0d'
   status: approved
   verification_method: [review]
 - name: requirements/system-requirements.md
@@ -34,8 +34,8 @@ documents:
 - name: architecture/attributes.md
   type: explanation
   level: r3
-  object_version: '10.1.1'
-  object_hash: 'f03d011'
+  object_version: '11.1.1'
+  object_hash: 'f80f2b8'
   status: approved
   verification_method: [review]
 - name: safety/hazard-and-risk-analysis.md
