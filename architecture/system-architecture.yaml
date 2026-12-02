@@ -635,7 +635,7 @@ requirements:
   component: extractor-system
   object_text: 'known content: hand every fault of a data set of known content as the system holds
     it, unrepaired'
-  source_ids: [SYS_27@1.1.1]
+  source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
   status: draft
@@ -706,7 +706,7 @@ requirements:
   interface: information
   object_text: 'known content: hand every fault of a data set of known content as the files hold it,
     unrepaired'
-  source_ids: [SYS_27@1.1.1]
+  source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
   status: draft
@@ -895,7 +895,7 @@ requirements:
   interface: import
   object_text: 'known content: hand every fault of a data set of known content as the items hold it,
     unrepaired'
-  source_ids: [SYS_27@1.1.1]
+  source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
   status: draft
@@ -1117,12 +1117,12 @@ requirements:
   object_version: '1.1.1'
   component: trace/generator
   interface: generated data
-  object_text: 'known content: generate a data set of known content with every fault built in - a
+  object_text: 'known content: generate a data set of known content with every fault built in, e.g. a
     missing object, a missing link, an unknown value, a spelling that differs'
-  source_ids: [SYS_27@1.1.1]
+  source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_130
   object_version: '1.1.1'
@@ -1651,7 +1651,7 @@ requirements:
   interface: REST API
   object_text: 'known content: answer every fault built into a data set of known content as the
     trace shows it'
-  source_ids: [SYS_27@1.1.1]
+  source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
   status: draft
@@ -2306,7 +2306,7 @@ requirements:
   component: trace/viewer
   object_text: 'known content: show every fault of a data set of known content where the trace shows
     it'
-  source_ids: [SYS_27@1.1.1]
+  source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
   status: draft
@@ -2776,10 +2776,10 @@ requirements:
   interface: generated data
   object_text: 'generated data written: write a tree of generated data whole into a data set of the
     mode database or file, so that it answers the same as the same tree in memory'
-  source_ids: [SYS_20@1.2.1, SYS_27@1.1.1]
+  source_ids: [SYS_20@1.2.1, SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 elements:
 - object_key: ARC_1
