@@ -290,14 +290,14 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_27
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   feature: Integrity
   object_text: report, in every release, every fault built into a data set of known content, e.g. a
     missing object, a missing link, an unknown value, a spelling that differs
   source_ids: [REG_ISO26262-8_1@1.1.1, REG_IEC61508-3_1@1.1.1, REG_DO178C_1@1.1.1, REG_DO330_1@1.1.1, REG_ISO13485_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_28
