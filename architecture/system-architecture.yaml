@@ -638,7 +638,7 @@ requirements:
   source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_84
   object_version: '1.1.1'
@@ -709,7 +709,7 @@ requirements:
   source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_91
   object_version: '1.1.1'
@@ -898,7 +898,7 @@ requirements:
   source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_109
   object_version: '1.1.1'
@@ -1114,7 +1114,7 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_129
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/generator
   interface: generated data
   object_text: 'known content: generate a data set of known content with every fault built in, e.g. a
@@ -1122,7 +1122,7 @@ requirements:
   source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_130
   object_version: '1.1.1'
@@ -1654,7 +1654,7 @@ requirements:
   source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_180
   object_version: '1.1.1'
@@ -2309,7 +2309,7 @@ requirements:
   source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_244
   object_version: '1.1.1'
@@ -2771,7 +2771,7 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_293
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: trace/storage
   interface: generated data
   object_text: 'generated data written: write a tree of generated data whole into a data set of the
@@ -2779,7 +2779,7 @@ requirements:
   source_ids: [SYS_20@1.2.1, SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 elements:
 - object_key: ARC_1
