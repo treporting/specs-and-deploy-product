@@ -28,8 +28,8 @@ documents:
   type: explanation
   level: r3
   object_version: '28.1.1'
-  object_hash: '185b827'
-  status: draft
+  object_hash: '085b6cb'
+  status: approved
   verification_method: [review]
 - name: architecture/attributes.md
   type: explanation
