@@ -1115,7 +1115,8 @@ requirements:
   verification_method: [test]
 - object_key: ARC_129
   object_version: '1.1.1'
-  component: trace/storage
+  component: trace/generator
+  interface: generated data
   object_text: 'known content: generate a data set of known content with every fault built in - a
     missing object, a missing link, an unknown value, a spelling that differs'
   source_ids: [SYS_27@1.1.1]
@@ -2769,6 +2770,17 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: ARC_293
+  object_version: '1.1.1'
+  component: trace/storage
+  interface: generated data
+  object_text: 'generated data written: write a tree of generated data whole into a data set of the
+    mode database or file, so that it answers the same as the same tree in memory'
+  source_ids: [SYS_20@1.2.1, SYS_27@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
 elements:
 - object_key: ARC_1
   object_version: '1.4.1'
@@ -2795,12 +2807,11 @@ elements:
   kind: subsystem
   repo: trace/storage
   object_text: 'the model, the data sets and the `StorageSource` interface over them - a database branch, generated
-    data or a data file; the generator of data of known content; the import, the same for every system:
-    counts what was stored, fingerprints it, stores every value as it is handed, sets the state and
-    keeps the import record; the audit trail'
+    data or a data file; the import, the same for every system: counts what was stored, fingerprints it,
+    stores every value as it is handed, sets the state and keeps the import record; the audit trail'
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [analysis]
 - object_key: ARC_4
   object_version: '1.5.1'
@@ -2845,6 +2856,16 @@ elements:
   priority: 'medium'
   safety: ''
   status: approved
+  verification_method: [analysis]
+- object_key: ARC_291
+  object_version: '1.1.1'
+  kind: subsystem
+  repo: trace/generator
+  object_text: 'generates a data set of known content in one of three sizes - tiny, small, medium -
+    with every fault built in; the same size gives the same data'
+  priority: 'medium'
+  safety: ''
+  status: draft
   verification_method: [analysis]
 - object_key: ARC_11
   object_version: '1.3.1'
@@ -2952,6 +2973,17 @@ elements:
   priority: 'medium'
   safety: ''
   status: approved
+  verification_method: [analysis]
+- object_key: ARC_292
+  object_version: '1.1.1'
+  kind: interface
+  object_text: generated data
+  between: generator → storage
+  contract: 'one complete tree of the model (attributes.md), objects and links, carrying the sizes it
+    was generated with'
+  priority: 'medium'
+  safety: ''
+  status: draft
   verification_method: [analysis]
 - object_key: ARC_21
   object_version: '1.6.1'
