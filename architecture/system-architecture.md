@@ -22,6 +22,7 @@ flowchart LR
     rep[reporter-trace]
     view[viewer-trace]
     mcp[mcp-trace]
+    gen[generator-trace]
   end
 
   files -- ARC_14 --> exsys
@@ -40,6 +41,7 @@ flowchart LR
   mcp -- ARC_52 --> assistant
   idp -- ARC_17 --> rep
   rep -- ARC_18 --> stor
+  gen -- ARC_292 --> stor
 ```
 
 **Table subsystems** - the subsystems and their ids
@@ -53,6 +55,7 @@ flowchart LR
 | extractor-content | ARC_5 |
 | extractor-SYSTEM | ARC_6 |
 | mcp-trace | ARC_51 |
+| generator-trace | ARC_291 |
 
 There are two kinds of system:
 
@@ -248,6 +251,14 @@ An answer carries at most as many rows as the assistant names, 100 where it name
 how many rows it left out (ARC_54).
 The server answers from the one organization it is started with and never asks the assistant
 for it (ARC_55).
+
+### ARC_292 generated data (generator-trace → storage-trace)
+
+The generator hands the storage one complete tree of the model of ARC_21, objects and links, with
+every fault of known content built in (ARC_129). The tree carries the sizes it was generated with,
+so a test asks the data it looks at how many of something to expect. The same size gives the same
+data. The storage answers from the tree in memory (ARC_26), and writes it whole into a data set of
+the mode database or file, so that these answer the same (ARC_293).
 
 ## Rationale
 
@@ -476,3 +487,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 25.1.1 | 2026-11-23 | ARC_20: the storage takes nothing from the configuration any more | #89 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 26.1.1 | 2026-11-23 | ARC_12: the trace, the states, their counting and the maturity are the storage's | #92 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 27.1.1 | 2026-11-23 | The breakdown of a system requirement per subsystem with component and interface; ARC_12, ARC_13: logical; Allocation | #95 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 28.1.1 | 2026-12-02 | The generator as a subsystem of its own: generator-trace, ARC_291, with the interface ARC_292 to the storage | #106 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
