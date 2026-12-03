@@ -326,8 +326,8 @@ reviewed and approved the way a requirement is.
 | | |
 |---|---|
 | Meaning | what the requirements it implements carry, all of them together: feature and function added, priority and safety the higher one, launched wherever any of them is |
-| Comes from | derived - always from the requirements; code has none of its own, so there is no original |
-| Prototype | renamed - from `feature`, `function`, `safety`, as for a test case; changed - the prototype also writes the original `priority` |
+| Comes from | derived - always from the requirements; code has none of its own, so the originals stay empty |
+| Prototype | same in the model; its generator writes the original `priority` from `mpriority` - see the deviations of the generator |
 
 ### component
 
@@ -505,7 +505,6 @@ Prototype: same - the type `Header`.
 | ReviewCriteria, ReviewResult, the link `reviewedBy` | new | the review of every requirement before it is approved |
 | `feature`, `function`, `safety` of a test case | renamed to `mfeature`, `mfunction`, `msafety`, with no original | they are always derived from the requirement; the name says so |
 | `feature`, `function`, `safety` of a test result | renamed to `mfeature`, `mfunction`, `msafety`, with no original | always derived from the test case |
-| `feature`, `function`, `safety`, `priority` of code | renamed to `mfeature`, `mfunction`, `msafety`, `mpriority`, with no original | always derived from the requirements it implements |
 | `priority` of a test result | changed: no original, `mpriority` only | a run cannot be prioritized of its own |
 | `component` of a test result | new, derived from the test case | the tests per component |
 | `safety` of a measure (h2) | changed: `msafety` only, from its hazard | a measure has no class of its own |
@@ -524,6 +523,7 @@ the generator is taken over.
 | `status` of a test result | writes `mstatus` only, the original stays empty | the original as a source system would write it - `pass`, `fail`, `skip` - and `mstatus` mapped from it |
 | `priority`, `status`, `platform_launch` of a hazard or measure | writes the originals from the mapped values (`settleHazard`) | the original as a source writes it, or empty |
 | `status` of a clause | takes `mstatus` from the first requirement that addresses it, and writes the original from it | its own original, `mstatus` mapped from it |
+| `priority` of code | writes the original from `mpriority`: `Priority = high` | the original empty |
 
 ## Open
 
