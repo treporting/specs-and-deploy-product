@@ -309,8 +309,8 @@ reviewed and approved the way a requirement is.
 
 | | |
 |---|---|
-| Meaning | the change against the library before: `mstatus` is `new`, `changed` or `unchanged`; code has no state of review of its own |
-| Comes from | derived - `mstatus` first, by the extractor; the original is written from it, `Status = changed`, and holds nothing else |
+| Original | empty - code has no status of its own |
+| Variants | `mstatus` - derived: the change against the library before, `new`, `changed` or `unchanged` |
 | Prototype | same |
 
 ### digest
