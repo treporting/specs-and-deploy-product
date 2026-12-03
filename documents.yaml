@@ -28,15 +28,15 @@ documents:
   type: explanation
   level: r3
   object_version: '31.1.1'
-  object_hash: '0edb709'
-  status: draft
+  object_hash: '6ebb4c7'
+  status: approved
   verification_method: [review]
 - name: architecture/attributes.md
   type: explanation
   level: r3
   object_version: '14.1.1'
-  object_hash: '6f180cb'
-  status: draft
+  object_hash: '6149028'
+  status: approved
   verification_method: [review]
 - name: safety/hazard-and-risk-analysis.md
   type: explanation
