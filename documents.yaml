@@ -27,9 +27,9 @@ documents:
 - name: architecture/system-architecture.md
   type: explanation
   level: r3
-  object_version: '29.1.1'
+  object_version: '30.1.1'
   object_hash: 'ecd9913'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: architecture/attributes.md
   type: explanation

@@ -115,8 +115,8 @@ Each interface between two subsystems, with what passes over it. Its requirement
 
 The viewer and the MCP server ask the reporter over a REST API. The technical form is [rest-api.json](rest-api.json), in OpenAPI;
 this section says what goes across it. Every request names its scope (ARC_29) and may name the
-process reference model (ARC_30); a request that names no release is answered from the newest
-release and the newest library it delivered (ARC_56). The routes on the trace and the states narrow the rows (ARC_31),
+process reference model (ARC_30); PUT /configuration with release `*` answers with the newest
+release, and library `*` names the newest library each lproject delivered in it (ARC_56). The routes on the trace and the states narrow the rows (ARC_31),
 by level (ARC_32) and, on the code, by component and unit (ARC_33). Every answer comes as JSON or
 CSV (ARC_36); a request that cannot be answered is refused with the reason (ARC_37).
 
@@ -489,3 +489,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 27.1.1 | 2026-11-23 | The breakdown of a system requirement per subsystem with component and interface; ARC_12, ARC_13: logical; Allocation | #95 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 28.1.1 | 2026-12-02 | The generator as a subsystem of its own: generator-trace, ARC_291, with the interface ARC_292 to the storage | #106 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 29.1.1 | 2026-12-03 | ARC_11: the REST API in rest-api.json | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 30.1.1 | 2026-12-03 | ARC_56: the newest release for PUT /configuration only | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
