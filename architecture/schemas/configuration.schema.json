@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/treporting/specs-and-deploy-product/architecture/schemas/configuration.schema.json",
+  "title": "The import of one rproject: what its repositories do not say themselves",
+  "description": "One file per rproject, in YAML, set by the user and read by every run of an import (ARC_20). The order of every list and of releases is the order in time or in the head.",
+  "type": "object",
+  "required": [
+    "organization",
+    "rproject",
+    "releases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "organization": {
+      "type": "string",
+      "minLength": 1,
+      "description": "the organization the rproject belongs to"
+    },
+    "rproject": {
+      "type": "object",
+      "required": [
+        "name",
+        "repositories"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "the name of the rproject"
+        },
+        "repositories": {
+          "type": "array",
+          "minItems": 1,
+          "description": "the repositories of the rproject, each name once",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "head"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "the name of the repository"
+              },
+              "head": {
+                "$ref": "#/$defs/head"
+              }
+            }
+          }
+        }
+      }
+    },
+    "lproject": {
+      "type": "array",
+      "description": "the lprojects of the rproject, each name once",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "repository",
+          "head"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "the name of the lproject"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "description": "the repository the lproject is in; no repository of the rproject"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "the folder of the repository the lproject is in; required where a repository holds several lprojects, each with a folder of its own; left out, the lproject is the whole repository"
+          },
+          "head": {
+            "$ref": "#/$defs/head"
+          }
+        }
+      }
+    },
+    "releases": {
+      "type": "object",
+      "description": "the releases in the order in time, each with the libraries it delivers per lproject, e.g. T046: {tools: [T046.0, T046.1]}; a release that delivers no library has no value. A library is delivered into one release only.",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "description": "per lproject, by its name, the libraries in the order in time",
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "description": "a library: a tag of the lproject"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "head": {
+      "type": "array",
+      "minItems": 1,
+      "description": "the columns the repository or lproject holds, in their order; the head of the rproject is the heads one after another, the rproject's first. A column named again in a later head says the same in every field. attributes.md, section Head.",
+      "items": {
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "description": "the key of the level, e.g. r5, r5tc, sc1: the place of the column in the V; once per head"
+          },
+          "name": {
+            "type": "string",
+            "description": "what the project calls the column, e.g. SWE.4 TC"
+          },
+          "prefix": {
+            "type": "string",
+            "description": "the abbreviation of the work product at this level, e.g. LH; left out where there is none"
+          },
+          "views": {
+            "type": "string",
+            "pattern": "^(sys|swe|risk|norm)(,(sys|swe|risk|norm))*$",
+            "description": "the views the column stands in, comma-separated, e.g. sys,swe; left out, the view of its key"
+          },
+          "level": {
+            "type": "string",
+            "minLength": 1,
+            "description": "what the files call the level, where it is another than the key, e.g. rules for r1"
+          },
+          "verification_method": {
+            "type": "boolean",
+            "default": true,
+            "description": "false where the requirements of the column are not verified, and then none of them misses a test"
+          }
+        }
+      }
+    }
+  }
+}

@@ -2959,10 +2959,11 @@ elements:
   kind: interface
   object_text: configuration
   between: customer → extractor-SYSTEM, extractor-content, converter
-  contract: the mapping of attributes and of values; where a file, one per customer
+  contract: 'the mapping of attributes and of values, where a file one per customer; the import of an
+    rproject, one file per rproject: architecture/schemas/configuration.schema.json'
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [analysis]
 - object_key: ARC_52
   object_version: '1.5.1'
