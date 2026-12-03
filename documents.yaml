@@ -21,8 +21,8 @@ documents:
   type: explanation
   level: r2
   object_version: '11.1.1'
-  object_hash: 'fa66932'
-  status: draft
+  object_hash: 'e82467b'
+  status: approved
   verification_method: [review]
 - name: architecture/system-architecture.md
   type: explanation
