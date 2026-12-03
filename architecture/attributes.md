@@ -475,7 +475,7 @@ category, by the configuration, and needs no attribute of its own.
 
 The columns of the trace of one rproject, in their order: the head of
 [user-needs.md](../requirements/user-needs.md), section Terms. The head is the same for every release of the rproject, so two
-releases can be compared. It is set with the configuration, not read from the repositories, and
+releases can be compared. It is set with the configuration ([configuration.schema.json](schemas/configuration.schema.json)), not read from the repositories, and
 the reporter hands it with the configuration. It is no object of a source system, so it has none
 of the four attributes of creation and modification.
 
@@ -486,7 +486,7 @@ of the four attributes of creation and modification.
 | key | the key of the level, such as `r5`, `r5tc`, `sc1`: the place of the column in the V | configuration |
 | name | what the project calls the column, such as `SWE.4 TC` | configuration |
 | prefix | the abbreviation of the work product at this level, such as `LH`; empty where there is none | configuration |
-| views | the views the column stands in: `sys`, `swe` or `sys,swe` | configuration |
+| views | the views the column stands in: `sys`, `swe`, `risk` or `norm`, or several, such as `sys,swe` | configuration; left out, the view of its key |
 | verification_method | `false` where the requirements of the column are not verified, and then none of them misses a test; `true` otherwise | configuration |
 | kind | what the column holds: `requirement`, `implementation`, `testcase`, `testprocedure`, `testresult`, `hazard` or `normative` | derived from the key, never stored |
 | verifies | the requirement column a test column verifies: `r3tc` verifies `r3` | derived from the key, never stored |
@@ -528,3 +528,4 @@ Prototype: same - the type `Header`.
 | 10.1.1 | 2026-11-21 | Source system, not source | #33 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 11.1.1 | 2026-11-30 | The key of the user need: UN_QUALITIES_14 | #102 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 12.1.1 | 2026-12-03 | Test with test case and test procedure; Code; Head; the deviations of the m-attributes and of the generator gone, as the prototype keeps them now | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 13.1.1 | 2026-12-03 | views of a column set in the configuration, `risk` and `norm` among them | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

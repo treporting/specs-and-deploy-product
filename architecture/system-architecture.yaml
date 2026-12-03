@@ -2955,11 +2955,12 @@ elements:
   status: draft
   verification_method: [analysis]
 - object_key: ARC_20
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   kind: interface
   object_text: configuration
   between: customer → extractor-SYSTEM, extractor-content, converter
-  contract: the mapping of attributes and of values; where a file, one per customer
+  contract: 'the mapping of attributes and of values, where a file one per customer; the import of an
+    rproject, one file per rproject: architecture/schemas/configuration.schema.json'
   priority: 'medium'
   safety: ''
   status: approved
