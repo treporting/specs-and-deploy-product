@@ -258,7 +258,7 @@ that carries test cases out: its verdict, in a stream.
 | Meaning | the verdict of the run |
 | Comes from | the source system as it writes it - for a test in Go, `pass`, `fail` or `skip` of `go test -json` |
 | Variants | `mstatus` - mapped: `passed`, `failed`, `skipped`; only `passed` counts as reached in the maturity (SYS_47) |
-| Prototype | same in the model; its generator leaves the original empty - see the deviations of the generator |
+| Prototype | same |
 
 ### mfeature, mfunction, msafety, mpriority
 
@@ -425,7 +425,7 @@ A clause of a standard or a law (n1). The module is the standard, the object the
 | Meaning | the state of the clause in its source system - applicable, tailored |
 | Comes from | author - its own, not derived from the requirements that address it |
 | Variants | `mstatus` - mapped from the original; `cstatus` - computed by the reporter where needed: open, addressed or verified, from the requirements that address the clause and their results |
-| Prototype | changed - the prototype takes `mstatus` from the first requirement that addresses the clause |
+| Prototype | same for the original and `mstatus`; `cstatus` new - the prototype does not compute it |
 
 ### applies_to, not_realized
 
@@ -504,18 +504,8 @@ Prototype: same - the type `Header`.
 | `prefix` of a document | renamed to `module_prefix` | the same thing as on its objects |
 | ReviewCriteria, ReviewResult, the link `reviewedBy` | new | the review of every requirement before it is approved |
 | `component` of a test result | new, derived from the test case | the tests per component |
-| `status` of a clause | changed: its own original, `mstatus` mapped from it - not taken from below; `cstatus` computed where needed | the compliance state is computed, not kept |
+| `cstatus` of a clause | new: computed where needed | the compliance state is computed, not kept |
 | `applies_to`, `not_realized` of a clause | new | the regulatory requirements of treporting itself |
-
-## Deviations of the generator
-
-Here the generator of the prototype differs from the model. Each point is still to be done when
-the generator is taken over.
-
-| What | The prototype | The model asks |
-|---|---|---|
-| `status` of a test result | writes `mstatus` only, the original stays empty | the original as a source system would write it - `pass`, `fail`, `skip` - and `mstatus` mapped from it |
-| `status` of a clause | takes `mstatus` from the first requirement that addresses it, and writes the original from it | its own original, `mstatus` mapped from it |
 
 ## Open
 
@@ -537,4 +527,4 @@ the generator is taken over.
 | 9.1.1 | 2026-11-18 | created_at, created_by, modified_at, modified_by: the reason UN_SECURITY_6, for the deleted UN_ALL_4 | #21 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 10.1.1 | 2026-11-21 | Source system, not source | #33 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 11.1.1 | 2026-11-30 | The key of the user need: UN_QUALITIES_14 | #102 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
-| 12.1.1 | 2026-12-03 | Test with test case and test procedure; Code; Head; the deviations of the m-attributes gone, as the prototype keeps them now | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 12.1.1 | 2026-12-03 | Test with test case and test procedure; Code; Head; the deviations of the m-attributes and of the generator gone, as the prototype keeps them now | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
