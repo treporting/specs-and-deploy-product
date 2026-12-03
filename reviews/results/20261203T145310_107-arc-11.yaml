@@ -13,7 +13,7 @@ criteria_revision: 'eb81c31'
 results:
 - object_key: RR_1
   target_ids: [ARC_11]
-  revision: '851f14e'
+  revision: '953e0df'
   criteria:
     RC_1: passed
     RC_2: passed
