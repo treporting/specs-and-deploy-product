@@ -35,8 +35,8 @@ documents:
   type: explanation
   level: r3
   object_version: '12.1.1'
-  object_hash: 'f80f2b8'
-  status: draft
+  object_hash: 'ce48b34'
+  status: approved
   verification_method: [review]
 - name: safety/hazard-and-risk-analysis.md
   type: explanation
