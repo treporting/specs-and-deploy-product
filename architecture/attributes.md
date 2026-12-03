@@ -189,7 +189,7 @@ automated (traceability.md of specs-and-deploy-process, section Tests).
 |---|---|
 | Meaning | the feature, function and safety class of the requirement the test case verifies |
 | Comes from | derived - always from the requirement; a test case has none of its own, so there is no original, and neither has a test result |
-| Prototype | renamed - from `feature`, `function` and `safety`, so that the name says the value is derived |
+| Prototype | same |
 
 ### priority
 
@@ -266,7 +266,7 @@ that carries test cases out: its verdict, in a stream.
 |---|---|
 | Meaning | the feature, function, safety class and priority of the test case the result came out of |
 | Comes from | derived - always from the test case; a result has none of its own, so there is no original |
-| Prototype | renamed - from `feature`, `function`, `safety`; changed - the prototype also copies the original `priority` of the test case |
+| Prototype | same; changed - the prototype also copies the original `priority` of the test case |
 
 ### component
 
@@ -364,7 +364,7 @@ apart by their level. A threat and its control follow the same shape.
 | h1 | the original - the result of the hazard analysis, set by its author; `msafety` mapped from it |
 | h2 | `msafety` only - always the class of its hazard; no original |
 | Note | the safety class starts here and is carried down to the requirements and tests |
-| Prototype | changed - the prototype copies the class of the hazard into the original of the measure |
+| Prototype | same |
 
 ### mfeature, mpriority, mplatform_launch
 
@@ -372,7 +372,7 @@ apart by their level. A threat and its control follow the same shape.
 |---|---|
 | Meaning | the feature, priority, platforms and launches a hazard or a measure answers for |
 | Comes from | derived, upwards: a measure from the requirements it controls, a hazard from its measures; no original |
-| Prototype | changed - the prototype writes the feature into the original |
+| Prototype | same in the model; its generator writes the originals of priority and platform_launch - see the deviations of the generator |
 
 ### status
 
@@ -389,6 +389,7 @@ apart by their level. A threat and its control follow the same shape.
 |---|---|
 | Meaning | the function a hazard belongs to |
 | Comes from | author |
+| Variants | `mfunction` - mapped from it |
 | Prototype | same |
 
 ### Links
@@ -496,19 +497,14 @@ Prototype: same - the type `Header`.
 
 | What | How | Why |
 |---|---|---|
-| feature, function and safety of a requirement, taken from the parent where the own original is empty | changed: they go into the mapped value (`M`); the prototype writes them into the original - for priority and platform and launch it uses the mapped value already | the original stays original (ARCR_1, REG_FDADI_1), and it can be shown that an object was not classified by itself |
 | `verification_method` | renamed from `coverage` | `coverage` had two meanings; ISO/IEC/IEEE 29148 |
 | `coverage` | changed: the code coverage level | as above |
 | `module_prefix` | changed: on every object in a document | an id is unique only within its document, and links name it |
 | `created_at`, `created_by`, `modified_at`, `modified_by` | new, on every type | REG_FDADI_1 |
 | `prefix` of a document | renamed to `module_prefix` | the same thing as on its objects |
 | ReviewCriteria, ReviewResult, the link `reviewedBy` | new | the review of every requirement before it is approved |
-| `feature`, `function`, `safety` of a test case | renamed to `mfeature`, `mfunction`, `msafety`, with no original | they are always derived from the requirement; the name says so |
-| `feature`, `function`, `safety` of a test result | renamed to `mfeature`, `mfunction`, `msafety`, with no original | always derived from the test case |
 | `priority` of a test result | changed: no original, `mpriority` only | a run cannot be prioritized of its own |
 | `component` of a test result | new, derived from the test case | the tests per component |
-| `safety` of a measure (h2) | changed: `msafety` only, from its hazard | a measure has no class of its own |
-| `feature`, `priority`, `platform_launch` of a hazard or measure | changed: `mfeature`, `mpriority`, `mplatform_launch` only, derived upwards | they answer for what lies below |
 | `status` of a hazard or measure | changed: its own original, `mstatus` mapped from it - not taken from below | a hazard log keeps its own state |
 | `status` of a clause | changed: its own original, `mstatus` mapped from it - not taken from below; `cstatus` computed where needed | the compliance state is computed, not kept |
 | `applies_to`, `not_realized` of a clause | new | the regulatory requirements of treporting itself |
@@ -544,4 +540,4 @@ the generator is taken over.
 | 9.1.1 | 2026-11-18 | created_at, created_by, modified_at, modified_by: the reason UN_SECURITY_6, for the deleted UN_ALL_4 | #21 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 10.1.1 | 2026-11-21 | Source system, not source | #33 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 11.1.1 | 2026-11-30 | The key of the user need: UN_QUALITIES_14 | #102 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
-| 12.1.1 | 2026-12-03 | Test with test case and test procedure; Code; Head | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 12.1.1 | 2026-12-03 | Test with test case and test procedure; Code; Head; the deviations of the m-attributes gone, as the prototype keeps them now | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
