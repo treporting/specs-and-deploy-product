@@ -2859,11 +2859,11 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_291
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   kind: subsystem
   repo: trace/generator
-  object_text: 'generates a data set of known content in one of three sizes - tiny, small, medium -
-    with every fault built in; the same size gives the same data'
+  object_text: 'generates a data set of known content in the size named, e.g. small or big, with every
+    fault built in; the same size gives the same data'
   priority: 'medium'
   safety: ''
   status: approved
