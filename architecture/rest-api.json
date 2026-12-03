@@ -1,0 +1,3256 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "description": "The contract of ARC_11: what the viewer and the mcp ask the reporter. Every operation answers 422 to a query key it does not know, and to a value it cannot answer.",
+    "title": "REST API of the reporter",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/configuration": {
+      "put": {
+        "operationId": "getConfiguration",
+        "parameters": [
+          {
+            "description": "format = json",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FilterTrace"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigurationModel"
+                }
+              }
+            },
+            "description": "the lists the band offers, for this scope"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get configuration.",
+        "tags": [
+          "configuration"
+        ]
+      }
+    },
+    "/configuration/artefacts": {
+      "get": {
+        "operationId": "getArtifacts",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one lproject, or * for every lproject of the rproject",
+            "in": "query",
+            "name": "lproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the process generated data is read as - automotive, airborne, railway, medical or industrial",
+            "in": "query",
+            "name": "process",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Artifact"
+                  },
+                  "type": "array"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "one entry per artifact"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get artifacts.",
+        "tags": [
+          "configuration"
+        ]
+      }
+    },
+    "/configuration/baselines": {
+      "get": {
+        "operationId": "getBaselines",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BaselineState"
+                  },
+                  "type": "array"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "one entry per baseline"
+          },
+          "422": {
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get baselines.",
+        "tags": [
+          "configuration"
+        ]
+      }
+    },
+    "/configuration/components": {
+      "get": {
+        "operationId": "getComponents",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "release, or * for every one",
+            "in": "query",
+            "name": "release",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one lproject, or * for every lproject of the rproject",
+            "in": "query",
+            "name": "lproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the components of the detailed design, sorted by name, each with its units"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get the components and their units.",
+        "tags": [
+          "configuration"
+        ]
+      }
+    },
+    "/configuration/features": {
+      "get": {
+        "operationId": "getFeatures",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one release, * is refused",
+            "in": "query",
+            "name": "release",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one lproject, or * for every lproject of the rproject; a star here or on library is a star on both",
+            "in": "query",
+            "name": "lproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "library, or * for the newest each lproject delivered in the release; a star here or on lproject is a star on both",
+            "in": "query",
+            "name": "library",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the key of the level whose objects the names come from; none for the roots",
+            "in": "query",
+            "name": "level",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the process generated data is read as, with a level only",
+            "in": "query",
+            "name": "process",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the feature names, sorted"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get features.",
+        "tags": [
+          "configuration"
+        ]
+      }
+    },
+    "/configuration/functions": {
+      "get": {
+        "operationId": "getFunctions",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one release, * is refused",
+            "in": "query",
+            "name": "release",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one lproject, or * for every lproject of the rproject; a star here or on library is a star on both",
+            "in": "query",
+            "name": "lproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "library, or * for the newest each lproject delivered in the release; a star here or on lproject is a star on both",
+            "in": "query",
+            "name": "library",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the key of the level whose objects the names come from; none for the roots",
+            "in": "query",
+            "name": "level",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the process generated data is read as, with a level only",
+            "in": "query",
+            "name": "process",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the function names, sorted"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get functions.",
+        "tags": [
+          "configuration"
+        ]
+      }
+    },
+    "/configuration/projects": {
+      "get": {
+        "operationId": "getProjects",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProjectState"
+                  },
+                  "type": "array"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "one entry per project"
+          },
+          "422": {
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get the projects of an organization and how they are split.",
+        "tags": [
+          "configuration"
+        ]
+      }
+    },
+    "/configuration/safety": {
+      "get": {
+        "operationId": "getSafety",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one release, * is refused",
+            "in": "query",
+            "name": "release",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one lproject, or * for every lproject of the rproject; a star here or on library is a star on both",
+            "in": "query",
+            "name": "lproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "library, or * for the newest each lproject delivered in the release; a star here or on lproject is a star on both",
+            "in": "query",
+            "name": "library",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the safety classes the hazards carry, in the order they first appear, EMPTY first where a root carries none"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get the safety classes.",
+        "tags": [
+          "configuration"
+        ]
+      }
+    },
+    "/configuration/systems": {
+      "get": {
+        "operationId": "getSystems",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the process generated data is read as - automotive, airborne, railway, medical or industrial",
+            "in": "query",
+            "name": "process",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SystemState"
+                  },
+                  "type": "array"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "one entry per store"
+          },
+          "422": {
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get the stores and what each of them holds.",
+        "tags": [
+          "configuration"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "the service answers, with the body \"ok\""
+          }
+        },
+        "summary": "Check if the service is running.",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/maturity/compliance": {
+      "get": {
+        "operationId": "getCompliance",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one release, * is refused",
+            "in": "query",
+            "name": "release",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one lproject, or * for every lproject of the rproject; a star here or on library is a star on both",
+            "in": "query",
+            "name": "lproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "library, or * for the newest each lproject delivered in the release; a star here or on lproject is a star on both",
+            "in": "query",
+            "name": "library",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the process generated data is read as - automotive, airborne, railway, medical or industrial",
+            "in": "query",
+            "name": "process",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ComplianceRow"
+                  },
+                  "type": "array"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "a row per clause - its standard and key, the requirements addressing it by level, and open, addressed or verified"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get the clauses of the norm, what addresses each and its state.",
+        "tags": [
+          "maturity"
+        ]
+      }
+    },
+    "/maturity/compliance/states": {
+      "get": {
+        "operationId": "getComplianceStates",
+        "parameters": [
+          {
+            "description": "format = json",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one lproject, or * for every lproject of the rproject; a star here or on library is a star on both",
+            "in": "query",
+            "name": "lproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "library, or * for the newest each lproject delivered in the release; a star here or on lproject is a star on both",
+            "in": "query",
+            "name": "library",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the process generated data is read as - automotive, airborne, railway, medical or industrial",
+            "in": "query",
+            "name": "process",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ComplianceState"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "a bar per release of the vehicle project, in their order"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get how many clauses are open, addressed and verified in each release.",
+        "tags": [
+          "maturity"
+        ]
+      }
+    },
+    "/maturity/components": {
+      "get": {
+        "operationId": "getComponentStates",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "release",
+            "in": "query",
+            "name": "release",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one lproject, or * for every lproject of the rproject; a star here or on library is a star on both",
+            "in": "query",
+            "name": "lproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "library, or * for the newest each lproject delivered in the release; a star here or on lproject is a star on both",
+            "in": "query",
+            "name": "library",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "what is counted - R the requirements of the last requirement level, SC its code, TP, TC or TR its tests",
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the process generated data is read as - automotive, airborne, railway, medical or industrial",
+            "in": "query",
+            "name": "process",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ComponentState"
+                  },
+                  "type": "array"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "one entry per component"
+          },
+          "422": {
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get the SWE.3 components and the state of their requirements or their tests.",
+        "tags": [
+          "maturity"
+        ]
+      }
+    },
+    "/maturity/features": {
+      "get": {
+        "operationId": "getMaturity",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one release, * is refused",
+            "in": "query",
+            "name": "release",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one lproject, or * for every lproject of the rproject; a star here or on library is a star on both",
+            "in": "query",
+            "name": "lproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "library, or * for the newest each lproject delivered in the release; a star here or on lproject is a star on both",
+            "in": "query",
+            "name": "library",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the key of the requirement column the trace starts at, r1 or r5, as /configuration names it",
+            "in": "query",
+            "name": "level",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "launch",
+            "in": "query",
+            "name": "launch",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "platform",
+            "in": "query",
+            "name": "platform",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "stream",
+            "in": "query",
+            "name": "stream",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "function",
+            "in": "query",
+            "name": "function",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "feature",
+            "in": "query",
+            "name": "feature",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "priority = high|medium|low",
+            "in": "query",
+            "name": "priority",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the safety class, or * for every one",
+            "in": "query",
+            "name": "safety",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the process generated data is read as - automotive, airborne, railway, medical or industrial",
+            "in": "query",
+            "name": "process",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraceTable"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the trace table, rows and summary"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get maturity.",
+        "tags": [
+          "maturity"
+        ]
+      }
+    },
+    "/maturity/requirements": {
+      "get": {
+        "operationId": "getRequirements",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one release, * is refused",
+            "in": "query",
+            "name": "release",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one lproject, or * for every lproject of the rproject; a star here or on library is a star on both",
+            "in": "query",
+            "name": "lproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "library, or * for the newest each lproject delivered in the release; a star here or on lproject is a star on both",
+            "in": "query",
+            "name": "library",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the key of a column as /configuration names it - r1 a requirement, r5tp a test procedure, r5tc a test case, r5tr a test result, h1 a hazard, h2 a measure that controls one",
+            "in": "query",
+            "name": "level",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "launch",
+            "in": "query",
+            "name": "launch",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "platform",
+            "in": "query",
+            "name": "platform",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "stream",
+            "in": "query",
+            "name": "stream",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "function",
+            "in": "query",
+            "name": "function",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "feature",
+            "in": "query",
+            "name": "feature",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "priority = high|medium|low, or * for every one",
+            "in": "query",
+            "name": "priority",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the safety class, or * for every one",
+            "in": "query",
+            "name": "safety",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "level sc1 only - the component of the code, or * for every one",
+            "in": "query",
+            "name": "component",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "level sc1 only - the unit of the design the code implements, or * for every one",
+            "in": "query",
+            "name": "unit",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the process generated data is read as - automotive, airborne, railway, medical or industrial",
+            "in": "query",
+            "name": "process",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "true writes the requirements above each row's own, up to the roots, with their tests; false or none does not",
+            "in": "query",
+            "name": "above",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "true writes in each cell its keys with their states, SYS_4 = approved, SYS_5 = draft; false or none their count",
+            "in": "query",
+            "name": "keys",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraceTable"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the trace table, rows and summary"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get requirements.",
+        "tags": [
+          "maturity"
+        ]
+      }
+    },
+    "/maturity/states": {
+      "get": {
+        "operationId": "getStates",
+        "parameters": [
+          {
+            "description": "format = json",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one lproject, or * for every lproject of the rproject - a bar per library of each",
+            "in": "query",
+            "name": "lproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the key of a column as /configuration names it - r1 a requirement, r5tp a test procedure, r5tc a test case, r5tr a test result, h1 a hazard, h2 a measure that controls one",
+            "in": "query",
+            "name": "level",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "launch, held against a requirement's platform_launch as the table does",
+            "in": "query",
+            "name": "launch",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "platform, which a requirement and a system test are held against",
+            "in": "query",
+            "name": "platform",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "stream, which a software test is held against",
+            "in": "query",
+            "name": "stream",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "function",
+            "in": "query",
+            "name": "function",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "feature",
+            "in": "query",
+            "name": "feature",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "priority = high|medium|low, or * for every one",
+            "in": "query",
+            "name": "priority",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the safety class, or * for every one",
+            "in": "query",
+            "name": "safety",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "level sc1 only - the component of the code, or * for every one",
+            "in": "query",
+            "name": "component",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "level sc1 only - the unit of the design the code implements, or * for every one",
+            "in": "query",
+            "name": "unit",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the process generated data is read as - automotive, airborne, railway, medical or industrial",
+            "in": "query",
+            "name": "process",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/StatesPerLibrary"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "one entry per library, each counting what the table of that release and library shows"
+          },
+          "422": {
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get the states of a level over the libraries.",
+        "tags": [
+          "maturity"
+        ]
+      }
+    },
+    "/requirements/features": {
+      "get": {
+        "operationId": "getRequirementsForFeature",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one release, * is refused",
+            "in": "query",
+            "name": "release",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one lproject, or * for every lproject of the rproject; a star here or on library is a star on both",
+            "in": "query",
+            "name": "lproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "library, or * for the newest each lproject delivered in the release; a star here or on lproject is a star on both",
+            "in": "query",
+            "name": "library",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "launch",
+            "in": "query",
+            "name": "launch",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "platform",
+            "in": "query",
+            "name": "platform",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "stream",
+            "in": "query",
+            "name": "stream",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "function",
+            "in": "query",
+            "name": "function",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "feature",
+            "in": "query",
+            "name": "feature",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "priority = high|medium|low",
+            "in": "query",
+            "name": "priority",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the safety class, or * for every one",
+            "in": "query",
+            "name": "safety",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Requirement"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "one root carrying the tree of the feature"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get requirements for feature.",
+        "tags": [
+          "requirements"
+        ]
+      }
+    },
+    "/version": {
+      "get": {
+        "operationId": "getVersion",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildInfo"
+                }
+              }
+            },
+            "description": "the revision this binary was built from, when, which data it answers from and how many objects of each type it holds"
+          }
+        },
+        "summary": "Get the revision and the build time of this service.",
+        "tags": [
+          "version"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Artifact": {
+        "properties": {
+          "baseline": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "module_path": {
+            "type": "string"
+          },
+          "mstatus": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stream": {
+            "type": "string"
+          },
+          "system": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "BaselineState": {
+        "properties": {
+          "artifacts": {
+            "type": "integer"
+          },
+          "assignedTo": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "childOf": {
+            "type": "string"
+          },
+          "endAt": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "platforms": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "safeties": {
+            "type": "string"
+          },
+          "startAt": {
+            "type": "string"
+          },
+          "streams": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifacts",
+          "assignedTo",
+          "category",
+          "childOf",
+          "endAt",
+          "name",
+          "organization",
+          "platforms",
+          "project",
+          "safeties",
+          "startAt",
+          "streams"
+        ],
+        "type": "object"
+      },
+      "BuildInfo": {
+        "properties": {
+          "built": {
+            "type": "string"
+          },
+          "counts": {
+            "$ref": "#/components/schemas/ObjectCounts"
+          },
+          "data": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "service": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "built",
+          "data",
+          "revision",
+          "service"
+        ],
+        "type": "object"
+      },
+      "Code": {
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "component": {
+            "type": "string"
+          },
+          "feature": {
+            "type": "string"
+          },
+          "function": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "library": {
+            "type": "string"
+          },
+          "mfeature": {
+            "type": "string"
+          },
+          "mfunction": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "module_prefix": {
+            "type": "string"
+          },
+          "mplatform_launch": {
+            "type": "string"
+          },
+          "mpriority": {
+            "type": "string"
+          },
+          "msafety": {
+            "type": "string"
+          },
+          "mstatus": {
+            "type": "string"
+          },
+          "object": {
+            "type": "integer"
+          },
+          "object_key": {
+            "type": "string"
+          },
+          "object_text": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "platform_launch": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "safety": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "system": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ComplianceRow": {
+        "properties": {
+          "addressed": {
+            "type": "integer"
+          },
+          "clause": {
+            "type": "string"
+          },
+          "levels": {
+            "type": "string"
+          },
+          "requirements": {
+            "type": "string"
+          },
+          "spec": {
+            "type": "string"
+          },
+          "standard": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "addressed",
+          "clause",
+          "levels",
+          "requirements",
+          "spec",
+          "standard",
+          "status",
+          "text",
+          "verified"
+        ],
+        "type": "object"
+      },
+      "ComplianceState": {
+        "properties": {
+          "addressed": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "open": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "verified": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "addressed",
+          "name",
+          "open",
+          "total",
+          "verified"
+        ],
+        "type": "object"
+      },
+      "Component": {
+        "properties": {
+          "assignedFrom": {
+            "items": {
+              "$ref": "#/components/schemas/Requirement"
+            },
+            "type": "array"
+          },
+          "category": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "mstatus": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "parentOf": {
+            "items": {
+              "$ref": "#/components/schemas/Component"
+            },
+            "type": "array"
+          },
+          "project": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stream": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ComponentState": {
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "counted": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "mstatus": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "states": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stream": {
+            "type": "string"
+          },
+          "subsystem": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category",
+          "counted",
+          "level",
+          "mstatus",
+          "name",
+          "states",
+          "status",
+          "stream",
+          "subsystem",
+          "text",
+          "total"
+        ],
+        "type": "object"
+      },
+      "ConfigurationModel": {
+        "properties": {
+          "header": {
+            "type": "string"
+          },
+          "headerColumns": {
+            "items": {
+              "$ref": "#/components/schemas/Head"
+            },
+            "type": "array"
+          },
+          "libraries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "library": {
+            "type": "string"
+          },
+          "lproject": {
+            "type": "string"
+          },
+          "lprojects": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "organizations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "platforms": {
+            "items": {
+              "$ref": "#/components/schemas/PlatformLaunches"
+            },
+            "type": "array"
+          },
+          "process": {
+            "type": "string"
+          },
+          "processes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "release": {
+            "type": "string"
+          },
+          "releases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "rproject": {
+            "type": "string"
+          },
+          "rprojects": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "streams": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "header",
+          "libraries",
+          "library",
+          "lproject",
+          "lprojects",
+          "organization",
+          "organizations",
+          "platforms",
+          "release",
+          "releases",
+          "rproject",
+          "rprojects",
+          "streams"
+        ],
+        "type": "object"
+      },
+      "FilterTrace": {
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "coverage": {
+            "type": "string"
+          },
+          "feature": {
+            "type": "string"
+          },
+          "function": {
+            "type": "string"
+          },
+          "header": {
+            "items": {
+              "$ref": "#/components/schemas/Head"
+            },
+            "type": "array"
+          },
+          "launch": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "libraries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "library": {
+            "type": "string"
+          },
+          "lproject": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "process": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          },
+          "rproject": {
+            "type": "string"
+          },
+          "safety": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stream": {
+            "type": "string"
+          },
+          "testcase_level": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Head": {
+        "properties": {
+          "at": {
+            "type": "integer"
+          },
+          "key": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "verification_method": {
+            "type": "boolean"
+          },
+          "verifies": {
+            "type": "string"
+          },
+          "views": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "verification_method"
+        ],
+        "type": "object"
+      },
+      "LevelCount": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "count",
+          "level"
+        ],
+        "type": "object"
+      },
+      "ObjectCounts": {
+        "properties": {
+          "artifacts": {
+            "type": "integer"
+          },
+          "codes": {
+            "type": "integer"
+          },
+          "hazards": {
+            "type": "integer"
+          },
+          "normatives": {
+            "type": "integer"
+          },
+          "requirements": {
+            "type": "integer"
+          },
+          "testcases": {
+            "type": "integer"
+          },
+          "testprocedures": {
+            "type": "integer"
+          },
+          "testresults": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "artifacts",
+          "codes",
+          "hazards",
+          "normatives",
+          "requirements",
+          "testcases",
+          "testprocedures",
+          "testresults"
+        ],
+        "type": "object"
+      },
+      "PlatformLaunches": {
+        "properties": {
+          "launches": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "platform": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "launches",
+          "platform"
+        ],
+        "type": "object"
+      },
+      "ProjectState": {
+        "properties": {
+          "artifacts": {
+            "type": "integer"
+          },
+          "baselines": {
+            "type": "integer"
+          },
+          "category": {
+            "type": "string"
+          },
+          "childOf": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "storedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifacts",
+          "baselines",
+          "category",
+          "childOf",
+          "name",
+          "organization",
+          "storedAt"
+        ],
+        "type": "object"
+      },
+      "Requirement": {
+        "properties": {
+          "assignedTo": {
+            "items": {
+              "$ref": "#/components/schemas/Component"
+            },
+            "type": "array"
+          },
+          "category": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "string"
+          },
+          "childOf": {
+            "items": {
+              "$ref": "#/components/schemas/Requirement"
+            },
+            "type": "array"
+          },
+          "component": {
+            "type": "string"
+          },
+          "coverage": {
+            "type": "string"
+          },
+          "feature": {
+            "type": "string"
+          },
+          "function": {
+            "type": "string"
+          },
+          "implementedBy": {
+            "items": {
+              "$ref": "#/components/schemas/Code"
+            },
+            "type": "array"
+          },
+          "ipriority": {
+            "type": "string"
+          },
+          "issue_ids": {
+            "type": "string"
+          },
+          "istatus": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "library": {
+            "type": "string"
+          },
+          "mfeature": {
+            "type": "string"
+          },
+          "mfunction": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "module_prefix": {
+            "type": "string"
+          },
+          "mplatform_launch": {
+            "type": "string"
+          },
+          "mpriority": {
+            "type": "string"
+          },
+          "msafety": {
+            "type": "string"
+          },
+          "mstatus": {
+            "type": "string"
+          },
+          "object": {
+            "type": "integer"
+          },
+          "object_heading": {
+            "type": "string"
+          },
+          "object_hid": {
+            "type": "string"
+          },
+          "object_key": {
+            "type": "string"
+          },
+          "object_text": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "parameter_ids": {
+            "type": "string"
+          },
+          "parentOf": {
+            "items": {
+              "$ref": "#/components/schemas/Requirement"
+            },
+            "type": "array"
+          },
+          "platform_launch": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "safety": {
+            "type": "string"
+          },
+          "signal_ids": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "system": {
+            "type": "string"
+          },
+          "target_ids": {
+            "type": "string"
+          },
+          "test_ids": {
+            "type": "string"
+          },
+          "testedBy": {
+            "items": {
+              "$ref": "#/components/schemas/Test"
+            },
+            "type": "array"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "verification_method": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "StatesPerLibrary": {
+        "properties": {
+          "approved": {
+            "type": "integer"
+          },
+          "changed": {
+            "type": "integer"
+          },
+          "draft": {
+            "type": "integer"
+          },
+          "endAt": {
+            "type": "string"
+          },
+          "failed": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "library": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "new": {
+            "type": "integer"
+          },
+          "obsolete": {
+            "type": "integer"
+          },
+          "passed": {
+            "type": "integer"
+          },
+          "release": {
+            "type": "string"
+          },
+          "review": {
+            "type": "integer"
+          },
+          "startAt": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "unchanged": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "approved",
+          "changed",
+          "draft",
+          "endAt",
+          "failed",
+          "kind",
+          "library",
+          "name",
+          "new",
+          "obsolete",
+          "passed",
+          "release",
+          "review",
+          "startAt",
+          "total",
+          "unchanged"
+        ],
+        "type": "object"
+      },
+      "SystemState": {
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "levels": {
+            "items": {
+              "$ref": "#/components/schemas/LevelCount"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category",
+          "levels",
+          "name",
+          "text",
+          "total"
+        ],
+        "type": "object"
+      },
+      "Test": {
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "component": {
+            "type": "string"
+          },
+          "feature": {
+            "type": "string"
+          },
+          "function": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "library": {
+            "type": "string"
+          },
+          "mfeature": {
+            "type": "string"
+          },
+          "mfunction": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "mpriority": {
+            "type": "string"
+          },
+          "msafety": {
+            "type": "string"
+          },
+          "mstatus": {
+            "type": "string"
+          },
+          "object": {
+            "type": "integer"
+          },
+          "object_key": {
+            "type": "string"
+          },
+          "object_text": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          },
+          "resultOf": {
+            "items": {
+              "$ref": "#/components/schemas/Testresult"
+            },
+            "type": "array"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "safety": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stream": {
+            "type": "string"
+          },
+          "system": {
+            "type": "string"
+          },
+          "target_ids": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Testresult": {
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "feature": {
+            "type": "string"
+          },
+          "function": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "library": {
+            "type": "string"
+          },
+          "mfeature": {
+            "type": "string"
+          },
+          "mfunction": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "mpriority": {
+            "type": "string"
+          },
+          "msafety": {
+            "type": "string"
+          },
+          "mstatus": {
+            "type": "string"
+          },
+          "object": {
+            "type": "integer"
+          },
+          "object_key": {
+            "type": "string"
+          },
+          "object_text": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          },
+          "resultFor": {
+            "items": {
+              "$ref": "#/components/schemas/Test"
+            },
+            "type": "array"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "safety": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stream": {
+            "type": "string"
+          },
+          "system": {
+            "type": "string"
+          },
+          "target_ids": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "TraceRow": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "one row of the trace table, flat: id and mode, and per column of the head its cell, keyed by the key of the column; an empty cell is left out",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "mode": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "TraceTable": {
+        "properties": {
+          "header": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/TraceRow"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/TraceRow"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

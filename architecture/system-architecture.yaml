@@ -2872,7 +2872,7 @@ elements:
   kind: interface
   object_text: REST API
   between: viewer, mcp → reporter
-  contract: architecture/rest-api.yaml
+  contract: architecture/rest-api.json
   priority: 'medium'
   safety: ''
   status: draft
