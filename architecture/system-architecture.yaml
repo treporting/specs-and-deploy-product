@@ -342,7 +342,7 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_56
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/reporter
   interface: REST API
   object_text: 'baseline: answer PUT /configuration with release `*` with the newest release of the
@@ -352,7 +352,7 @@ requirements:
   rationale: whoever opens a view looks at the newest first
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_57
   object_version: '2.1.1'
