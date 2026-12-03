@@ -57,6 +57,10 @@ flowchart LR
 | mcp-trace | ARC_51 |
 | generator-trace | ARC_291 |
 
+A subsystem in a folder of a repo is named in two forms with one meaning: `reporter-trace`, its
+name followed by the repo, and `trace/reporter`, the repo and its folder, as the requirements of
+the architecture write it in `component`.
+
 There are two kinds of system:
 
 - **file-based** systems - SHAREPOINT, SVN, GIT, JFROG - only manage files: the content lies in
@@ -74,7 +78,7 @@ storage and reporter speak one language, the information model (ARC_21), whose c
 the import of the storage, which works the same for every system. A subsystem is either a folder
 of a code repo, `treporting/<repo>/<subsystem>`, or a repo of its own, `treporting/<subsystem>`;
 the field `repo` of its element says which. The folder of a subsystem in a code repo is its name
-without the name of the repo: storage-trace in `trace/storage`. Each product has its own
+without the name of the repo: reporter-trace in `trace/reporter`. Each product has its own
 subsystems, a storage too: later storage-tests in `tests/storage`.
 
 **Decision**: what is delivered on its own and talks to others over an interface is a subsystem, an
@@ -490,3 +494,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 28.1.1 | 2026-12-02 | The generator as a subsystem of its own: generator-trace, ARC_291, with the interface ARC_292 to the storage | #106 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 29.1.1 | 2026-12-03 | ARC_11: the REST API in rest-api.json | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 30.1.1 | 2026-12-03 | ARC_56: the newest release for PUT /configuration only | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 31.1.1 | 2026-12-03 | Two forms of the name of a subsystem, one meaning: reporter-trace and trace/reporter | #118 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

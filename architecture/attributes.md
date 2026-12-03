@@ -471,6 +471,10 @@ the architecture. They are no objects in a document, and have `name` and `text` 
 A system is file-based or attribute-based (see the system architecture); that follows from its
 category, by the configuration, and needs no attribute of its own.
 
+The LProject of a subsystem carries, in the data, the name the requirements of the architecture
+give it in `component`, e.g. `trace/reporter`, so that its software requirements are found under
+the subsystem whose requirements they realize.
+
 ## Head
 
 The columns of the trace of one rproject, in their order: the head of
@@ -529,3 +533,4 @@ Prototype: same - the type `Header`.
 | 11.1.1 | 2026-11-30 | The key of the user need: UN_QUALITIES_14 | #102 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 12.1.1 | 2026-12-03 | Test with test case and test procedure; Code; Head; the deviations of the m-attributes and of the generator gone, as the prototype keeps them now | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 13.1.1 | 2026-12-03 | views of a column set in the configuration, `risk` and `norm` among them | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 14.1.1 | 2026-12-03 | The LProject of a subsystem named as in `component` | #118 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
