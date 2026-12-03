@@ -13,7 +13,7 @@ criteria_revision: '0cf3315'
 results:
 - object_key: RR_1
   target_ids: [architecture/attributes.md]
-  revision: 'ef13533'
+  revision: 'e5b96e8'
   criteria:
     RC_1: passed
     RC_2: passed
