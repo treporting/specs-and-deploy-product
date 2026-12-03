@@ -113,7 +113,7 @@ Each interface between two subsystems, with what passes over it. Its requirement
 
 ### ARC_11 REST API (viewer-trace, mcp-trace → reporter-trace)
 
-The viewer and the MCP server ask the reporter over a REST API. The technical form is the swagger of the reporter;
+The viewer and the MCP server ask the reporter over a REST API. The technical form is [rest-api.yaml](rest-api.yaml), in OpenAPI;
 this section says what goes across it. Every request names its scope (ARC_29) and may name the
 process reference model (ARC_30); a request that names no release is answered from the newest
 release and the newest library it delivered (ARC_56). The routes on the trace and the states narrow the rows (ARC_31),
@@ -488,3 +488,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 26.1.1 | 2026-11-23 | ARC_12: the trace, the states, their counting and the maturity are the storage's | #92 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 27.1.1 | 2026-11-23 | The breakdown of a system requirement per subsystem with component and interface; ARC_12, ARC_13: logical; Allocation | #95 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 28.1.1 | 2026-12-02 | The generator as a subsystem of its own: generator-trace, ARC_291, with the interface ARC_292 to the storage | #106 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 29.1.1 | 2026-12-03 | ARC_11: the REST API in rest-api.yaml | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

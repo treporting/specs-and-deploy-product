@@ -2872,10 +2872,10 @@ elements:
   kind: interface
   object_text: REST API
   between: viewer, mcp → reporter
-  contract: swagger of the reporter
+  contract: architecture/rest-api.yaml
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [analysis]
 - object_key: ARC_12
   object_version: '1.2.1'
