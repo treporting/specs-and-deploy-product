@@ -177,11 +177,39 @@ and hands them to the reporter, the same for every mode.
 | per object its component and unit, and the components with their units (ARC_45) | narrowing the code | SYS_1 |
 | per requirements project its head: the levels in order, with key, name and views (ARC_46) | the levels of the trace | SYS_14, SYS_49 |
 | the work products with baseline, revision, level, kind and store, and the stores with their work products (ARC_47) | the work products of a baseline | SYS_15 |
-| the name of the data set | the data set on every view | SYS_18 |
-| per baseline the version of code and test procedures, and what changed | the changes of a baseline | SYS_16 |
+| with every answer the data set, its revision and the build of the storage (ARC_125) | the data set on every view | SYS_18 |
+| per baseline the version of code and test procedures, and what changed between two baselines (ARC_124) | the changes of a baseline | SYS_16 |
 | the code coverage level sc1, as a level | the chain of maturity | SYS_49 |
+| the value as handed and its derived value beside it, of every attribute (ARC_147) | the mapped value, and the value as read beside it | SYS_68 |
+| a value that is unknown, as unknown and apart from zero, empty or passed (ARC_130) | an unknown value shown as unknown | SYS_28 |
+| the trace of a scope from any level chosen, up and down to the test results (ARC_285) | the trace, with the objects above each object | SYS_1 |
+| every place of the trace where a link, a test case or a test result is missing, as a gap (ARC_286) | the missing places | SYS_2 |
+| per requirement the other levels it is verified on and the tests that verify it (ARC_288) | the verification across levels | SYS_6 |
+| each hazard and threat traced over its measures, one with no measure or no passed result marked (ARC_290) | the hazards and their measures | SYS_12 |
+| per release the requirements that have no passed test result (ARC_121) | the requirements not verified | SYS_3 |
+| per feature the state of every level below it, per release (ARC_122) | the states per feature | SYS_4 |
+| per person responsible the requirements assigned to them with no implementation or no test (ARC_123) | the open work per person | SYS_7 |
+| the states of the requirements of each level, counted per release and library (ARC_287) | the states and their counts | SYS_5 |
+| the states of the tests of each level, test cases, test procedures and test results apart, counted (ARC_289) | the states of the tests | SYS_8 |
+| the states of the code, source code and object code apart, counted per release and library (ARC_151) | the states of the code | SYS_77 |
+| the maturity per requirement, per group, and as the mean of a level, a feature or a release (ARC_139, ARC_140, ARC_143) | the maturity | SYS_45, SYS_46, SYS_50 |
+| the data grouped by feature, one group per feature (ARC_156) | the views per feature | SYS_84 |
+| how a project is split into subsystems, components and units (ARC_154) | the parts of a project | SYS_82 |
+| every finding of the customer in a baseline, with its evaluation (ARC_148) | the findings of the customer | SYS_72 |
+| per work product its status, its approval and its reviews in their order (ARC_149) | the reviews and approvals | SYS_74 |
+| whether the data set is complete, incomplete or unverified (ARC_128) | the completeness on every view | SYS_26 |
+| with every answer how many objects of each kind it holds, and for a report how many it was made from (ARC_162, ARC_163) | the counts | SYS_96, SYS_97 |
+| with every answer for a report the data set, its revision and the build of the storage (ARC_161) | the source of a report | SYS_95 |
 | a failed read apart from a read with no data, with the error (ARC_48) | the refusal with the reason | SYS_29, SYS_37, SYS_38 |
 | that the data set is still being filled (ARC_49) | refusing while the data are not there | SYS_34, SYS_54 |
+
+How the storage computes and reads what it hands is said by ARC_126, ARC_141, ARC_142, ARC_144,
+ARC_145, ARC_150, ARC_152, ARC_153, ARC_155, ARC_157 and ARC_160.
+
+Every item of data that goes across is a type, an attribute or a link of the information model
+(ARC_21). The states of the read and of the storage (ARC_48, ARC_49) are not, nor what the storage
+computes from the data: the trace, the gaps, the states and their counts, the maturity, and what
+changed between two baselines.
 
 ### ARC_14 system access (extractor-SYSTEM → system)
 
@@ -452,13 +480,6 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
   ARC_11 describes the routes there are; no route answers yet the findings of the plausibility
   check (SYS_71), the states of the code (SYS_77), a report of the views chosen (SYS_85), or the
   record of what users did (SYS_90).
-  ARC_12 describes what goes across there; not yet: the objects above each object (SYS_1) - the
-  storage keeps every link from both ends, or hands the downward links whole and the reporter turns
-  them round; the mapped value of function, feature and safety class (SYS_11); an unknown value apart
-  from an empty one (SYS_28); the process reference model a data set names (SYS_14); the revision
-  and the state of the data set (SYS_18, SYS_26); the reviews and approvals of a work product
-  (SYS_74, SYS_75); the import records and the audit trail (SYS_32, SYS_41); that no read changes
-  the data set (SYS_19); the time of a read of a data set of size large (SYS_52).
 
 ## Change history
 
@@ -495,3 +516,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 29.1.1 | 2026-12-03 | ARC_11: the REST API in rest-api.json | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 30.1.1 | 2026-12-03 | ARC_56: the newest release for PUT /configuration only | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 31.1.1 | 2026-12-03 | Two forms of the name of a subsystem, one meaning: reporter-trace and trace/reporter | #118 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 32.1.1 | 2026-12-03 | ARC_12: the table with every requirement on StorageSource that hands an item; every item of data one of ARC_21 | #57 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
