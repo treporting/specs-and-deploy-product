@@ -68,11 +68,11 @@ is shown by level C only.
 
 ## Maturity
 
-The maturity of a requirement is how far down the longest chain of the V-model it has got: the
+The maturity of a requirement is how far it has got along the head, from its own level down: the
 share of the steps of the chain it has reached. The number of steps is not fixed: each process
 reference model has its own chain, and source code and object code have a step for each code
 coverage level coded, such as sc1 function and sc2 statement coverage, or oc1 object and oc2 assembler
-coverage. The table shows the chain of ASPICE; with one code coverage level each it has 20 steps, so
+coverage. The table shows, as an example, the chain of ASPICE; with one code coverage level each it has 20 steps, so
 each step is 5 %. A step whose level is empty is skipped and the others count more,
 so that 100 % can always be reached.
 
@@ -147,3 +147,4 @@ against criteria; the verification method says how its realization is shown to m
 | 8.1.1 | 2026-11-17 | Keys without a leading zero | specs-and-deploy-process#679 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 9.1.1 | 2026-11-21 | Integrity: source system, not source | #33 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 10.1.1 | 2026-11-21 | Modes of operation: set by the architecture | #34 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 11.1.1 | 2026-12-03 | Maturity: along the head, from the level of the requirement down; ASPICE as an example | #108 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
