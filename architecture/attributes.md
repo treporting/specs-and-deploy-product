@@ -309,9 +309,9 @@ reviewed and approved the way a requirement is.
 
 | | |
 |---|---|
-| Original | empty - code has no status of its own |
-| Variants | `mstatus` - derived: the change against the library before, `new`, `changed` or `unchanged` |
-| Prototype | same in the model; its generator writes the original from `mstatus` - see the deviations of the generator |
+| Meaning | the change against the library before: `mstatus` is `new`, `changed` or `unchanged`; code has no state of review of its own |
+| Comes from | derived - `mstatus` first, by the extractor; the original is written from it, `Status = changed`, and holds nothing else |
+| Prototype | same |
 
 ### digest
 
@@ -524,7 +524,6 @@ the generator is taken over.
 | `status` of a test result | writes `mstatus` only, the original stays empty | the original as a source system would write it - `pass`, `fail`, `skip` - and `mstatus` mapped from it |
 | `priority`, `status`, `platform_launch` of a hazard or measure | writes the originals from the mapped values (`settleHazard`) | the original as a source writes it, or empty |
 | `status` of a clause | takes `mstatus` from the first requirement that addresses it, and writes the original from it | its own original, `mstatus` mapped from it |
-| `status` of code | writes the original from `mstatus`: `Status = changed` | the original empty |
 
 ## Open
 
