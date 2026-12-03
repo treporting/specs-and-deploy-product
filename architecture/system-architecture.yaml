@@ -2955,7 +2955,7 @@ elements:
   status: draft
   verification_method: [analysis]
 - object_key: ARC_20
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   kind: interface
   object_text: configuration
   between: customer → extractor-SYSTEM, extractor-content, converter
@@ -2963,7 +2963,7 @@ elements:
     rproject, one file per rproject: architecture/schemas/configuration.schema.json'
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_52
   object_version: '1.5.1'
