@@ -266,7 +266,7 @@ that carries test cases out: its verdict, in a stream.
 |---|---|
 | Meaning | the feature, function, safety class and priority of the test case the result came out of |
 | Comes from | derived - always from the test case; a result has none of its own, so there is no original |
-| Prototype | same; changed - the prototype also copies the original `priority` of the test case |
+| Prototype | same |
 
 ### component
 
@@ -372,7 +372,7 @@ apart by their level. A threat and its control follow the same shape.
 |---|---|
 | Meaning | the feature, priority, platforms and launches a hazard or a measure answers for |
 | Comes from | derived, upwards: a measure from the requirements it controls, a hazard from its measures; no original |
-| Prototype | same in the model; its generator writes the originals of priority and platform_launch - see the deviations of the generator |
+| Prototype | same |
 
 ### status
 
@@ -381,7 +381,7 @@ apart by their level. A threat and its control follow the same shape.
 | Meaning | the state of the hazard or measure in its log - open, controlled, closed |
 | Comes from | author - its own state, not derived from below |
 | Variants | `mstatus` - mapped from the original |
-| Prototype | changed - the prototype takes `mstatus` from the requirements below |
+| Prototype | same |
 
 ### function
 
@@ -503,9 +503,7 @@ Prototype: same - the type `Header`.
 | `created_at`, `created_by`, `modified_at`, `modified_by` | new, on every type | REG_FDADI_1 |
 | `prefix` of a document | renamed to `module_prefix` | the same thing as on its objects |
 | ReviewCriteria, ReviewResult, the link `reviewedBy` | new | the review of every requirement before it is approved |
-| `priority` of a test result | changed: no original, `mpriority` only | a run cannot be prioritized of its own |
 | `component` of a test result | new, derived from the test case | the tests per component |
-| `status` of a hazard or measure | changed: its own original, `mstatus` mapped from it - not taken from below | a hazard log keeps its own state |
 | `status` of a clause | changed: its own original, `mstatus` mapped from it - not taken from below; `cstatus` computed where needed | the compliance state is computed, not kept |
 | `applies_to`, `not_realized` of a clause | new | the regulatory requirements of treporting itself |
 
@@ -517,7 +515,6 @@ the generator is taken over.
 | What | The prototype | The model asks |
 |---|---|---|
 | `status` of a test result | writes `mstatus` only, the original stays empty | the original as a source system would write it - `pass`, `fail`, `skip` - and `mstatus` mapped from it |
-| `priority`, `status`, `platform_launch` of a hazard or measure | writes the originals from the mapped values (`settleHazard`) | the original as a source writes it, or empty |
 | `status` of a clause | takes `mstatus` from the first requirement that addresses it, and writes the original from it | its own original, `mstatus` mapped from it |
 
 ## Open
