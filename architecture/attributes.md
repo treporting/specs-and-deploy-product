@@ -34,8 +34,8 @@ The prefixes:
 
 ## All types
 
-Every type has the four attributes of creation and modification. The objects in a document -
-Requirement, Testcase, Testresult, Hazard, Normative - have `module_prefix` as well.
+Every type but Head has the four attributes of creation and modification. The objects in a
+document - Requirement, Test, Testresult, Code, Hazard, Normative - have `module_prefix` as well.
 
 ### module_prefix
 
@@ -59,7 +59,7 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 
 | Type | category |
 |---|---|
-| Requirement, Testcase, Testresult | empty on the object - the document it stands in has the category |
+| Requirement, Test, Testresult, Code | empty on the object - the document it stands in has the category |
 | Artifact - a document | `Requirement`, `Testspecification`, `Testprocedure`, `Testreport` - from the level of its objects |
 | Hazard | `Hazard` |
 | Normative | `Normative` |
@@ -148,11 +148,14 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 | Note | for treporting itself, `issue_ids` would hold the link to the tickets - where it cannot be derived the other way round |
 | Prototype | same |
 
-## Testcase
+## Test: test case and test procedure
 
-A test case and a test procedure are objects of the same type, `Testcase`, told apart by their
-level. A test case is the unit a verdict belongs to - the results hang on it; a test procedure is
-how tests are carried out, a script being an automated one.
+`Test` holds every attribute and link a test case and a test procedure share; `Testcase` and
+`Testprocedure` are the two types of it. The kind in the key of the level and the type say the
+same: `tc` a `Testcase`, `tp` a `Testprocedure`. A test case is the unit a verdict belongs to; a
+test procedure carries test cases out, a script being an automated one. A result reaches its test
+case directly where a person carries the case out, through its test procedure where it runs
+automated (traceability.md of specs-and-deploy-process, section Tests).
 
 ### level
 
@@ -220,16 +223,26 @@ how tests are carried out, a script being an automated one.
 | Meaning | as for a requirement |
 | Prototype | same |
 
+### digest
+
+| | |
+|---|---|
+| Meaning | a hash of the text of a test procedure, for its change against the library before; a test procedure is code |
+| Comes from | derived, by the import |
+| Note | empty for a test case, and where nothing compares |
+| Prototype | same |
+
 ### Links
 
 | | |
 |---|---|
-| Meaning | `testedBy` from a requirement to its test cases and test procedures; `testFor` back to the requirement; `resultOf` to the results of a test case; `assignedTo` to a component |
-| Prototype | same - one link `testedBy` for test cases and test procedures; no link of its own, such as `specifiedBy`, and none between a test procedure and its test cases |
+| Meaning | `testFor` from a test to the requirements it verifies, `testedBy` back; `implements` from a test procedure to the test cases it carries out, `implementedBy` back - only this link keeps which result belongs to which case, where one procedure carries several; `resultOf` to the results of a test; `assignedTo` to a component |
+| Prototype | same |
 
 ## Testresult
 
-A test result is one run of a test case: its verdict, in a stream.
+A test result is one run of a test - of a test case carried out by hand, or of a test procedure
+that carries test cases out: its verdict, in a stream.
 
 ### level, stream, category
 
@@ -267,7 +280,68 @@ A test result is one run of a test case: its verdict, in a stream.
 
 | | |
 |---|---|
-| Meaning | `resultFor` to the test case the result came out of |
+| Meaning | `resultFor` to the test the result came out of |
+| Prototype | same |
+
+## Code
+
+Source code and object code, one type told apart by the level. One function of a source file is
+one object, the file is its module. Code is not a requirement: it implements one, and it is not
+reviewed and approved the way a requirement is.
+
+### level
+
+| | |
+|---|---|
+| Meaning | the key of the level: `sc1`, `sc2`, ... for source code, `oc1`, `oc2`, ... for object code, one per code coverage level (see coverage under Requirement) |
+| Comes from | context |
+| Prototype | same |
+
+### object_key, object_text
+
+| | |
+|---|---|
+| Meaning | `object_key` the function in its module, with the module prefix; `object_text` its name |
+| Comes from | context - the extractor reads them from the file |
+| Prototype | same |
+
+### status
+
+| | |
+|---|---|
+| Original | empty - code has no status of its own |
+| Variants | `mstatus` - derived: the change against the library before, `new`, `changed` or `unchanged` |
+| Prototype | same in the model; its generator writes the original from `mstatus` - see the deviations of the generator |
+
+### digest
+
+| | |
+|---|---|
+| Meaning | a hash of the text of the code, for its change against the library before |
+| Comes from | derived, by the import |
+| Prototype | same |
+
+### mfeature, mfunction, msafety, mpriority, mplatform_launch
+
+| | |
+|---|---|
+| Meaning | what the requirements it implements carry, all of them together: feature and function added, priority and safety the higher one, launched wherever any of them is |
+| Comes from | derived - always from the requirements; code has none of its own, so there is no original |
+| Prototype | renamed - from `feature`, `function`, `safety`, as for a test case; changed - the prototype also writes the original `priority` |
+
+### component
+
+| | |
+|---|---|
+| Meaning | the component of the requirements it implements |
+| Comes from | derived |
+| Prototype | same |
+
+### Links
+
+| | |
+|---|---|
+| Meaning | `implements` from code to the requirements it implements, `implementedBy` back |
 | Prototype | same |
 
 ## Hazard
@@ -396,6 +470,28 @@ the architecture. They are no objects in a document, and have `name` and `text` 
 A system is file-based or attribute-based (see the system architecture); that follows from its
 category, by the configuration, and needs no attribute of its own.
 
+## Head
+
+The columns of the trace of one rproject, in their order: the head of
+[user-needs.md](../requirements/user-needs.md), section Terms. The head is the same for every release of the rproject, so two
+releases can be compared. It is set with the configuration, not read from the repositories, and
+the reporter hands it with the configuration. It is no object of a source system, so it has none
+of the four attributes of creation and modification.
+
+| Attribute | Meaning | Comes from |
+|---|---|---|
+| organization, project | the rproject the head is valid for | configuration |
+| at | the place of the column in the head, counted from 0 | configuration |
+| key | the key of the level, such as `r5`, `r5tc`, `sc1`: the place of the column in the V | configuration |
+| name | what the project calls the column, such as `SWE.4 TC` | configuration |
+| prefix | the abbreviation of the work product at this level, such as `LH`; empty where there is none | configuration |
+| views | the views the column stands in: `sys`, `swe` or `sys,swe` | configuration |
+| verification_method | `false` where the requirements of the column are not verified, and then none of them misses a test; `true` otherwise | configuration |
+| kind | what the column holds: `requirement`, `implementation`, `testcase`, `testprocedure`, `testresult`, `hazard` or `normative` | derived from the key, never stored |
+| verifies | the requirement column a test column verifies: `r3tc` verifies `r3` | derived from the key, never stored |
+
+Prototype: same - the type `Header`.
+
 ## Deviations from the prototype
 
 | What | How | Why |
@@ -409,6 +505,7 @@ category, by the configuration, and needs no attribute of its own.
 | ReviewCriteria, ReviewResult, the link `reviewedBy` | new | the review of every requirement before it is approved |
 | `feature`, `function`, `safety` of a test case | renamed to `mfeature`, `mfunction`, `msafety`, with no original | they are always derived from the requirement; the name says so |
 | `feature`, `function`, `safety` of a test result | renamed to `mfeature`, `mfunction`, `msafety`, with no original | always derived from the test case |
+| `feature`, `function`, `safety`, `priority` of code | renamed to `mfeature`, `mfunction`, `msafety`, `mpriority`, with no original | always derived from the requirements it implements |
 | `priority` of a test result | changed: no original, `mpriority` only | a run cannot be prioritized of its own |
 | `component` of a test result | new, derived from the test case | the tests per component |
 | `safety` of a measure (h2) | changed: `msafety` only, from its hazard | a measure has no class of its own |
@@ -427,6 +524,7 @@ the generator is taken over.
 | `status` of a test result | writes `mstatus` only, the original stays empty | the original as a source system would write it - `pass`, `fail`, `skip` - and `mstatus` mapped from it |
 | `priority`, `status`, `platform_launch` of a hazard or measure | writes the originals from the mapped values (`settleHazard`) | the original as a source writes it, or empty |
 | `status` of a clause | takes `mstatus` from the first requirement that addresses it, and writes the original from it | its own original, `mstatus` mapped from it |
+| `status` of code | writes the original from `mstatus`: `Status = changed` | the original empty |
 
 ## Open
 
@@ -448,3 +546,4 @@ the generator is taken over.
 | 9.1.1 | 2026-11-18 | created_at, created_by, modified_at, modified_by: the reason UN_SECURITY_6, for the deleted UN_ALL_4 | #21 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 10.1.1 | 2026-11-21 | Source system, not source | #33 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 11.1.1 | 2026-11-30 | The key of the user need: UN_QUALITIES_14 | #102 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 12.1.1 | 2026-12-03 | Test with test case and test procedure; Code; Head | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
