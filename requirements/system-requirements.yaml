@@ -68,14 +68,14 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_7
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Trace
   object_text: show per person responsible the requirements assigned to them that have no implementation
     or no test
   source_ids: [UN_ANSWERS_2@1.1.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_8
@@ -192,14 +192,14 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_18
-  object_version: '2.2.1'
+  object_version: '2.2.2'
   feature: Provenance
   object_text: show on every view which data set, which revision and which build of the system it
     answers from
   source_ids: [UN_QUALITIES_32@1.1.2, UN_QUALITIES_8@1.1.2, REG_FDADI_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_19
@@ -213,14 +213,14 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_20
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Provenance
   object_text: hold several data sets apart - generated data and data read in, each baseline on its own
     - and answer each request from exactly one of them
   source_ids: [UN_QUALITIES_16@1.1.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_21
@@ -234,18 +234,18 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_22
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Provenance
   object_text: read the data of different tools into one model, and name every object it could not read,
     with the reason
   source_ids: [UN_QUALITIES_24@1.1.2, UN_QUALITIES_6@1.1.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_23
-  object_version: '2.2.1'
+  object_version: '2.2.2'
   feature: Integrity
   object_text: count at every import, per kind of object, per type of link and per state, at four points
     - in the source system by a query of its own, read, refused, and stored, counted from the storage afterwards
@@ -253,7 +253,7 @@ requirements:
   source_ids: [UN_QUALITIES_3@1.1.2, UN_QUALITIES_6@1.1.2, REG_ISO26262-8_1@1.1.1, REG_IEC61508-3_1@1.1.1, REG_DO178C_1@1.1.1, REG_DO330_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_24
@@ -267,18 +267,18 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_25
-  object_version: '2.2.1'
+  object_version: '2.2.2'
   feature: Integrity
   object_text: compare at every import a fingerprint of the fields that matter of each object in the source system
     with the same object as stored, and name every object that differs
   source_ids: [UN_QUALITIES_3@1.1.2, UN_QUALITIES_4@1.1.2, REG_ISO26262-8_1@1.1.1, REG_IEC61508-3_1@1.1.1, REG_DO178C_1@1.1.1, REG_DO330_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_26
-  object_version: '2.2.1'
+  object_version: '2.2.2'
   feature: Integrity
   object_text: mark every data set as complete, incomplete when its import showed a difference, or unverified
     when its source system could not be counted on a way of its own - on every view and in every report that
@@ -286,7 +286,7 @@ requirements:
   source_ids: [UN_QUALITIES_4@1.1.2, UN_QUALITIES_6@1.1.2, REG_ISO26262-8_1@1.1.1, REG_IEC61508-3_1@1.1.1, REG_DO178C_1@1.1.1, REG_DO330_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_27
@@ -301,13 +301,13 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_28
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Errors
   object_text: show a value that is unknown as unknown, distinct from zero, empty or passed
   source_ids: [UN_QUALITIES_4@1.1.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_29
@@ -341,13 +341,13 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_32
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Export
   object_text: export complete records with their history, readable by people and by machines
   source_ids: [UN_ANSWERS_39@1.1.2, REG_CFR21-11_3@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_33
@@ -414,28 +414,28 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_39
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Access
   object_text: authenticate every user by an identity of their own, and grant access by role
   source_ids: [UN_QUALITIES_9@1.1.2, REG_CFR21-11_2@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted, 3_demo
 - object_key: SYS_40
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Audit
   object_text: record for every report who produced it, when, from which data set and revision, and with
     which parameters
   source_ids: [UN_ANSWERS_38@1.1.3, REG_CFR21-11_1@1.1.1, REG_FDADI_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted, 3_demo
 - object_key: SYS_41
-  object_version: '2.2.1'
+  object_version: '2.2.2'
   feature: Audit
   object_text: record and show every import and change of data - who, when, what - and keep the state before it;
     the record of an import holds the source system and its revision, the time, who started it, the version of
@@ -444,21 +444,21 @@ requirements:
   source_ids: [UN_QUALITIES_2@1.1.3, REG_CFR21-11_1@1.1.1, REG_FDADI_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted, 3_demo
 - object_key: SYS_42
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Audit
   object_text: keep the records and their audit trail (history) for a set period, readable throughout
   source_ids: [UN_QUALITIES_11@1.1.2, REG_CFR21-11_4@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted, 3_demo
 - object_key: SYS_43
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Audit
   object_text: give every report an identity of its own and a fingerprint of the data it was made from,
     so that a decision taken elsewhere - such as the approval of a release - can name the report it relied
@@ -466,17 +466,17 @@ requirements:
   source_ids: [UN_ANSWERS_38@1.1.3, REG_FDADI_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted, 3_demo
 - object_key: SYS_44
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Audit
   object_text: record what users did only for the purposes set, and use the record for nothing else
   source_ids: [UN_QUALITIES_14@1.1.2, REG_EU2016-679_1@1.1.1, REG_BetrVG_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted, 3_demo
 - object_key: SYS_45
@@ -767,7 +767,7 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_70
-  object_version: '2.2.1'
+  object_version: '2.2.2'
   feature: Plausibility
   object_text: analyse a data set, as a report, against rules of plausibility - a child with a lower safety
     class than its parent and no decomposition, an unclassified child under a classified parent, a passed
@@ -775,7 +775,7 @@ requirements:
   source_ids: [UN_QUALITIES_3@1.1.2, REG_ISO26262-9_1@1.1.1, REG_ARP4754B_1@1.1.1, REG_DO178C_2@1.1.1, REG_IEC61508-4_1@1.1.1, REG_IEC61508-1_1@1.1.1, REG_IEC61508-2_1@1.1.1, REG_IEC62304_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_71
@@ -789,14 +789,14 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_72
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Verification
   object_text: show every finding of the customer in a baseline with its evaluation - whether it is
     evaluated or open, by whom, and where the evaluation is written
   source_ids: [UN_ANSWERS_19@1.1.2, REG_FDADI_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_73
@@ -811,7 +811,7 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_74
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Verification
   object_text: show for every work product its status, who approved it and when, and its reviews in their
     order - the criteria, the result per criterion, who reviewed it, when, the revision reviewed, and the
@@ -819,7 +819,7 @@ requirements:
   source_ids: [UN_ANSWERS_18@1.1.2, UN_ANSWERS_20@1.1.2, UN_ANSWERS_22@1.1.2, REG_FDADI_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_75
@@ -833,14 +833,14 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_76
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Verification
   object_text: count a passed inspection of the realization of a requirement - a review of the code or
     document that realizes it - as its verification, where its verification method is inspection
   source_ids: [UN_ANSWERS_11@1.1.2, UN_ANSWERS_18@1.1.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_77
@@ -960,33 +960,33 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_88
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Access
   object_text: show every user only the data of the organizations and projects their role grants
   source_ids: [UN_QUALITIES_10@1.1.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted, 3_demo
 - object_key: SYS_89
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Audit
   object_text: delete the record of what users did after the period set
   source_ids: [UN_QUALITIES_14@1.1.2, REG_EU2016-679_1@1.1.1, REG_BetrVG_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted, 3_demo
 - object_key: SYS_90
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Access
   object_text: show the record of what users did only to the roles allowed to see it
   source_ids: [UN_QUALITIES_14@1.1.2, REG_EU2016-679_1@1.1.1, REG_BetrVG_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 3_selfhosted, 3_demo
 - object_key: SYS_91
@@ -1021,25 +1021,25 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_94
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Configuration
   object_text: take the levels of the process of a customer, their names and the chain of their steps
     from a configuration, and use them in every view instead of those of a reference model
   source_ids: [UN_QUALITIES_28@1.1.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_95
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Provenance
   object_text: show in every report which data set, which revision and which build of the system it was
     made from
   source_ids: [UN_ANSWERS_38@1.1.3, UN_QUALITIES_8@1.1.2, REG_FDADI_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_96
