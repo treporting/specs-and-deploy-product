@@ -80,15 +80,28 @@ analysis, its threats share level h1 with the hazards (`safety/hazard-and-risk-a
 
   A report is not a record. A report is made from the data at one moment; a record is what
   treporting keeps as evidence.
+- **head**: the row of headers of the trace of one project, in their order: the levels of its
+  repositories one after another, those of the requirements project first. Each header is a level
+  of `levels.yaml` of specs-and-deploy-process, with the name the project gives it, such as `SR` or
+  `SWE.4 TC`. Which levels a project has is not read from its repositories; the operator sets it
+  with the import. Data of a level the head does not name is not shown, and is reported. A level
+  the head has no header for is walked through: the trace shows what hangs below it.
+- **level below**: for a requirement on `rN`, every requirement level `rM` of the head with
+  `M > N`, not only `rN+1`. Whether that level holds objects does not matter: a head with r6 and
+  no SA has a level below every SR.
+- **last requirement level**: the `rN` of the head with the greatest `N`. The code is written under
+  it. A requirement there misses no link, as there is no level below; it misses code. r7 in the
+  head of product, r5 in that of process & tools.
 - **gap**: a place in the trace where something is missing that the trace expects:
-  - a link to the level below
+  - a link to the level below, where the head has one
   - a test, where the requirement is verified by test
   - a result of a test
 
   For example, SR_11 is verified by test but has no test case: the trace has a gap at SR_11. The
   opposite of a gap is covered.
 - **maturity**: how far a requirement has got along the chain of the process in use (UN_ANSWERS_1).
-  The chain is the row of headers of the trace, such as SYS.2, SWE.1, SWE.3, SWE.4 TC and SWE.4 TR.
+  The chain is the head, from the level of the requirement down, such as SYS.2, SWE.1, SWE.3,
+  SWE.4 TC and SWE.4 TR.
   A requirement reaches a step where it has an object under that header; a test result only where
   it passed. How the steps are counted is decided below the two tables.
 
@@ -146,3 +159,4 @@ branch below the requirement reaches it. The rule is fixed; no user can choose a
 | 9.1.1 | 2026-11-17 | The needs in one file per function | #18 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 10.1.1 | 2026-11-17 | Keys without a leading zero | specs-and-deploy-process#679 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 11.1.1 | 2026-11-30 | Two functions, ANSWERS and QUALITIES, and the classes as their features; SETUP in OPERATE; new keys | #102 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 12.1.1 | 2026-12-03 | Terms: head, level below, last requirement level; gap and maturity by them | #108 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
