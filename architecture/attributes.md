@@ -327,7 +327,7 @@ reviewed and approved the way a requirement is.
 |---|---|
 | Meaning | what the requirements it implements carry, all of them together: feature and function added, priority and safety the higher one, launched wherever any of them is |
 | Comes from | derived - always from the requirements; code has none of its own, so the originals stay empty |
-| Prototype | same in the model; its generator writes the original `priority` from `mpriority` - see the deviations of the generator |
+| Prototype | same |
 
 ### component
 
@@ -523,7 +523,6 @@ the generator is taken over.
 | `status` of a test result | writes `mstatus` only, the original stays empty | the original as a source system would write it - `pass`, `fail`, `skip` - and `mstatus` mapped from it |
 | `priority`, `status`, `platform_launch` of a hazard or measure | writes the originals from the mapped values (`settleHazard`) | the original as a source writes it, or empty |
 | `status` of a clause | takes `mstatus` from the first requirement that addresses it, and writes the original from it | its own original, `mstatus` mapped from it |
-| `priority` of code | writes the original from `mpriority`: `Priority = high` | the original empty |
 
 ## Open
 
