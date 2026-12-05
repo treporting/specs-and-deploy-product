@@ -15,8 +15,8 @@ flowchart LR
   assistant((assistant))
 
   subgraph treporting
-    exsys[extractor-SYSTEM<br>one per system]
-    excon[extractor-content<br>a package per kind of content]
+    exsys[connector-SYSTEM<br>one per system]
+    excon[extractor-trace<br>a package per kind of content]
     conv[converter-trace]
     stor[storage-trace<br>import]
     rep[reporter-trace]
@@ -52,26 +52,27 @@ flowchart LR
 | reporter-trace | ARC_2 |
 | storage-trace | ARC_3 |
 | converter-trace | ARC_4 |
-| extractor-content | ARC_5 |
-| extractor-SYSTEM | ARC_6 |
+| extractor-trace | ARC_5 |
+| connector-SYSTEM | ARC_6 |
 | mcp-trace | ARC_51 |
 | generator-trace | ARC_291 |
 
 A subsystem in a folder of a repo is named in two forms with one meaning: `reporter-trace`, its
-name followed by the repo, and `trace/reporter`, the repo and its folder, as the requirements of
-the architecture write it in `component`.
+name followed by the repo, and for the repo connector the repo followed by the system,
+`connector-git`; and `trace/reporter`, the repo and its folder, as the requirements of the
+architecture write it in `component`.
 
 There are two kinds of system:
 
 - **file-based** systems - SHAREPOINT, SVN, GIT, JFROG - only manage files: the content lies in
-  the folders and files themselves. extractor-content reads it: it takes the files from the
-  extractor of the system and hands them to a package for each kind of content, each a plug-in, a
-  program of its own that extractor-content starts (ARC_80).
+  the folders and files themselves. extractor-trace reads it: it takes the files from the
+  connector of the system and hands them to a package for each kind of content, each a plug-in, a
+  program of its own that extractor-trace starts (ARC_80).
 - **attribute-based** systems - DOORS, JIRA, a DMS, CODEBEAMER - hold items whose attributes are
   customized by each customer. The converter maps those attributes to the model, by a
   configuration file of the customer.
 
-Every system has an extractor of its own that lists and fetches what it holds. Converter,
+Every system has a connector of its own that lists and fetches what it holds. Converter,
 storage and reporter speak one language, the information model (ARC_21), whose contract is
 [attributes.md](attributes.md). Our own data in YAML has the schemas of ARC_22 as its contract, in
 [schemas/](https://github.com/treporting/specs-and-deploy-process/tree/main/schemas); each schema names it as `@refines ARC_22`, and is a draft of the gel schema. Both ways end in
@@ -211,9 +212,9 @@ Every item of data that goes across is a type, an attribute or a link of the inf
 computes from the data: the trace, the gaps, the states and their counts, the maturity, and what
 changed between two baselines.
 
-### ARC_14 system access (extractor-SYSTEM → system)
+### ARC_14 system access (connector-SYSTEM → system)
 
-The extractor of a system reaches the system per system: it lists the baselines the system holds -
+The connector of a system reaches the system per system: it lists the baselines the system holds -
 for a file-based system its tags and branches (ARC_57) - and lists and fetches what a baseline
 holds, with its identity in the system (ARC_58). It counts what a baseline holds by a query of its
 own, apart from the listing and fetching (ARC_59); a system with no count of its own, as GitHub
@@ -221,37 +222,37 @@ over its REST API, does not meet it, and its data set is then unverified (ARCD_2
 into the system (ARC_60, ARCR_1), and says a system it cannot reach, or a fetch that fails, with
 the cause (ARC_61).
 
-### ARC_15 files (extractor-SYSTEM → extractor-content)
+### ARC_15 files (connector-SYSTEM → extractor-trace)
 
-The extractor of a file-based system hands extractor-content the files of a baseline: first the
+The connector of a file-based system hands extractor-trace the files of a baseline: first the
 baseline, its name and its date (ARC_62), then each file with its path, its content, its kind and
 its identity in the system (ARC_63), and at the end that the files are all handed over, so that
 what spans several files - a link - is made after the last (ARC_64). The release a library is
 delivered into is not handed over here; it is in the configuration (ARC_20).
 
-### ARC_16 information (extractor-content → storage)
+### ARC_16 information (extractor-trace → storage)
 
-extractor-content hands the storage, over ARC_13, what it read from the files: the objects (ARC_65),
+extractor-trace hands the storage, over ARC_13, what it read from the files: the objects (ARC_65),
 the links, also where an end is missing (ARC_66), the files as work products (ARC_67), and per work
 product its reviews and the findings of the customer (ARC_68). Every value goes across as the file
 holds it, and beside it its mapped and intermediate value, which may be empty (ARC_69). What it
 could not read is named with the reason (ARC_70); what it read and refused is counted per kind, per
 type of link and per state (ARC_71); its errors and warnings go across with time and cause (ARC_72).
 
-### ARC_13 import (converter, extractor-content → storage)
+### ARC_13 import (converter, extractor-trace → storage)
 
 The storage takes the information of every system the same way, into the model of ARC_21 (ARC_73),
 and stores every value as it is handed, derives none (ARC_3). It builds from the same information
 the same data set on every import (ARC_74). After the import it counts what it stored, apart from
 the counts handed in (ARC_75); until the import is done the data set is marked as being filled
 (ARC_76). A data set of size large is imported, with the checks of Integrity, within the time given
-(ARC_77). What extractor-content and the converter hand over it stands in their requirements with
+(ARC_77). What extractor-trace and the converter hand over it stands in their requirements with
 `interface: information` and `interface: import`.
 
-### ARC_20 configuration (customer → extractor-SYSTEM, extractor-content, converter)
+### ARC_20 configuration (customer → connector-SYSTEM, extractor-trace, converter)
 
 The configuration of the customer is used on both ways into the storage. Each of the three uses it
-for what it does itself: the extractor-SYSTEM in reading the system, extractor-content and the
+for what it does itself: the connector-SYSTEM in reading the system, extractor-trace and the
 converter in mapping. The way of the file-based systems maps
 too: that our own YAML matches the model is chance. The configuration is taken from a file, from
 the command line and from the environment (ARC_78, ARCD_6), and it names per release the libraries
@@ -262,14 +263,14 @@ it delivers (ARC_79).
 ```
 way 1 - file-based (SHAREPOINT, SVN, GIT, JFROG)
 
-  system ──ARC_14──▶ extractor-SYSTEM ──ARC_15──▶ extractor-content ──ARC_16──▶ storage (import)
+  system ──ARC_14──▶ connector-SYSTEM ──ARC_15──▶ extractor-trace ──ARC_16──▶ storage (import)
                           ▲                             ▲
   customer ──▶ config ────┴────────────ARC_20───────────┘
 
 
 way 2 - attribute-based (DOORS, JIRA, DMS, CODEBEAMER)
 
-  system ──ARC_14──▶ extractor-SYSTEM ──ARC_19──▶ converter ──ARC_13──▶ storage (import)
+  system ──ARC_14──▶ connector-SYSTEM ──ARC_19──▶ converter ──ARC_13──▶ storage (import)
                           ▲                          ▲
   customer ──▶ config ────┴────────────ARC_20────────┘
 ```
@@ -320,7 +321,7 @@ the maxim, and bring a way of working, an audit trail of entries and a second tr
 
 ### ARCD_1 Independent count (SYS_23)
 
-**Decision**: the source system is counted by a query of its own (ARC_14), in the extractor of the system
+**Decision**: the source system is counted by a query of its own (ARC_14), in the connector of the system
 but in code apart from the reader, and the stored count is taken from the storage after the import. A reader never
 reports what it read as the count of the source system. Besides, a verifier of its own, apart from all
 subsystems, checks the data of treporting itself (the reference edgedb) and is run on request,
@@ -346,7 +347,7 @@ an assessor asks for it, rather than run on every import.
 ### ARCD_2 Import record (SYS_26, SYS_41)
 
 **Decision**: the import of the storage brings the four counts together - the count of the
-source system from the extractor of the system, read and refused from extractor-content or
+source system from the connector of the system, read and refused from extractor-trace or
 the converter, stored from the storage itself -, so it sets the state
 of the data set - complete, incomplete, or unverified when the source system has no count of its own - and
 keeps the import record. The storage keeps the record with the data set,
@@ -376,7 +377,7 @@ errors of an import are detected (REG_ISO26262-8_1, REG_IEC61508-3_1, REG_DO178C
 is never the original and is kept beside it under a name of its own, with a
 prefix: `M` for a value mapped - unified, translated or adapted to the model; where the original
 is empty, the mapped value of the parent -, `I` for an intermediate form, only for the status, where
-the original has to be transformed before it can be mapped. The converter or extractor-content
+the original has to be transformed before it can be mapped. The converter or extractor-trace
 hands the derived values to the storage beside the original, and either may be empty; the storage
 stores them as they are handed. When a rule changes, the derived values can be made again on the
 stored data set, back in time, so that the data need not be fetched from the source systems
@@ -384,7 +385,7 @@ again - a requirement that follows from this architecture, not from a need (ARC_
 realizes it yet: one that reads the stored data set, makes the derived values again and stores
 them.
 
-**Example**: the source system says `Status = 'im Review'`; extractor-content hands it
+**Example**: the source system says `Status = 'im Review'`; extractor-trace hands it
 and beside it `MStatus = 'review'`; the storage keeps both. A status kept per platform -
 `Status = "status_platform-1 = in Review_Vendor` / `status_platform-2 = open"` - is first transformed
 into `IStatus = "platform-1 = in Review` / `platform-2 = open"`; `MStatus` is then `review` when the
@@ -412,7 +413,7 @@ with `MSafety = 'ASIL D'` in its analysis (SYS_70); the import reads the data as
 
 **Decision**: what differs from customer to customer - the customized attributes of an
 attribute-based system and the values to be mapped - is a configuration file, read by one
-general mechanism: the converter for the attributes, the converter and extractor-content for
+general mechanism: the converter for the attributes, the converter and extractor-trace for
 the values. Only what a configuration cannot say goes into code of its own, in a private repo per
 system and customer, such as converter-doors-acme.
 
@@ -472,11 +473,11 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
   the licence of an installation is proved. None exists yet. They would be in the product, checked
   per route - role, rights, licence -, under the Elastic License 2.0, in a directory of their own
   per repo.
-- `treporting = 1_demo` - **Repos**: the repos of extractor-content and of the extractors per system
-  are not created yet. reporter-annotations becomes the package annotations of extractor-content.
+- `treporting = 1_demo` - **Repos**: the repo connector, with a connector per system, is not
+  created yet. reporter-annotations becomes the package annotations of extractor-trace.
 
 - `treporting = 1_demo` - **Interfaces**: the sections of ARC_17 to ARC_19 are not written yet;
-  of ARC_13 only the part of extractor-content.
+  of ARC_13 only the part of extractor-trace.
   ARC_11 describes the routes there are; no route answers yet the findings of the plausibility
   check (SYS_71), the states of the code (SYS_77), a report of the views chosen (SYS_85), or the
   record of what users did (SYS_90).
@@ -517,3 +518,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 30.1.1 | 2026-12-03 | ARC_56: the newest release for PUT /configuration only | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 31.1.1 | 2026-12-03 | Two forms of the name of a subsystem, one meaning: reporter-trace and trace/reporter | #118 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 32.1.1 | 2026-12-03 | ARC_12: the table with every requirement on StorageSource that hands an item; every item of data one of ARC_21 | #57 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 33.1.1 | 2026-12-05 | extractor-SYSTEM becomes connector-SYSTEM in the repo connector, extractor-content becomes extractor-trace; the two forms of a name for the repo connector | #128 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

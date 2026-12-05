@@ -355,8 +355,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_57
-  object_version: '2.1.1'
-  component: extractor-system
+  object_version: '3.1.1'
+  component: connector/system
   interface: system access
   object_text: 'baselines: list the baselines the system holds - for a file-based system its tags
     and branches - each with its identity in the system and its date'
@@ -366,8 +366,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_58
-  object_version: '2.1.1'
-  component: extractor-system
+  object_version: '3.1.1'
+  component: connector/system
   interface: system access
   object_text: 'listing and fetching: list and fetch what a baseline holds, as it is in that
     baseline, with its identity in the system - revision, commit'
@@ -377,8 +377,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_59
-  object_version: '2.1.1'
-  component: extractor-system
+  object_version: '3.1.1'
+  component: connector/system
   interface: system access
   object_text: 'count of its own: count what a baseline holds per kind by a query of its own, in
     code apart from the listing and fetching'
@@ -388,8 +388,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_60
-  object_version: '2.1.1'
-  component: extractor-system
+  object_version: '3.1.1'
+  component: connector/system
   interface: system access
   object_text: 'read only: never write into the system'
   source_ids: [ARCR_1@1.1.1]
@@ -398,8 +398,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_61
-  object_version: '2.1.1'
-  component: extractor-system
+  object_version: '3.1.1'
+  component: connector/system
   interface: system access
   object_text: 'access error: say a system that cannot be reached, or a fetch that fails, with the
     cause'
@@ -409,8 +409,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_62
-  object_version: '2.1.1'
-  component: extractor-system
+  object_version: '3.1.1'
+  component: connector/system
   interface: files
   object_text: 'baseline first: name the baseline - its name and its date - before its files'
   source_ids: [SYS_8@1.1.1, SYS_17@1.1.1]
@@ -419,8 +419,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_63
-  object_version: '2.1.1'
-  component: extractor-system
+  object_version: '3.1.1'
+  component: connector/system
   interface: files
   object_text: 'file: hand each file with its path, its content, its kind and its identity in the
     system - the system, the revision of the file'
@@ -430,8 +430,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_64
-  object_version: '2.1.1'
-  component: extractor-system
+  object_version: '3.1.1'
+  component: connector/system
   interface: files
   object_text: 'end: say when the files of a baseline are all handed over, so that what spans
     several files - a link - is made after the last'
@@ -441,8 +441,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_65
-  object_version: '2.1.1'
-  component: trace/extractor-content
+  object_version: '3.1.1'
+  component: trace/extractor
   interface: information
   object_text: 'objects: hand every object read - requirement, test case, test procedure, test
     result, piece of code - with its scope, key, level, state and the person responsible, as read;
@@ -453,8 +453,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_66
-  object_version: '2.1.1'
-  component: trace/extractor-content
+  object_version: '3.1.1'
+  component: trace/extractor
   interface: information
   object_text: 'links: hand every link read, with its type and its two ends, also where an end is
     missing'
@@ -464,8 +464,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_67
-  object_version: '2.1.1'
-  component: trace/extractor-content
+  object_version: '3.1.1'
+  component: trace/extractor
   interface: information
   object_text: 'work products: hand each file read as a work product with its baseline, revision,
     level, kind and store'
@@ -475,8 +475,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_68
-  object_version: '2.1.1'
-  component: trace/extractor-content
+  object_version: '3.1.1'
+  component: trace/extractor
   interface: information
   object_text: 'reviews and findings: hand per work product its status, its approval and its reviews
     - criteria, result per criterion, reviewer, time, revision reviewed -, and every finding of the
@@ -487,8 +487,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_69
-  object_version: '3.1.1'
-  component: trace/extractor-content
+  object_version: '4.1.1'
+  component: trace/extractor
   interface: information
   object_text: 'as read: hand every value as the file holds it, an unknown value apart from an empty
     one, and beside it its mapped (`M`) and intermediate (`I`) value, which may be empty'
@@ -498,8 +498,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_70
-  object_version: '2.1.1'
-  component: trace/extractor-content
+  object_version: '3.1.1'
+  component: trace/extractor
   interface: information
   object_text: 'refused: name every object it could not read, with the reason'
   source_ids: [SYS_22@1.1.1]
@@ -508,8 +508,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_71
-  object_version: '2.1.1'
-  component: trace/extractor-content
+  object_version: '3.1.1'
+  component: trace/extractor
   interface: information
   object_text: 'counted: hand per kind of object, per type of link and per state how many were read
     and how many refused'
@@ -519,8 +519,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_72
-  object_version: '2.1.1'
-  component: trace/extractor-content
+  object_version: '3.1.1'
+  component: trace/extractor
   interface: information
   object_text: 'errors: hand its errors and warnings with time and cause'
   source_ids: [SYS_38@1.1.1]
@@ -582,8 +582,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_78
-  object_version: '2.1.1'
-  component: extractor-system
+  object_version: '3.1.1'
+  component: connector/system
   interface: configuration
   object_text: 'sources: take the configuration from a file, from the command line and from the
     environment, each part from any of them'
@@ -593,8 +593,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_79
-  object_version: '2.1.1'
-  component: extractor-system
+  object_version: '3.1.1'
+  component: connector/system
   interface: configuration
   object_text: 'releases: name per release the libraries it delivers, of one subsystem or of several,
     in their order in time'
@@ -604,8 +604,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_80
-  object_version: '2.1.1'
-  component: trace/extractor-content
+  object_version: '3.1.1'
+  component: trace/extractor
   object_text: 'plug-ins: start a package for each kind of content as a program of its own'
   source_ids: [SYS_22@1.1.1]
   priority: 'medium'
@@ -632,8 +632,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_83
-  object_version: '1.1.1'
-  component: extractor-system
+  object_version: '2.1.1'
+  component: connector/system
   object_text: 'known content: hand every fault of a data set of known content as the system holds
     it, unrepaired'
   source_ids: [SYS_27@2.1.1]
@@ -642,8 +642,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_84
-  object_version: '1.1.1'
-  component: extractor-system
+  object_version: '2.1.1'
+  component: connector/system
   object_text: 'size large: list and fetch a data set of size large within its share of the time
     given'
   source_ids: [SYS_53@1.1.1]
@@ -652,8 +652,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_85
-  object_version: '1.1.1'
-  component: extractor-system
+  object_version: '2.1.1'
+  component: connector/system
   interface: configuration
   object_text: 'configuration check: check a configuration against the data of its system before it
     is used, and name every attribute and every value it does not map'
@@ -664,7 +664,7 @@ requirements:
   verification_method: [test]
 - object_key: ARC_86
   object_version: '1.1.1'
-  component: extractor-system
+  component: connector/system
   object_text: 'secure default: be delivered with a secure configuration by default'
   source_ids: [SYS_64@1.1.1]
   priority: 'medium'
@@ -672,8 +672,8 @@ requirements:
   status: draft
   verification_method: [test]
 - object_key: ARC_87
-  object_version: '1.1.1'
-  component: trace/extractor-content
+  object_version: '2.1.1'
+  component: trace/extractor
   interface: information
   object_text: 'carried attributes: hand per object its safety class, function, feature, priority,
     platform and launch as the file holds them'
@@ -683,8 +683,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_88
-  object_version: '1.1.1'
-  component: trace/extractor-content
+  object_version: '2.1.1'
+  component: trace/extractor
   interface: information
   object_text: 'baseline: hand every object with the baseline its file was read in'
   source_ids: [SYS_17@1.1.1]
@@ -693,8 +693,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_89
-  object_version: '1.1.1'
-  component: trace/extractor-content
+  object_version: '2.1.1'
+  component: trace/extractor
   object_text: 'same reading: read the same files to the same objects on every import'
   source_ids: [SYS_24@2.1.1]
   priority: 'medium'
@@ -702,8 +702,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_90
-  object_version: '1.1.1'
-  component: trace/extractor-content
+  object_version: '2.1.1'
+  component: trace/extractor
   interface: information
   object_text: 'known content: hand every fault of a data set of known content as the files hold it,
     unrepaired'
@@ -713,8 +713,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_91
-  object_version: '1.1.1'
-  component: trace/extractor-content
+  object_version: '2.1.1'
+  component: trace/extractor
   object_text: 'size large: read a data set of size large within its share of the time given'
   source_ids: [SYS_53@1.1.1]
   priority: 'medium'
@@ -722,8 +722,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_92
-  object_version: '1.1.1'
-  component: trace/extractor-content
+  object_version: '2.1.1'
+  component: trace/extractor
   interface: configuration
   object_text: 'mapping: map values by the configuration file of the customer, and by code of the
     customer kept outside the core only where the configuration cannot say it'
@@ -733,8 +733,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_93
-  object_version: '1.1.1'
-  component: trace/extractor-content
+  object_version: '2.1.1'
+  component: trace/extractor
   interface: configuration
   object_text: 'place of the customer: read the configurations and catalogues of a customer from the
     place the operator sets for it, apart from those of other customers and outside the
@@ -746,7 +746,7 @@ requirements:
   verification_method: [test]
 - object_key: ARC_94
   object_version: '1.1.1'
-  component: trace/extractor-content
+  component: trace/extractor
   object_text: 'secure default: be delivered with a secure configuration by default'
   source_ids: [SYS_64@1.1.1]
   priority: 'medium'
@@ -754,8 +754,8 @@ requirements:
   status: draft
   verification_method: [test]
 - object_key: ARC_95
-  object_version: '1.1.1'
-  component: trace/extractor-content
+  object_version: '2.1.1'
+  component: trace/extractor
   interface: information
   object_text: 'derived beside: hand a value it derives beside the value as read, under `M` or `I`,
     never in its place'
@@ -765,8 +765,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_96
-  object_version: '1.1.1'
-  component: trace/extractor-content
+  object_version: '2.1.1'
+  component: trace/extractor
   interface: information
   object_text: 'plausibility apart: hand every object whatever a check of plausibility finds; a
     check never stops or changes what is handed'
@@ -2684,8 +2684,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_283
-  object_version: '1.1.1'
-  component: trace/extractor-content
+  object_version: '2.1.1'
+  component: trace/extractor
   interface: configuration
   object_text: 'sources: take the configuration from a file, from the command line and from the
     environment, each part from any of them'
@@ -2825,23 +2825,23 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_5
-  object_version: '3.5.1'
+  object_version: '4.1.1'
   kind: subsystem
-  repo: trace/extractor-content
+  repo: trace/extractor
   object_text: 'extracts the information the files of a file-based system hold - requirements, test
-    cases, test results, annotations -: it takes the files from the extractor of the system and hands
+    cases, test results, annotations -: it takes the files from the connector of the system and hands
     them to a package for each kind of content, each a plug-in, a program of its own that
-    extractor-content starts. The package annotations reads `@implements` and `@verifies` from Go
+    extractor-trace starts. The package annotations reads `@implements` and `@verifies` from Go
     files; it is the repo reporter-annotations today'
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [analysis]
 - object_key: ARC_6
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   kind: subsystem
-  repo: extractor-system
-  object_text: 'one per system, such as extractor-git or extractor-codebeamer: connects to it, lists and
+  repo: connector/system
+  object_text: 'one per system, such as connector/git or connector/codebeamer: connects to it, lists and
     fetches what it holds with its identity in the system - revision, commit - and counts it by a query
     of its own'
   priority: 'medium'
@@ -2888,39 +2888,39 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_13
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   kind: interface
   object_text: import
-  between: converter, extractor-content → storage
+  between: converter, extractor-trace → storage
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [analysis]
 - object_key: ARC_14
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   kind: interface
   object_text: system access
-  between: extractor-SYSTEM → system
+  between: connector-SYSTEM → system
   contract: 'per system: listing and fetching, and a query of its own for counting'
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [analysis]
 - object_key: ARC_15
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   kind: interface
   object_text: files
-  between: extractor-SYSTEM → extractor-content
+  between: connector-SYSTEM → extractor-trace
   contract: a file with its kind and its identity in the system
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [analysis]
 - object_key: ARC_16
-  object_version: '1.3.1'
+  object_version: '1.3.2'
   kind: interface
   object_text: information
-  between: extractor-content → storage
+  between: extractor-trace → storage
   contract: the information extracted, per kind, over ARC_13; for annotations the format of formats.md
   priority: 'medium'
   safety: ''
@@ -2949,17 +2949,17 @@ elements:
   object_version: '1.1.1'
   kind: interface
   object_text: items
-  between: extractor-SYSTEM → converter
+  between: connector-SYSTEM → converter
   contract: an item with its attributes as the system holds them, and its identity in the system
   priority: 'medium'
   safety: ''
   status: draft
   verification_method: [analysis]
 - object_key: ARC_20
-  object_version: '2.1.1'
+  object_version: '2.1.2'
   kind: interface
   object_text: configuration
-  between: customer → extractor-SYSTEM, extractor-content, converter
+  between: customer → connector-SYSTEM, extractor-trace, converter
   contract: 'the mapping of attributes and of values, where a file one per customer; the import of an
     rproject, one file per rproject: architecture/schemas/configuration.schema.json'
   priority: 'medium'
