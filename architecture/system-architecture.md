@@ -23,6 +23,8 @@ flowchart LR
     view[viewer-trace]
     mcp[mcp-trace]
     gen[generator-trace]
+    rcon[reporter-connector]
+    vcon[viewer-connector]
   end
 
   files -- ARC_14 --> exsys
@@ -42,6 +44,9 @@ flowchart LR
   idp -- ARC_17 --> rep
   rep -- ARC_18 --> stor
   gen -- ARC_292 --> stor
+  exsys -- ARC_297 --> rcon
+  rcon -- ARC_296 --> vcon
+  vcon --> user
 ```
 
 **Table subsystems** - the subsystems and their ids
@@ -56,6 +61,8 @@ flowchart LR
 | connector-SYSTEM | ARC_6 |
 | mcp-trace | ARC_51 |
 | generator-trace | ARC_291 |
+| viewer-connector | ARC_294 |
+| reporter-connector | ARC_295 |
 
 A subsystem in a folder of a repo is named in two forms with one meaning: `reporter-trace`, its
 name followed by the repo, and for the repo connector the repo followed by the system,
@@ -293,6 +300,19 @@ so a test asks the data it looks at how many of something to expect. The same si
 data. The storage answers from the tree in memory (ARC_26), and writes it whole into a data set of
 the mode database or file, so that these answer the same (ARC_293).
 
+### ARC_296 REST API reporter-connector - viewer-connector
+
+viewer-connector asks reporter-connector what a source system holds before it is imported: level
+by level, from its organizations down to the files of a branch or tag (ARC_302), the content of a
+file chosen (ARC_303), the commits of a branch (ARC_304) and the users (ARC_305).
+
+### ARC_297 content connector-SYSTEM - reporter-connector
+
+reporter-connector asks the connector-SYSTEM of the system chosen: the connector lists what the
+system holds, level by level (ARC_298), fetches a file chosen (ARC_299), and lists the commits of
+a branch (ARC_300) and the users (ARC_301). So only the connector speaks to the system, over
+ARC_14.
+
 ## Rationale
 
 The principles every decision below follows.
@@ -521,3 +541,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 33.1.1 | 2026-12-05 | extractor-SYSTEM becomes connector-SYSTEM in the repo connector, extractor-content becomes extractor-trace; the two forms of a name for the repo connector | #128 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 34.1.1 | 2026-12-05 | connector-git becomes connector-github, the system GIT GITHUB | #130 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 35.1.1 | 2026-12-05 | each interface named by its kind, then who offers it and who uses it; the heading of its section the name alone | #137 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 36.1.1 | 2026-12-05 | viewer-connector and reporter-connector, their interfaces ARC_296 and ARC_297, to show what a source system holds | #132 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
