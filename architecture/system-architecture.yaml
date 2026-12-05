@@ -363,7 +363,7 @@ requirements:
   source_ids: [SYS_17@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_58
   object_version: '3.1.1'
@@ -374,7 +374,7 @@ requirements:
   source_ids: [SYS_15@1.1.1, SYS_22@1.1.1, SYS_24@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_59
   object_version: '3.1.1'
@@ -385,7 +385,7 @@ requirements:
   source_ids: [SYS_23@2.1.1, ARCD_1@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_60
   object_version: '3.1.1'
@@ -395,7 +395,7 @@ requirements:
   source_ids: [ARCR_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_61
   object_version: '3.1.1'
@@ -406,7 +406,7 @@ requirements:
   source_ids: [SYS_22@1.1.1, SYS_38@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_62
   object_version: '3.1.1'
@@ -416,7 +416,7 @@ requirements:
   source_ids: [SYS_8@1.1.1, SYS_17@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_63
   object_version: '3.1.1'
@@ -427,7 +427,7 @@ requirements:
   source_ids: [SYS_15@1.1.1, SYS_24@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_64
   object_version: '3.1.1'
@@ -438,7 +438,7 @@ requirements:
   source_ids: [SYS_2@1.1.1, SYS_12@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_65
   object_version: '3.1.1'
@@ -450,7 +450,7 @@ requirements:
   source_ids: [SYS_7@1.1.1, SYS_8@1.1.1, SYS_22@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_66
   object_version: '3.1.1'
@@ -461,7 +461,7 @@ requirements:
   source_ids: [SYS_2@1.1.1, SYS_12@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_67
   object_version: '3.1.1'
@@ -472,7 +472,7 @@ requirements:
   source_ids: [SYS_15@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_68
   object_version: '3.1.1'
@@ -484,7 +484,7 @@ requirements:
   source_ids: [SYS_72@1.1.1, SYS_74@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_69
   object_version: '4.1.1'
@@ -495,7 +495,7 @@ requirements:
   source_ids: [SYS_28@1.1.1, ARCD_3@3.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_70
   object_version: '3.1.1'
@@ -505,7 +505,7 @@ requirements:
   source_ids: [SYS_22@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_71
   object_version: '3.1.1'
@@ -516,7 +516,7 @@ requirements:
   source_ids: [SYS_23@2.1.1, ARCD_2@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_72
   object_version: '3.1.1'
@@ -526,7 +526,7 @@ requirements:
   source_ids: [SYS_38@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_73
   object_version: '2.1.1'
@@ -590,7 +590,7 @@ requirements:
   source_ids: [ARCD_6@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_79
   object_version: '3.1.1'
@@ -601,7 +601,7 @@ requirements:
   source_ids: [SYS_17@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_80
   object_version: '3.1.1'
@@ -610,7 +610,7 @@ requirements:
   source_ids: [SYS_22@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_81
   object_version: '1.1.1'
@@ -639,7 +639,7 @@ requirements:
   source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_84
   object_version: '2.1.1'
@@ -649,7 +649,7 @@ requirements:
   source_ids: [SYS_53@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_85
   object_version: '2.1.1'
@@ -660,7 +660,7 @@ requirements:
   source_ids: [SYS_61@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_86
   object_version: '1.1.1'
@@ -680,7 +680,7 @@ requirements:
   source_ids: [SYS_11@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_88
   object_version: '2.1.1'
@@ -690,7 +690,7 @@ requirements:
   source_ids: [SYS_17@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_89
   object_version: '2.1.1'
@@ -699,7 +699,7 @@ requirements:
   source_ids: [SYS_24@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_90
   object_version: '2.1.1'
@@ -710,7 +710,7 @@ requirements:
   source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_91
   object_version: '2.1.1'
@@ -719,7 +719,7 @@ requirements:
   source_ids: [SYS_53@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_92
   object_version: '2.1.1'
@@ -730,7 +730,7 @@ requirements:
   source_ids: [SYS_60@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_93
   object_version: '2.1.1'
@@ -742,7 +742,7 @@ requirements:
   source_ids: [SYS_62@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_94
   object_version: '1.1.1'
@@ -762,7 +762,7 @@ requirements:
   source_ids: [SYS_68@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_96
   object_version: '2.1.1'
@@ -773,7 +773,7 @@ requirements:
   source_ids: [SYS_101@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_97
   object_version: '1.1.1'
@@ -2692,7 +2692,7 @@ requirements:
   source_ids: [ARCD_6@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_284
   object_version: '1.1.1'
@@ -2835,7 +2835,7 @@ elements:
     files; it is the repo reporter-annotations today'
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_6
   object_version: '2.1.1'
@@ -2846,7 +2846,7 @@ elements:
     of its own'
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_51
   object_version: '1.3.1'
@@ -2894,7 +2894,7 @@ elements:
   between: converter, extractor-trace → storage
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_14
   object_version: '1.2.2'
@@ -2904,7 +2904,7 @@ elements:
   contract: 'per system: listing and fetching, and a query of its own for counting'
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_15
   object_version: '1.2.2'
@@ -2914,7 +2914,7 @@ elements:
   contract: a file with its kind and its identity in the system
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_16
   object_version: '1.3.2'
@@ -2924,7 +2924,7 @@ elements:
   contract: the information extracted, per kind, over ARC_13; for annotations the format of formats.md
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_17
   object_version: '1.1.1'
@@ -2964,7 +2964,7 @@ elements:
     rproject, one file per rproject: architecture/schemas/configuration.schema.json'
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_52
   object_version: '1.5.1'
