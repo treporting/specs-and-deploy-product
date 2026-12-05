@@ -416,3 +416,15 @@ requirements:
   status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_ANSWERS_41
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: CONFIG
+  object_text: Sees what a source system holds - its organizations, the repositories of each, their
+    branches and tags, the files of a branch or tag, the commits of a branch and its users - and reads
+    a file chosen.
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted
