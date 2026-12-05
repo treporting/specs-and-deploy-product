@@ -13,8 +13,8 @@ documents:
 - name: requirements/user-needs.md
   type: explanation
   level: r1
-  object_version: '12.1.1'
-  object_hash: '32039c8'
+  object_version: '13.1.1'
+  object_hash: 'b185c86'
   status: approved
   verification_method: [review]
 - name: requirements/system-requirements.md
