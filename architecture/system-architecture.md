@@ -116,7 +116,7 @@ uplink. The elements, the requirements and the ids of rationale and decisions ar
 Each interface between two subsystems, with what passes over it. Its requirements are in
 [system-architecture.yaml](system-architecture.yaml).
 
-### ARC_11 REST API (viewer-trace, mcp-trace → reporter-trace)
+### ARC_11 REST API reporter-trace - viewer-trace, mcp-trace
 
 The viewer and the MCP server ask the reporter over a REST API. The technical form is [rest-api.json](rest-api.json), in OpenAPI;
 this section says what goes across it. Every request names its scope (ARC_29) and may name the
@@ -154,7 +154,7 @@ within its time (SYS_52). A cell comes as the keys of its objects or as the coun
 (ARC_35): one table serves the single object of the trace (SYS_1) and the count of the states
 (SYS_5).
 
-### ARC_12 StorageSource (reporter-trace → storage-trace)
+### ARC_12 StorageSource storage-trace - reporter-trace
 
 The reporter reads the data sets of the storage through `StorageSource`. Behind it, the storage holds the data in one of four modes of operation: in a database
 server of its own (ARC_23), in a database run together with the reporter (ARC_24), in a data file
@@ -212,7 +212,7 @@ Every item of data that goes across is a type, an attribute or a link of the inf
 computes from the data: the trace, the gaps, the states and their counts, the maturity, and what
 changed between two baselines.
 
-### ARC_14 system access (connector-SYSTEM → system)
+### ARC_14 system access system - connector-SYSTEM
 
 The connector of a system reaches the system per system: it lists the baselines the system holds -
 for a file-based system its tags and branches (ARC_57) - and lists and fetches what a baseline
@@ -222,7 +222,7 @@ over its REST API, does not meet it, and its data set is then unverified (ARCD_2
 into the system (ARC_60, ARCR_1), and says a system it cannot reach, or a fetch that fails, with
 the cause (ARC_61).
 
-### ARC_15 files (connector-SYSTEM → extractor-trace)
+### ARC_15 files connector-SYSTEM - extractor-trace
 
 The connector of a file-based system hands extractor-trace the files of a baseline: first the
 baseline, its name and its date (ARC_62), then each file with its path, its content, its kind and
@@ -230,7 +230,7 @@ its identity in the system (ARC_63), and at the end that the files are all hande
 what spans several files - a link - is made after the last (ARC_64). The release a library is
 delivered into is not handed over here; it is in the configuration (ARC_20).
 
-### ARC_16 information (extractor-trace → storage)
+### ARC_16 information storage-trace - extractor-trace
 
 extractor-trace hands the storage, over ARC_13, what it read from the files: the objects (ARC_65),
 the links, also where an end is missing (ARC_66), the files as work products (ARC_67), and per work
@@ -239,7 +239,7 @@ holds it, and beside it its mapped and intermediate value, which may be empty (A
 could not read is named with the reason (ARC_70); what it read and refused is counted per kind, per
 type of link and per state (ARC_71); its errors and warnings go across with time and cause (ARC_72).
 
-### ARC_13 import (converter, extractor-trace → storage)
+### ARC_13 import storage-trace - converter-trace, extractor-trace
 
 The storage takes the information of every system the same way, into the model of ARC_21 (ARC_73),
 and stores every value as it is handed, derives none (ARC_3). It builds from the same information
@@ -249,7 +249,7 @@ the counts handed in (ARC_75); until the import is done the data set is marked a
 (ARC_77). What extractor-trace and the converter hand over it stands in their requirements with
 `interface: information` and `interface: import`.
 
-### ARC_20 configuration (customer → connector-SYSTEM, extractor-trace, converter)
+### ARC_20 configuration customer - connector-SYSTEM, extractor-trace, converter-trace
 
 The configuration of the customer is used on both ways into the storage. Each of the three uses it
 for what it does itself: the connector-SYSTEM in reading the system, extractor-trace and the
@@ -275,7 +275,7 @@ way 2 - attribute-based (DOORS, JIRA, DMS, CODEBEAMER)
   customer ──▶ config ────┴────────────ARC_20────────┘
 ```
 
-### ARC_52 Model Context Protocol (assistant → mcp-trace)
+### ARC_52 Model Context Protocol mcp-trace - assistant
 
 An assistant asks the MCP server over the Model Context Protocol. The server offers one tool per
 view of the viewer (ARC_53); each tool asks the reporter over the REST API (ARC_11) and answers its figures
@@ -285,7 +285,7 @@ how many rows it left out (ARC_54).
 The server answers from the one organization it is started with and never asks the assistant
 for it (ARC_55).
 
-### ARC_292 generated data (generator-trace → storage-trace)
+### ARC_292 generated data generator-trace - storage-trace
 
 The generator hands the storage one complete tree of the model of ARC_21, objects and links, with
 every fault of known content built in (ARC_129). The tree carries the sizes it was generated with,
@@ -520,3 +520,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 32.1.1 | 2026-12-03 | ARC_12: the table with every requirement on StorageSource that hands an item; every item of data one of ARC_21 | #57 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 33.1.1 | 2026-12-05 | extractor-SYSTEM becomes connector-SYSTEM in the repo connector, extractor-content becomes extractor-trace; the two forms of a name for the repo connector | #128 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 34.1.1 | 2026-12-05 | connector-git becomes connector-github, the system GIT GITHUB | #130 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 35.1.1 | 2026-12-05 | each interface named by its kind, then who offers it and who uses it; the heading of its section the name alone | #137 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
