@@ -7,7 +7,7 @@ requirement (r2).
 
 ```mermaid
 flowchart LR
-  files[(file-based<br>SHAREPOINT, SVN,<br>GIT, JFROG)]
+  files[(file-based<br>SHAREPOINT, SVN,<br>GITHUB, JFROG)]
   attrs[(attribute-based<br>DOORS, JIRA,<br>DMS, CODEBEAMER)]
   conf[/configuration<br>of the customer/]
   idp[proxy or identity provider]
@@ -59,12 +59,12 @@ flowchart LR
 
 A subsystem in a folder of a repo is named in two forms with one meaning: `reporter-trace`, its
 name followed by the repo, and for the repo connector the repo followed by the system,
-`connector-git`; and `trace/reporter`, the repo and its folder, as the requirements of the
+`connector-github`; and `trace/reporter`, the repo and its folder, as the requirements of the
 architecture write it in `component`.
 
 There are two kinds of system:
 
-- **file-based** systems - SHAREPOINT, SVN, GIT, JFROG - only manage files: the content lies in
+- **file-based** systems - SHAREPOINT, SVN, GITHUB, JFROG - only manage files: the content lies in
   the folders and files themselves. extractor-trace reads it: it takes the files from the
   connector of the system and hands them to a package for each kind of content, each a plug-in, a
   program of its own that extractor-trace starts (ARC_80).
@@ -261,7 +261,7 @@ it delivers (ARC_79).
 **Figure ways** - the two ways the data come into the storage
 
 ```
-way 1 - file-based (SHAREPOINT, SVN, GIT, JFROG)
+way 1 - file-based (SHAREPOINT, SVN, GITHUB, JFROG)
 
   system ──ARC_14──▶ connector-SYSTEM ──ARC_15──▶ extractor-trace ──ARC_16──▶ storage (import)
                           ▲                             ▲
@@ -519,3 +519,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 31.1.1 | 2026-12-03 | Two forms of the name of a subsystem, one meaning: reporter-trace and trace/reporter | #118 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 32.1.1 | 2026-12-03 | ARC_12: the table with every requirement on StorageSource that hands an item; every item of data one of ARC_21 | #57 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 33.1.1 | 2026-12-05 | extractor-SYSTEM becomes connector-SYSTEM in the repo connector, extractor-content becomes extractor-trace; the two forms of a name for the repo connector | #128 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 34.1.1 | 2026-12-05 | connector-git becomes connector-github, the system GIT GITHUB | #130 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

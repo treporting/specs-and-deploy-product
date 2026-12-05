@@ -72,7 +72,7 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 |---|---|
 | Meaning | when and by whom an object was created in its source system, and when and by whom it was last modified there |
 | Value | a time with its zone; the name of a person as the source system gives it |
-| Comes from | the source system, as it records it - DOORS, for instance, keeps *Created On*, *Created By*, *Last Modified On*, *Last Modified By*; for a file in GIT the commit gives them |
+| Comes from | the source system, as it records it - DOORS, for instance, keeps *Created On*, *Created By*, *Last Modified On*, *Last Modified By*; for a file in GITHUB the commit gives them |
 | Note | not the time of the import: that is in the import record. The names are personal data, kept only for the purposes set (UN_QUALITIES_14, SYS_44) |
 | Used by | REG_FDADI_1, data attributable to whom it comes from; SYS_16, what changed between two baselines |
 | Prototype | new - REG_FDADI_1: data attributable to whom it comes from |
@@ -463,7 +463,7 @@ the architecture. They are no objects in a document, and have `name` and `text` 
 | Type | Attributes | category | Links | Prototype |
 |---|---|---|---|---|
 | Project | name, text, status, mstatus | `rproject`, `lproject` | `parentOf`, `childOf` - the project tree; `storedAt` a system; `consistOf` baselines | same |
-| System | name, text, status, mstatus | `DOORS`, `GIT`, `SVN`, `DMS`, `JFROG`, ... | `assignedTo` a project; `consistOf` documents | same |
+| System | name, text, status, mstatus | `DOORS`, `GITHUB`, `SVN`, `DMS`, `JFROG`, ... | `assignedTo` a project; `consistOf` documents | same |
 | Baseline | name, level, text, start_at, end_at, status, mstatus | `release`, `library` | `parentOf`, `childOf`; `assignedTo` a project; `consistOf` documents | same |
 | Artifact - a document | system, module_id, revision, name, level, stream, platform, module_path, module_prefix, status, mstatus | the kind of document | - | renamed - `prefix` to `module_prefix`, the same thing |
 | Component | name, level, stream, text, status, mstatus | `rproject`, `lproject`, `component`, `unit` | `assignedFrom` the requirements allocated to it; `parentOf`, `childOf` - the design tree | same |
@@ -534,3 +534,4 @@ Prototype: same - the type `Header`.
 | 12.1.1 | 2026-12-03 | Test with test case and test procedure; Code; Head; the deviations of the m-attributes and of the generator gone, as the prototype keeps them now | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 13.1.1 | 2026-12-03 | views of a column set in the configuration, `risk` and `norm` among them | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 14.1.1 | 2026-12-03 | The LProject of a subsystem named as in `component` | #118 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 15.1.1 | 2026-12-05 | The system GIT becomes GITHUB | #130 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
