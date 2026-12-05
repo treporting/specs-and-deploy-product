@@ -2846,7 +2846,7 @@ elements:
     of its own'
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_51
   object_version: '1.3.1'
