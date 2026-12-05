@@ -23,9 +23,10 @@ differ from organization to organization as well.
 
 Two kinds of class: what treporting answers about the data of a customer, and what treporting
 itself has to be - the qualities of the product, after ISO/IEC 25010. The kind is the field
-`function` of a need, the class its field `feature`.
+`function` of a need, the class its field `feature`. The classes are examples; a need may name a class of
+its own, e.g. CONTENT (UN_ANSWERS_41).
 
-**Table classes** - each kind and its classes, and the question their needs answer
+**Table classes** - each kind and examples of its classes, and the question their needs answer
 
 | Function | Feature | Question |
 |---|---|---|
@@ -160,3 +161,4 @@ branch below the requirement reaches it. The rule is fixed; no user can choose a
 | 10.1.1 | 2026-11-17 | Keys without a leading zero | specs-and-deploy-process#679 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 11.1.1 | 2026-11-30 | Two functions, ANSWERS and QUALITIES, and the classes as their features; SETUP in OPERATE; new keys | #102 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 12.1.1 | 2026-12-03 | Terms: head, level below, last requirement level; gap and maturity by them | #108 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 13.1.1 | 2026-12-05 | The classes are examples; a need may name a class of its own | #133 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
