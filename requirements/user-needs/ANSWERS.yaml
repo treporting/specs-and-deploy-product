@@ -419,7 +419,7 @@ requirements:
 - object_key: UN_ANSWERS_41
   object_version: '1.1.1'
   function: ANSWERS
-  feature: CONFIG
+  feature: CONTENT
   object_text: Sees what a source system holds, e.g. its organizations, the repositories of each,
     their branches and tags, the files of a branch or tag, the commits of a branch and its users, and
     reads a file chosen.
@@ -427,4 +427,4 @@ requirements:
   safety: ''
   status: draft
   verification_method: [test]
-  platform_launch: treporting = 2_selfhosted
+  platform_launch: treporting = 1_demo
