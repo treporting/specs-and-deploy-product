@@ -39,6 +39,7 @@ requirement carries the functions of the needs it comes from - the classes of `u
 | Constraints | a duty set from outside, not asked for by a role |
 | Licensing | licensed features - see the section below |
 | Configuration | mapping the data of a customer by configuration |
+| Content | what a source system holds, before it is imported |
 | Delivery | what comes with a release: SBOM, secure default, security fixes |
 | Derived values | values derived from those read |
 | Plausibility | rules of plausibility and their findings |
@@ -148,3 +149,4 @@ against criteria; the verification method says how its realization is shown to m
 | 9.1.1 | 2026-11-21 | Integrity: source system, not source | #33 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 10.1.1 | 2026-11-21 | Modes of operation: set by the architecture | #34 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 11.1.1 | 2026-12-03 | Maturity: along the head, from the level of the requirement down; ASPICE as an example | #108 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 12.1.1 | 2026-12-05 | Features: Content, what a source system holds | #135 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
