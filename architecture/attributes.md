@@ -220,14 +220,14 @@ automated (traceability.md of specs-and-deploy-process, section Tests).
 
 | | |
 |---|---|
-| Meaning | as for a requirement |
-| Prototype | same |
+| Meaning | as for a requirement; the status of a test procedure is its change, as that of code (status under Code) |
+| Prototype | same; for the change of a test procedure as under Code |
 
 ### digest
 
 | | |
 |---|---|
-| Meaning | a hash of the text of a test procedure, for its change against the library before; a test procedure is code |
+| Meaning | a hash of the text of a test procedure, for its change against the last revision; a test procedure is code |
 | Comes from | derived, by the import |
 | Note | empty for a test case, and where nothing compares |
 | Prototype | same |
@@ -310,14 +310,15 @@ reviewed and approved the way a requirement is.
 | | |
 |---|---|
 | Original | empty - code has no status of its own |
-| Variants | `mstatus` - derived: the change against the library before, `new`, `changed` or `unchanged` |
-| Prototype | same |
+| Meaning | the change of a function, always against its last revision: `new` the first time it is in its file, or back in its file after it was deleted, as a new revision; `changed` where it differs from its last revision; `unchanged` where it equals it. Deleted is a function removed from its file |
+| Variants | `mstatus` - derived: `new`, `changed` or `unchanged` |
+| Prototype | changed - the prototype compares a function with where it last stood, also across a gap, and never calls it new again |
 
 ### digest
 
 | | |
 |---|---|
-| Meaning | a hash of the text of the code, for its change against the library before |
+| Meaning | a hash of the text of the code, for its change against the last revision |
 | Comes from | derived, by the import |
 | Prototype | same |
 
@@ -510,6 +511,7 @@ Prototype: same - the type `Header`.
 | `component` of a test result | new, derived from the test case | the tests per component |
 | `cstatus` of a clause | new: computed where needed | the compliance state is computed, not kept |
 | `applies_to`, `not_realized` of a clause | new | the regulatory requirements of treporting itself |
+| `mstatus` of code and of a test procedure | changed: back in its file after it was deleted, it is `new` again | only the last revision needs comparing |
 
 ## Open
 
@@ -535,3 +537,4 @@ Prototype: same - the type `Header`.
 | 13.1.1 | 2026-12-03 | views of a column set in the configuration, `risk` and `norm` among them | #107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 14.1.1 | 2026-12-03 | The LProject of a subsystem named as in `component` | #118 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 15.1.1 | 2026-12-05 | The system GIT becomes GITHUB | #130 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 16.1.1 | 2026-12-06 | The status of code and of a test procedure: its change against the last revision, what new, changed and unchanged mean | #140 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
