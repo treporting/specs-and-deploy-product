@@ -312,7 +312,7 @@ reviewed and approved the way a requirement is.
 | Original | empty - code has no status of its own |
 | Meaning | the change of a function, always against its last revision: `new` the first time it is in its file, or back in its file after it was deleted, as a new revision; `changed` where it differs from its last revision; `unchanged` where it equals it. Deleted is a function removed from its file |
 | Variants | `mstatus` - derived: `new`, `changed` or `unchanged` |
-| Prototype | changed - the prototype compares a function with where it last stood, also across a gap, and never calls it new again |
+| Prototype | same |
 
 ### digest
 
@@ -511,7 +511,6 @@ Prototype: same - the type `Header`.
 | `component` of a test result | new, derived from the test case | the tests per component |
 | `cstatus` of a clause | new: computed where needed | the compliance state is computed, not kept |
 | `applies_to`, `not_realized` of a clause | new | the regulatory requirements of treporting itself |
-| `mstatus` of code and of a test procedure | changed: back in its file after it was deleted, it is `new` again | only the last revision needs comparing |
 
 ## Open
 
@@ -538,3 +537,4 @@ Prototype: same - the type `Header`.
 | 14.1.1 | 2026-12-03 | The LProject of a subsystem named as in `component` | #118 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 15.1.1 | 2026-12-05 | The system GIT becomes GITHUB | #130 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 16.1.1 | 2026-12-06 | The status of code and of a test procedure: its change against the last revision, what new, changed and unchanged mean | #140 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 17.1.1 | 2026-12-06 | Code, status: Prototype `same`; Deviations from the prototype: the row of `mstatus` of code and of a test procedure removed | #142 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
