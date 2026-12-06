@@ -537,4 +537,4 @@ Prototype: same - the type `Header`.
 | 14.1.1 | 2026-12-03 | The LProject of a subsystem named as in `component` | #118 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 15.1.1 | 2026-12-05 | The system GIT becomes GITHUB | #130 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 16.1.1 | 2026-12-06 | The status of code and of a test procedure: its change against the last revision, what new, changed and unchanged mean | #140 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
-| 17.1.1 | 2026-12-06 | The status of code is no deviation from the prototype | #142 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 17.1.1 | 2026-12-06 | Code, status: Prototype `same`; Deviations from the prototype: the row of `mstatus` of code and of a test procedure removed | #142 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
