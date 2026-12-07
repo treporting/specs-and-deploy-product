@@ -2783,9 +2783,9 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_298
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: connector/system
-  interface: content connector-SYSTEM - reporter-connector
+  interface: content connector-SYSTEM - reporter-connector, extractor-trace
   object_text: 'content: list what a system holds, level by level: its organizations, the
     repositories of an organization, the branches and tags of a repository and the files of a branch
     or tag'
@@ -2795,30 +2795,30 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_299
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: connector/system
-  interface: content connector-SYSTEM - reporter-connector
-  object_text: 'file: fetch a file chosen, at a branch or tag'
-  source_ids: [SYS_103@1.1.1]
+  interface: files connector-SYSTEM - extractor-trace
+  object_text: 'file: read the content of a file chosen at a revision and a location'
+  source_ids: [SYS_103@3.1.1]
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [test]
 - object_key: ARC_300
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: connector/system
-  interface: content connector-SYSTEM - reporter-connector
-  object_text: 'commits: list the commits of a branch, each with its identity in the system, its
-    author, its date and the files it changed'
-  source_ids: [SYS_104@1.1.1]
+  interface: content connector-SYSTEM - reporter-connector, extractor-trace
+  object_text: 'revisions: list the revisions, each with its identity in the system, its author, its
+    date and the files it changed'
+  source_ids: [SYS_104@2.1.1]
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [test]
 - object_key: ARC_301
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: connector/system
-  interface: content connector-SYSTEM - reporter-connector
+  interface: content connector-SYSTEM - reporter-connector, extractor-trace
   object_text: 'users: list the users of a system'
   source_ids: [SYS_105@1.1.1]
   priority: 'medium'
@@ -2845,15 +2845,15 @@ requirements:
   source_ids: [SYS_103@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: obsolete
   verification_method: [test]
 - object_key: ARC_304
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: connector/reporter
   interface: REST API reporter-connector - viewer-connector
-  object_text: 'commits: answer the commits of a branch of a source system, each with its author,
-    its date and the files it changed'
-  source_ids: [SYS_104@1.1.1]
+  object_text: 'revisions: answer the revisions in a source system with their author, their date and
+    the files they changed'
+  source_ids: [SYS_104@2.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -2886,14 +2886,14 @@ requirements:
   source_ids: [SYS_103@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: obsolete
   verification_method: [test]
 - object_key: ARC_308
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: connector/viewer
-  object_text: 'commits: show the commits of a branch of a source system, each with its author, its
-    date and the files it changed'
-  source_ids: [SYS_104@1.1.1]
+  object_text: 'revisions: show the revisions in a source system with their author, their date and
+    the files they changed'
+  source_ids: [SYS_104@2.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -3141,10 +3141,10 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_297
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   kind: interface
-  object_text: content connector-SYSTEM - reporter-connector
-  between: reporter-connector → connector-SYSTEM
+  object_text: content connector-SYSTEM - reporter-connector, extractor-trace
+  between: reporter-connector, extractor-trace → connector-SYSTEM
   priority: 'medium'
   safety: ''
   status: approved
