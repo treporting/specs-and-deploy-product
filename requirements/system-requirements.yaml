@@ -1117,9 +1117,9 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 1_demo
 - object_key: SYS_103
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   feature: Content
-  object_text: show the content of a file chosen at a revision and a location in a source system
+  object_text: read the content of a file chosen at a revision and a location in a source system
   source_ids: [UN_ANSWERS_41@1.1.1]
   priority: 'medium'
   safety: ''
