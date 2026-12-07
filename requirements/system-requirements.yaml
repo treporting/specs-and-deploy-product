@@ -1117,9 +1117,9 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 1_demo
 - object_key: SYS_103
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   feature: Content
-  object_text: show the content of a file chosen in a source system, at a branch or tag
+  object_text: show the content of a file chosen at a revision and a location in a source system
   source_ids: [UN_ANSWERS_41@1.1.1]
   priority: 'medium'
   safety: ''
@@ -1127,10 +1127,10 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 1_demo
 - object_key: SYS_104
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   feature: Content
-  object_text: list the commits of a branch of a source system, each with its author, its date and
-    the files it changed
+  object_text: list the revisions in a source system with their author, their date and the files they
+    changed
   source_ids: [UN_ANSWERS_41@1.1.1]
   priority: 'medium'
   safety: ''
