@@ -43,7 +43,7 @@ requirement carries the functions of the needs it comes from - the classes of `u
 | Delivery | what comes with a release: SBOM, secure default, security fixes |
 | Derived values | values derived from those read |
 | Plausibility | rules of plausibility and their findings |
-| Verification | the verification - see the section below:<br>- the verification method of a requirement<br>- the status and reviews of a work product<br>- the findings of the customer and their evaluation |
+| Verification | the verification - see the section below:<br>- the verification method of a requirement<br>- the design technique of a test case<br>- the status and reviews of a work product<br>- the findings of the customer and their evaluation |
 
 ## Integrity
 
@@ -150,3 +150,4 @@ against criteria; the verification method says how its realization is shown to m
 | 10.1.1 | 2026-11-21 | Modes of operation: set by the architecture | #34 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 11.1.1 | 2026-12-03 | Maturity: along the head, from the level of the requirement down; ASPICE as an example | #108 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 12.1.1 | 2026-12-05 | Features: Content, what a source system holds | #135 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 13.1.1 | 2026-12-07 | Features: Verification, the design technique of a test case | #158 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
