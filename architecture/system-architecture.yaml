@@ -363,7 +363,7 @@ requirements:
   source_ids: [SYS_17@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_58
   object_version: '4.1.1'
@@ -461,7 +461,7 @@ requirements:
   source_ids: [SYS_60@1.2.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_65
   object_version: '4.1.1'
@@ -2814,7 +2814,7 @@ requirements:
   source_ids: [SYS_102@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_299
   object_version: '2.1.1'
