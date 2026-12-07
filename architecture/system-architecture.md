@@ -226,8 +226,9 @@ The connector of a system reaches the system per system: it logs in as the syste
 lists the baselines the system holds (ARC_57), and lists and fetches what a baseline holds, with its
 identity in the system (ARC_58). It counts what a baseline holds by a query of its own, apart from
 the listing and fetching (ARC_59); a system with no count of its own, as GitHub over its REST API,
-does not meet it, and its data set is then unverified (ARCD_2). It never writes into the system
-(ARC_60, ARCR_1), and says a system it cannot reach, or a fetch that fails, with the cause (ARC_61).
+does not meet it, and its data set is then unverified (ARCD_2). It never writes into the system and
+changes nothing it counts (ARC_60, ARCR_1), and says a system it cannot reach, or a fetch that
+fails, with the cause (ARC_61).
 
 ### ARC_15 files connector-SYSTEM - extractor-trace
 
@@ -324,6 +325,10 @@ treporting only reads the data of its users. It never writes into a source syste
 and never holds data that a user enters into treporting itself. What it writes are records of
 its own: the data set as read, the derived values beside it, the import records, the record of
 every report and the audit trail.
+
+A read leaves no trace in the system either. Otherwise every run of treporting would count as a
+use of a file. A cleanup rule that deletes files nobody has downloaded for months would then keep
+them.
 
 **Example**: a finding of the plausibility analysis is evaluated where the customer works - an
 attribute in DOORS, a ticket in JIRA linked to the requirement -, and treporting reads that
@@ -547,3 +552,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 38.1.1 | 2026-12-07 | the baselines and the content of a system with examples for GIT, GITHUB and SVN | #150 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 39.1.1 | 2026-12-07 | the connector logs in as the system asks (ARC_310) and hands a file with its attributes (ARC_311); ARC_14 without tags and branches | #152 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 40.1.1 | 2026-12-07 | folder, not directory, in ARC_57 and ARC_298; a property of a file or folder in ARC_311 | #154 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 41.1.1 | 2026-12-07 | a read leaves no trace in the system: ARC_60, ARCR_1 and ARC_14 | #156 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

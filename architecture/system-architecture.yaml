@@ -388,14 +388,15 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_60
-  object_version: '4.1.1'
+  object_version: '5.1.1'
   component: connector/system
   interface: system access system - connector-SYSTEM
-  object_text: 'read only: never write into the system'
+  object_text: 'read only: never write into the system, and leave what the system counts unchanged,
+    e.g. the download statistics of a file in JFROG'
   source_ids: [ARCR_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_61
   object_version: '4.1.1'
