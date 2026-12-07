@@ -417,7 +417,7 @@ requirements:
   source_ids: [SYS_22@1.2.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_62
   object_version: '4.1.1'
@@ -461,7 +461,7 @@ requirements:
   source_ids: [SYS_60@1.2.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_65
   object_version: '4.1.1'
