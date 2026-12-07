@@ -355,15 +355,15 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_57
-  object_version: '4.1.1'
+  object_version: '5.1.1'
   component: connector/system
   interface: system access system - connector-SYSTEM
-  object_text: 'baselines: list the baselines the system holds - for a file-based system its tags
-    and branches - each with its identity in the system and its date'
+  object_text: 'baselines: list the baselines the system holds, each with its identity in the system
+    and its date, e.g. the tags and branches in GIT, a directory at a revision in SVN'
   source_ids: [SYS_17@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_58
   object_version: '4.1.1'
@@ -2783,16 +2783,15 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_298
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: connector/system
   interface: content connector-SYSTEM - reporter-connector, extractor-trace
-  object_text: 'content: list what a system holds, level by level: its organizations, the
-    repositories of an organization, the branches and tags of a repository and the files of a branch
-    or tag'
+  object_text: 'content: list what a system holds, level by level, e.g. organizations, repositories,
+    branches and tags and files in GITHUB, repositories, directories and files in SVN'
   source_ids: [SYS_102@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_299
   object_version: '2.1.1'
@@ -2826,16 +2825,14 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_302
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: connector/reporter
   interface: REST API reporter-connector - viewer-connector
-  object_text: 'content: answer what a source system holds, level by level: its organizations, the
-    repositories of an organization, the branches and tags of a repository and the files of a branch
-    or tag'
+  object_text: 'content: answer what a source system holds, level by level, as ARC_298 lists it'
   source_ids: [SYS_102@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_303
   object_version: '1.1.1'
@@ -2869,15 +2866,13 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_306
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: connector/viewer
-  object_text: 'content: show what a source system holds, level by level: its organizations, the
-    repositories of an organization, the branches and tags of a repository and the files of a branch
-    or tag'
+  object_text: 'content: show what a source system holds, level by level, as ARC_298 lists it'
   source_ids: [SYS_102@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_307
   object_version: '1.1.1'

@@ -305,8 +305,7 @@ the mode database or file, so that these answer the same (ARC_293).
 ### ARC_296 REST API reporter-connector - viewer-connector
 
 viewer-connector asks reporter-connector what a source system holds before it is imported: level
-by level, from its organizations down to the files of a branch or tag (ARC_302), the revisions
-(ARC_304) and the users (ARC_305).
+by level (ARC_302), the revisions (ARC_304) and the users (ARC_305).
 
 ### ARC_297 content connector-SYSTEM - reporter-connector, extractor-trace
 
@@ -545,3 +544,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 35.1.1 | 2026-12-05 | each interface named by its kind, then who offers it and who uses it; the heading of its section the name alone | #137 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 36.1.1 | 2026-12-05 | viewer-connector and reporter-connector, their interfaces ARC_296 and ARC_297, to show what a source system holds | #132 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 37.1.1 | 2026-12-07 | extractor-trace also asks over ARC_297; the content of a file chosen goes to extractor-trace over ARC_15, not to reporter-connector and viewer-connector; revisions, not the commits of a branch | #148 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 38.1.1 | 2026-12-07 | the baselines and the content of a system with examples for GIT, GITHUB and SVN | #150 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
