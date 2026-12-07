@@ -183,6 +183,7 @@ and hands them to the reporter, the same for every mode.
 | test cases, test procedures and test results as kinds apart (ARC_42) | their states apart | SYS_8 |
 | on every level function, feature, priority, safety class, platform, launch and stream; the mapped value of priority and of platform and launch (ARC_43) | narrowing | SYS_9, SYS_11 |
 | per requirement its verification method, and per level whether it is verified (ARC_44) | a missing test case | SYS_2, SYS_73 |
+| per test case its design technique (ARC_312) | the design technique on the tests tab | SYS_106 |
 | per object its component and unit, and the components with their units (ARC_45) | narrowing the code | SYS_1 |
 | per requirements project its head: the levels in order, with key, name and views (ARC_46) | the levels of the trace | SYS_14, SYS_49 |
 | the work products with baseline, revision, level, kind and store, and the stores with their work products (ARC_47) | the work products of a baseline | SYS_15 |
@@ -553,3 +554,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 39.1.1 | 2026-12-07 | the connector logs in as the system asks (ARC_310) and hands a file with its attributes (ARC_311); ARC_14 without tags and branches | #152 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 40.1.1 | 2026-12-07 | folder, not directory, in ARC_57 and ARC_298; a property of a file or folder in ARC_311 | #154 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 41.1.1 | 2026-12-07 | a read leaves no trace in the system: ARC_60, ARCR_1 and ARC_14 | #156 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 42.1.1 | 2026-12-07 | Table source: the design technique of a test case (ARC_312) | #160 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
