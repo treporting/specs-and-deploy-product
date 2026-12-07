@@ -222,22 +222,22 @@ changed between two baselines.
 
 ### ARC_14 system access system - connector-SYSTEM
 
-The connector of a system reaches the system per system: it lists the baselines the system holds -
-for a file-based system its tags and branches (ARC_57) - and lists and fetches what a baseline
-holds, with its identity in the system (ARC_58). It counts what a baseline holds by a query of its
-own, apart from the listing and fetching (ARC_59); a system with no count of its own, as GitHub
-over its REST API, does not meet it, and its data set is then unverified (ARCD_2). It never writes
-into the system (ARC_60, ARCR_1), and says a system it cannot reach, or a fetch that fails, with
-the cause (ARC_61).
+The connector of a system reaches the system per system: it logs in as the system asks (ARC_310),
+lists the baselines the system holds (ARC_57), and lists and fetches what a baseline holds, with its
+identity in the system (ARC_58). It counts what a baseline holds by a query of its own, apart from
+the listing and fetching (ARC_59); a system with no count of its own, as GitHub over its REST API,
+does not meet it, and its data set is then unverified (ARCD_2). It never writes into the system
+(ARC_60, ARCR_1), and says a system it cannot reach, or a fetch that fails, with the cause (ARC_61).
 
 ### ARC_15 files connector-SYSTEM - extractor-trace
 
 The connector of a file-based system hands extractor-trace the files of a baseline: first the
 baseline, its name and its date (ARC_62), then each file with its path, its content, its kind and
-its identity in the system (ARC_63), and at the end that the files are all handed over, so that
-what spans several files - a link - is made after the last (ARC_64). The release a library is
-delivered into is not handed over here; it is in the configuration (ARC_20). The connector also
-hands extractor-trace the content of a file chosen at a revision and a location (ARC_299).
+its identity in the system (ARC_63) and with the attributes the system keeps for it (ARC_311), and
+at the end that the files are all handed over, so that what spans several files - a link - is made
+after the last (ARC_64). The release a library is delivered into is not handed over here; it is in
+the configuration (ARC_20). The connector also hands extractor-trace the content of a file chosen at
+a revision and a location (ARC_299).
 
 ### ARC_16 information storage-trace - extractor-trace
 
@@ -545,3 +545,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 36.1.1 | 2026-12-05 | viewer-connector and reporter-connector, their interfaces ARC_296 and ARC_297, to show what a source system holds | #132 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 37.1.1 | 2026-12-07 | extractor-trace also asks over ARC_297; the content of a file chosen goes to extractor-trace over ARC_15, not to reporter-connector and viewer-connector; revisions, not the commits of a branch | #148 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 38.1.1 | 2026-12-07 | the baselines and the content of a system with examples for GIT, GITHUB and SVN | #150 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 39.1.1 | 2026-12-07 | the connector logs in as the system asks (ARC_310) and hands a file with its attributes (ARC_311); ARC_14 without tags and branches | #152 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

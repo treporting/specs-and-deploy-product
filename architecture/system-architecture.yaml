@@ -408,6 +408,17 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: ARC_310
+  object_version: '1.1.1'
+  component: connector/system
+  interface: system access system - connector-SYSTEM
+  object_text: 'log in: log in to the system with the access the configuration names, as the system
+    asks, e.g. with a token in GITHUB, with basic, digest or NTLM in SVN'
+  source_ids: [SYS_22@1.2.2]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
 - object_key: ARC_62
   object_version: '4.1.1'
   component: connector/system
@@ -439,6 +450,18 @@ requirements:
   priority: 'medium'
   safety: ''
   status: approved
+  verification_method: [test]
+- object_key: ARC_311
+  object_version: '1.1.1'
+  component: connector/system
+  interface: files connector-SYSTEM - extractor-trace
+  object_text: 'attributes: hand each file with the attributes the system keeps for it, as the
+    system holds them, e.g. a property of a file in SVN, .gitattributes in GITHUB or a property in
+    JFROG'
+  source_ids: [SYS_60@1.2.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
   verification_method: [test]
 - object_key: ARC_65
   object_version: '4.1.1'
