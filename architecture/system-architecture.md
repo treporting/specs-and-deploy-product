@@ -45,6 +45,7 @@ flowchart LR
   rep -- ARC_18 --> stor
   gen -- ARC_292 --> stor
   exsys -- ARC_297 --> rcon
+  exsys -- ARC_297 --> excon
   rcon -- ARC_296 --> vcon
   vcon --> user
 ```
@@ -235,7 +236,8 @@ The connector of a file-based system hands extractor-trace the files of a baseli
 baseline, its name and its date (ARC_62), then each file with its path, its content, its kind and
 its identity in the system (ARC_63), and at the end that the files are all handed over, so that
 what spans several files - a link - is made after the last (ARC_64). The release a library is
-delivered into is not handed over here; it is in the configuration (ARC_20).
+delivered into is not handed over here; it is in the configuration (ARC_20). The connector also
+hands extractor-trace the content of a file chosen at a revision and a location (ARC_299).
 
 ### ARC_16 information storage-trace - extractor-trace
 
@@ -303,14 +305,14 @@ the mode database or file, so that these answer the same (ARC_293).
 ### ARC_296 REST API reporter-connector - viewer-connector
 
 viewer-connector asks reporter-connector what a source system holds before it is imported: level
-by level, from its organizations down to the files of a branch or tag (ARC_302), the content of a
-file chosen (ARC_303), the commits of a branch (ARC_304) and the users (ARC_305).
+by level, from its organizations down to the files of a branch or tag (ARC_302), the revisions
+(ARC_304) and the users (ARC_305).
 
-### ARC_297 content connector-SYSTEM - reporter-connector
+### ARC_297 content connector-SYSTEM - reporter-connector, extractor-trace
 
-reporter-connector asks the connector-SYSTEM of the system chosen: the connector lists what the
-system holds, level by level (ARC_298), fetches a file chosen (ARC_299), and lists the commits of
-a branch (ARC_300) and the users (ARC_301). So only the connector speaks to the system, over
+reporter-connector and extractor-trace ask the connector-SYSTEM of the system chosen: the
+connector lists what the system holds, level by level (ARC_298), the revisions (ARC_300) and the
+users (ARC_301). So only the connector speaks to the system, over
 ARC_14.
 
 ## Rationale
@@ -542,3 +544,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 34.1.1 | 2026-12-05 | connector-git becomes connector-github, the system GIT GITHUB | #130 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 35.1.1 | 2026-12-05 | each interface named by its kind, then who offers it and who uses it; the heading of its section the name alone | #137 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 36.1.1 | 2026-12-05 | viewer-connector and reporter-connector, their interfaces ARC_296 and ARC_297, to show what a source system holds | #132 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 37.1.1 | 2026-12-07 | extractor-trace also asks over ARC_297; the content of a file chosen goes to extractor-trace over ARC_15, not to reporter-connector and viewer-connector; revisions, not the commits of a branch | #148 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
