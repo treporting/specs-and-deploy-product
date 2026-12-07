@@ -2792,7 +2792,7 @@ requirements:
   source_ids: [SYS_102@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_299
   object_version: '2.1.1'
@@ -2802,7 +2802,7 @@ requirements:
   source_ids: [SYS_103@3.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_300
   object_version: '2.1.1'
@@ -2813,7 +2813,7 @@ requirements:
   source_ids: [SYS_104@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_301
   object_version: '2.1.1'
@@ -2823,7 +2823,7 @@ requirements:
   source_ids: [SYS_105@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_302
   object_version: '1.1.1'
@@ -2856,7 +2856,7 @@ requirements:
   source_ids: [SYS_104@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_305
   object_version: '1.1.1'
@@ -2896,7 +2896,7 @@ requirements:
   source_ids: [SYS_104@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_309
   object_version: '1.1.1'
@@ -3147,7 +3147,7 @@ elements:
   between: reporter-connector, extractor-trace → connector-SYSTEM
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_21
   object_version: '1.6.1'
