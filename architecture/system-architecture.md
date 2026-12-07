@@ -546,3 +546,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 37.1.1 | 2026-12-07 | extractor-trace also asks over ARC_297; the content of a file chosen goes to extractor-trace over ARC_15, not to reporter-connector and viewer-connector; revisions, not the commits of a branch | #148 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 38.1.1 | 2026-12-07 | the baselines and the content of a system with examples for GIT, GITHUB and SVN | #150 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 39.1.1 | 2026-12-07 | the connector logs in as the system asks (ARC_310) and hands a file with its attributes (ARC_311); ARC_14 without tags and branches | #152 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 40.1.1 | 2026-12-07 | folder, not directory, in ARC_57 and ARC_298; a property of a file or folder in ARC_311 | #154 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
