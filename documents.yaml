@@ -20,8 +20,8 @@ documents:
 - name: requirements/system-requirements.md
   type: explanation
   level: r2
-  object_version: '12.1.1'
-  object_hash: '8b2903f'
+  object_version: '13.1.1'
+  object_hash: 'b0c1d1c'
   status: approved
   verification_method: [review]
 - name: architecture/system-architecture.md

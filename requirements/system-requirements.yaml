@@ -1147,3 +1147,13 @@ requirements:
   status: approved
   verification_method: [test]
   platform_launch: treporting = 1_demo
+- object_key: SYS_106
+  object_version: '1.1.1'
+  feature: Verification
+  object_text: show for every test case its design technique
+  source_ids: [UN_ANSWERS_11@1.1.2]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
