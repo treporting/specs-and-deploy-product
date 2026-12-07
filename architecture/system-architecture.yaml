@@ -355,11 +355,11 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_57
-  object_version: '5.1.1'
+  object_version: '6.1.1'
   component: connector/system
   interface: system access system - connector-SYSTEM
   object_text: 'baselines: list the baselines the system holds, each with its identity in the system
-    and its date, e.g. the tags and branches in GIT, a directory at a revision in SVN'
+    and its date, e.g. the tags and branches in GIT, a folder at a revision in SVN'
   source_ids: [SYS_17@1.1.1]
   priority: 'medium'
   safety: ''
@@ -452,12 +452,12 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_311
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: connector/system
   interface: files connector-SYSTEM - extractor-trace
   object_text: 'attributes: hand each file with the attributes the system keeps for it, as the
-    system holds them, e.g. a property of a file in SVN, .gitattributes in GITHUB or a property in
-    JFROG'
+    system holds them, e.g. a property of a file or folder in SVN, .gitattributes in GITHUB or a
+    property in JFROG'
   source_ids: [SYS_60@1.2.1]
   priority: 'medium'
   safety: ''
@@ -2806,11 +2806,11 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_298
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: connector/system
   interface: content connector-SYSTEM - reporter-connector, extractor-trace
   object_text: 'content: list what a system holds, level by level, e.g. organizations, repositories,
-    branches and tags and files in GITHUB, repositories, directories and files in SVN'
+    branches and tags and files in GITHUB, repositories, folders and files in SVN'
   source_ids: [SYS_102@1.1.1]
   priority: 'medium'
   safety: ''
