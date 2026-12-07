@@ -243,6 +243,16 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: ARC_312
+  object_version: '1.1.1'
+  component: trace/storage
+  interface: StorageSource storage-trace - reporter-trace
+  object_text: 'design technique: hand per test case its design technique'
+  source_ids: [SYS_106@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
 - object_key: ARC_45
   object_version: '3.1.1'
   component: trace/storage
@@ -1027,6 +1037,16 @@ requirements:
   object_text: 'verification method: hand per requirement its verification method, as the item holds
     it'
   source_ids: [SYS_73@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
+- object_key: ARC_313
+  object_version: '1.1.1'
+  component: trace/converter
+  interface: import storage-trace - converter-trace, extractor-trace
+  object_text: 'design technique: hand per test case its design technique, as the item holds it'
+  source_ids: [SYS_106@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -1959,6 +1979,16 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: ARC_314
+  object_version: '1.1.1'
+  component: trace/reporter
+  interface: REST API reporter-trace - viewer-trace, mcp-trace
+  object_text: 'design technique: answer for every test case its design technique'
+  source_ids: [SYS_106@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
 - object_key: ARC_207
   object_version: '2.1.1'
   component: trace/reporter
@@ -2521,6 +2551,15 @@ requirements:
   component: trace/viewer
   object_text: 'verification method: show for every requirement its verification method'
   source_ids: [SYS_73@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
+- object_key: ARC_315
+  object_version: '1.1.1'
+  component: trace/viewer
+  object_text: 'design technique: show for every test case its design technique'
+  source_ids: [SYS_106@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
