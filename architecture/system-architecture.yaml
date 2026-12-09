@@ -716,6 +716,18 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: ARC_316
+  object_version: '1.1.1'
+  component: trace/extractor
+  interface: information storage-trace - extractor-trace
+  object_text: 'carry down: give an object that holds no safety class, function, feature, priority,
+    platform or launch of its own the mapped value carried down from its parents when the data are
+    written, the original staying as the file holds it'
+  source_ids: [SYS_11@1.2.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
 - object_key: ARC_88
   object_version: '3.1.1'
   component: trace/extractor
