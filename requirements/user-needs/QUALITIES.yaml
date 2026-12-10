@@ -351,3 +351,14 @@ requirements:
   status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: UN_QUALITIES_35
+  object_version: '1.1.1'
+  function: QUALITIES
+  feature: OPERATE
+  object_text: Reads data in from where only treporting itself can be reached, not its storage (for
+    instance, the CI of a repository).
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
