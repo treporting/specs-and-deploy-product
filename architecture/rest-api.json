@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "description": "The contract of ARC_11: what the viewer and the mcp ask the reporter. Every operation answers 422 to a query key it does not know, and to a value it cannot answer.",
+    "description": "The contract of ARC_11 and ARC_323: what the viewer and the mcp ask the reporter, and what an extractor hands it to import. Every operation answers 422 to a query key it does not know, and to a value it cannot answer.",
     "title": "REST API of the reporter",
     "version": "1.0.0"
   },
@@ -922,6 +922,67 @@
         "summary": "Check if the service is running.",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/import": {
+      "post": {
+        "operationId": "postImport",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Import"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectCounts"
+                }
+              }
+            },
+            "description": "the import is done: what was stored, counted from the storage (ARC_75)"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "information it cannot take, with the reason"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the storage cannot be written"
+          }
+        },
+        "summary": "Import the information an extractor hands.",
+        "tags": [
+          "import"
         ]
       }
     },
@@ -2664,6 +2725,10 @@
           "at",
           "verification_method"
         ],
+        "type": "object"
+      },
+      "Import": {
+        "description": "the information of an import, as extractor-trace hands it to the storage over ARC_16: objects, links, work products, reviews and findings, what it refused and its counts, its errors and warnings",
         "type": "object"
       },
       "LevelCount": {
