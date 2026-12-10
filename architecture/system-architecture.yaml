@@ -102,6 +102,17 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: ARC_319
+  object_version: '1.1.1'
+  component: trace/reporter
+  interface: REST API reporter-trace - viewer-trace, mcp-trace
+  object_text: 'order: answer the priorities and the safety classes in the order the configuration
+    of the project gives them'
+  source_ids: [SYS_83@1.2.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
 - object_key: ARC_32
   object_version: '3.1.1'
   component: trace/reporter
@@ -274,6 +285,17 @@ requirements:
   priority: 'medium'
   safety: ''
   status: approved
+  verification_method: [test]
+- object_key: ARC_318
+  object_version: '1.1.1'
+  component: trace/storage
+  interface: StorageSource storage-trace - reporter-trace
+  object_text: 'priorities and safety classes: hand per project its priorities and safety classes
+    in their order'
+  source_ids: [SYS_83@1.2.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
   verification_method: [test]
 - object_key: ARC_47
   object_version: '3.1.1'
@@ -717,16 +739,29 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_316
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/extractor
   interface: information storage-trace - extractor-trace
   object_text: 'carry down: give an object that holds no safety class, function, feature, priority,
-    platform or launch of its own the mapped value carried down from its parents when the data are
+    platform or launch of its own the mapped value carried down from its parents, of the safety
+    classes and the priorities the highest in the order of the configuration, when the data are
     written, the original staying as the file holds it'
   source_ids: [SYS_11@1.2.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
+  verification_method: [test]
+- object_key: ARC_317
+  object_version: '1.1.1'
+  component: trace/extractor
+  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+  object_text: 'priorities and safety classes: take the priorities and the safety classes of a
+    project from the configuration, each a list in order from the lowest to the highest, and hand
+    them per project'
+  source_ids: [SYS_11@1.2.1, SYS_83@1.2.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
   verification_method: [test]
 - object_key: ARC_88
   object_version: '3.1.1'

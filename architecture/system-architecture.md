@@ -186,6 +186,7 @@ and hands them to the reporter, the same for every mode.
 | per test case its design technique (ARC_312) | the design technique on the tests tab | SYS_106 |
 | per object its component and unit, and the components with their units (ARC_45) | narrowing the code | SYS_1 |
 | per requirements project its head: the levels in order, with key, name and views (ARC_46) | the levels of the trace | SYS_14, SYS_49 |
+| per requirements project its priorities and safety classes, in order from the lowest to the highest (ARC_318) | the lists in that order; the highest where the parents differ | SYS_11, SYS_83 |
 | the work products with baseline, revision, level, kind and store, and the stores with their work products (ARC_47) | the work products of a baseline | SYS_15 |
 | with every answer the data set, its revision and the build of the storage (ARC_125) | the data set on every view | SYS_18 |
 | per baseline the version of code and test procedures, and what changed between two baselines (ARC_124) | the changes of a baseline | SYS_16 |
@@ -555,3 +556,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 40.1.1 | 2026-12-07 | folder, not directory, in ARC_57 and ARC_298; a property of a file or folder in ARC_311 | #154 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 41.1.1 | 2026-12-07 | a read leaves no trace in the system: ARC_60, ARCR_1 and ARC_14 | #156 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 42.1.1 | 2026-12-07 | Table source: the design technique of a test case (ARC_312) | #160 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 43.1.1 | 2026-12-10 | Table source: the priorities and the safety classes of a project in their order (ARC_318) | #164 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

@@ -87,6 +87,24 @@
         }
       }
     },
+    "priorities": {
+      "type": "array",
+      "minItems": 1,
+      "description": "the priorities the project knows, in order from the lowest to the highest (ARC_317); left out, those the extractor gives where none are named",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "safety_classes": {
+      "type": "array",
+      "minItems": 1,
+      "description": "the safety classes the project knows, in order from the lowest to the highest (ARC_317); left out, those the extractor gives where none are named",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "releases": {
       "type": "object",
       "description": "the releases in the order in time, each with the libraries it delivers per lproject, e.g. T046: {tools: [T046.0, T046.1]}; a release that delivers no library has no value. A library is delivered into one release only.",
