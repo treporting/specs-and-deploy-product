@@ -6,34 +6,34 @@ level: r3
 documents: [architecture/system-architecture.md, architecture/attributes.md]
 requirements:
 - object_key: ARC_23
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/storage
   interface: StorageSource storage-trace - reporter-trace
-  object_text: 'mode database: keep the data sets in a database server of their own, which the
-    reporter reaches through `StorageSource`'
-  source_ids: [SYS_20@1.1.1]
+  object_text: 'mode database: keep the data sets in a database server of their own, e.g. gel, or
+    sql with pg or mysql, which the reporter reaches through `StorageSource`'
+  source_ids: [SYS_20@1.2.2]
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [test]
 - object_key: ARC_24
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/storage
   interface: StorageSource storage-trace - reporter-trace
   object_text: 'mode database with the reporter: keep the data sets in a database run together with
-    the reporter, where a database server of their own is not possible'
-  source_ids: [SYS_20@1.1.1]
+    the reporter, e.g. sql with sqlite, where a database server of their own is not possible'
+  source_ids: [SYS_20@1.2.2, SYS_21@1.2.1]
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [test]
 - object_key: ARC_25
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/storage
   interface: StorageSource storage-trace - reporter-trace
-  object_text: 'mode file: answer from a data file the reporter reads, where no database server can
-    be reached'
-  source_ids: [SYS_21@1.1.1, SYS_55@1.1.1]
+  object_text: 'mode file: read a data file, e.g. yaml or json, into the memory of the reporter
+    when it starts, and answer from there, where no database server can be reached'
+  source_ids: [SYS_21@1.2.1, SYS_55@1.2.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -637,6 +637,16 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: ARC_321
+  object_version: '1.1.1'
+  component: trace/storage
+  interface: import storage-trace - converter-trace, extractor-trace
+  object_text: 'every mode: take the information handed the same way, whichever mode keeps it'
+  source_ids: [SYS_24@2.2.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
 - object_key: ARC_78
   object_version: '4.1.1'
   component: connector/system
@@ -759,6 +769,29 @@ requirements:
     project from the configuration, each a list in order from the lowest to the highest, and hand
     them per project'
   source_ids: [SYS_11@1.2.1, SYS_83@1.2.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
+- object_key: ARC_320
+  object_version: '1.1.1'
+  component: trace/extractor
+  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+  object_text: 'storage named: write to the storage of the mode the configuration names, and hand
+    the information the same way for every mode, with no part of its own per mode'
+  source_ids: [SYS_20@1.2.2, SYS_21@1.2.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
+- object_key: ARC_322
+  object_version: '1.1.1'
+  component: trace/extractor
+  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+  object_text: 'data file where it runs: in the modes database with the reporter and file, write
+    the data file at the place the configuration names, also apart from the reporter, so that it
+    can be brought to the reporter'
+  source_ids: [SYS_21@1.2.1]
   priority: 'medium'
   safety: ''
   status: approved
