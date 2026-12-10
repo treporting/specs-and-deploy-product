@@ -796,6 +796,29 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: ARC_324
+  object_version: '1.1.1'
+  component: trace/reporter
+  interface: REST API store reporter-trace - extractor-trace
+  object_text: 'import: take the information an extractor hands over the REST API and keep it in
+    the storage the reporter answers from, e.g. gel or sql with sqlite, the same way as the import
+    of ARC_13'
+  source_ids: [SYS_107@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
+- object_key: ARC_325
+  object_version: '1.1.1'
+  component: trace/extractor
+  interface: REST API store reporter-trace - extractor-trace
+  object_text: 'storage or reporter: hand the information either to the storage or to a running
+    reporter over its REST API, as the configuration names'
+  source_ids: [SYS_107@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
 - object_key: ARC_88
   object_version: '3.1.1'
   component: trace/extractor
@@ -3283,6 +3306,16 @@ elements:
   kind: interface
   object_text: content connector-SYSTEM - reporter-connector, extractor-trace
   between: reporter-connector, extractor-trace → connector-SYSTEM
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [analysis]
+- object_key: ARC_323
+  object_version: '1.1.1'
+  kind: interface
+  object_text: REST API store reporter-trace - extractor-trace
+  between: extractor → reporter
+  contract: architecture/rest-api.json
   priority: 'medium'
   safety: ''
   status: approved

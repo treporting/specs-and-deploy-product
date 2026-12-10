@@ -47,6 +47,7 @@ flowchart LR
   exsys -- ARC_297 --> rcon
   exsys -- ARC_297 --> excon
   rcon -- ARC_296 --> vcon
+  excon -- ARC_323 --> rep
   vcon --> user
 ```
 
@@ -317,6 +318,14 @@ connector lists what the system holds, level by level (ARC_298), the revisions (
 users (ARC_301). So only the connector speaks to the system, over
 ARC_14.
 
+### ARC_323 REST API store reporter-trace - extractor-trace
+
+Where extractor-trace reaches only the URL of the reporter and not the storage - in the CI of a
+repository, for instance -, it hands the information to the reporter over a REST API of its own
+(ARC_325), and the reporter keeps it in the storage it answers from, the same way as the import of
+ARC_13 (ARC_324). The contract is POST /import in [rest-api.json](rest-api.json). ARC_11 stays the
+API the viewer and the mcp read over.
+
 ## Rationale
 
 The principles every decision below follows.
@@ -557,3 +566,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 41.1.1 | 2026-12-07 | a read leaves no trace in the system: ARC_60, ARCR_1 and ARC_14 | #156 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 42.1.1 | 2026-12-07 | Table source: the design technique of a test case (ARC_312) | #160 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 43.1.1 | 2026-12-10 | Table source: the priorities and the safety classes of a project in their order (ARC_318) | #164 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 44.1.1 | 2026-12-10 | ARC_323: the extractor hands the information to a running reporter, POST /import | #168 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

@@ -1157,3 +1157,14 @@ requirements:
   status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: SYS_107
+  object_version: '1.1.1'
+  feature: Provenance
+  object_text: take the data of an import also over the REST API of a running reporter, into the storage
+    it answers from
+  source_ids: [UN_QUALITIES_35@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
