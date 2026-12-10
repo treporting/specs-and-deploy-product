@@ -806,7 +806,7 @@ requirements:
   source_ids: [SYS_107@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_325
   object_version: '1.1.1'
@@ -817,7 +817,7 @@ requirements:
   source_ids: [SYS_107@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_88
   object_version: '3.1.1'
@@ -3318,7 +3318,7 @@ elements:
   contract: architecture/rest-api.json
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_21
   object_version: '1.6.1'
