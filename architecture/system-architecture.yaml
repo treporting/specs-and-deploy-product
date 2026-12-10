@@ -14,7 +14,7 @@ requirements:
   source_ids: [SYS_20@1.2.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_24
   object_version: '4.1.1'
@@ -25,7 +25,7 @@ requirements:
   source_ids: [SYS_20@1.2.2, SYS_21@1.2.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_25
   object_version: '4.1.1'
@@ -36,7 +36,7 @@ requirements:
   source_ids: [SYS_21@1.2.1, SYS_55@1.2.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_26
   object_version: '3.1.1'
@@ -645,7 +645,7 @@ requirements:
   source_ids: [SYS_24@2.2.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_78
   object_version: '4.1.1'
@@ -782,7 +782,7 @@ requirements:
   source_ids: [SYS_20@1.2.2, SYS_21@1.2.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_322
   object_version: '1.1.1'
@@ -794,7 +794,7 @@ requirements:
   source_ids: [SYS_21@1.2.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_88
   object_version: '3.1.1'
