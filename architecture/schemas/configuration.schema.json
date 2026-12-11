@@ -6,8 +6,7 @@
   "type": "object",
   "required": [
     "organization",
-    "rproject",
-    "releases"
+    "rproject"
   ],
   "additionalProperties": false,
   "properties": {
@@ -123,7 +122,7 @@
     },
     "releases": {
       "type": "object",
-      "description": "the releases in the order in time, each with the libraries it delivers per lproject, e.g. T046: {tools: [T046.0, T046.1]}; a release that delivers no library has no value. A library is delivered into one release only.",
+      "description": "the releases in the order in time, each with the libraries it delivers per lproject, e.g. T046: {tools: [T046.0, T046.1]}; a release that delivers no library has no value. A library is delivered into one release only. Left out, or a library not in it, the release a run names for the library.",
       "additionalProperties": {
         "oneOf": [
           {
@@ -138,7 +137,7 @@
               "items": {
                 "type": "string",
                 "minLength": 1,
-                "description": "a library: a tag of the lproject"
+                "description": "a library: a tag or folder of the lproject of that name, or where a run names it with -at, e.g. trunk@1234"
               }
             }
           }
