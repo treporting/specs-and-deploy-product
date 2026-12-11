@@ -7,7 +7,7 @@ requirement (r2).
 
 ```mermaid
 flowchart LR
-  files[(file-based<br>SHAREPOINT, SVN,<br>GITHUB, JFROG)]
+  files[(file-based<br>SHAREPOINT, SVN,<br>GITHUB, JFROG, FILE)]
   attrs[(attribute-based<br>DOORS, JIRA,<br>DMS, CODEBEAMER)]
   conf[/configuration<br>of the customer/]
   idp[proxy or identity provider]
@@ -71,10 +71,13 @@ architecture write it in `component`.
 
 There are two kinds of system:
 
-- **file-based** systems - SHAREPOINT, SVN, GITHUB, JFROG - only manage files: the content lies in
-  the folders and files themselves. extractor-trace reads it: it takes the files from the
+- **file-based** systems - SHAREPOINT, SVN, GITHUB, JFROG, FILE - only manage files: the content lies
+  in the folders and files themselves. extractor-trace reads it: it takes the files from the
   connector of the system and hands them to a package for each kind of content, each a plug-in, a
-  program of its own that extractor-trace starts (ARC_80).
+  program of its own that extractor-trace starts (ARC_80). FILE is a folder of a file system, a disk
+  or a share, read as it lies; it keeps no revisions, so a library is a folder below it and the
+  revision of a file the date of its last change. Its connector is connector-file, in
+  `connector/file`.
 - **attribute-based** systems - DOORS, JIRA, a DMS, CODEBEAMER - hold items whose attributes are
   customized by each customer. The converter maps those attributes to the model, by a
   configuration file of the customer.
@@ -274,7 +277,7 @@ libraries it delivers (ARC_79), and it is checked against the data of its system
 **Figure ways** - the two ways the data come into the storage
 
 ```
-way 1 - file-based (SHAREPOINT, SVN, GITHUB, JFROG)
+way 1 - file-based (SHAREPOINT, SVN, GITHUB, JFROG, FILE)
 
   system ──ARC_14──▶ connector-SYSTEM ──ARC_15──▶ extractor-trace ──ARC_16──▶ storage (import)
                                                         ▲
@@ -572,3 +575,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 48.1.1 | 2026-12-11 | ARC_20: configuration.schema.json names for each repository its system and its address there | #179 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 49.1.1 | 2026-12-11 | ARC_82, ARC_132, ARC_183, ARC_250: started with the start options and in the modes of operation described for them; ARCD_6: operation-manual.md | #181 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 50.1.1 | 2026-12-11 | ARC_20: configuration.schema.json without required releases; a library where a run names it | #183 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 51.1.1 | 2026-12-11 | FILE a file-based system, its connector connector-file | #185 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
