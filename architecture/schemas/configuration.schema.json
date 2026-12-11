@@ -37,6 +37,8 @@
             "type": "object",
             "required": [
               "name",
+              "system",
+              "url",
               "head"
             ],
             "additionalProperties": false,
@@ -45,6 +47,12 @@
                 "type": "string",
                 "minLength": 1,
                 "description": "the name of the repository"
+              },
+              "system": {
+                "$ref": "#/$defs/system"
+              },
+              "url": {
+                "$ref": "#/$defs/url"
               },
               "head": {
                 "$ref": "#/$defs/head"
@@ -62,6 +70,8 @@
         "required": [
           "name",
           "repository",
+          "system",
+          "url",
           "head"
         ],
         "additionalProperties": false,
@@ -75,6 +85,12 @@
             "type": "string",
             "minLength": 1,
             "description": "the repository the lproject is in; no repository of the rproject"
+          },
+          "system": {
+            "$ref": "#/$defs/system"
+          },
+          "url": {
+            "$ref": "#/$defs/url"
           },
           "path": {
             "type": "string",
@@ -131,6 +147,21 @@
     }
   },
   "$defs": {
+    "system": {
+      "type": "string",
+      "enum": [
+        "GITHUB",
+        "SVN",
+        "JFROG",
+        "FILE"
+      ],
+      "description": "the system that holds the repository; extractor-trace asks its connector (ARC_15, ARC_297). A value the extractor has no connector for is refused when the configuration is read"
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1,
+      "description": "the address of the repository in its system, e.g. https://api.github.com/repos/<owner>/<repository>. The access - user, token, password - is no part of it: it comes from the environment or a file the operator names (ARC_283)"
+    },
     "head": {
       "type": "array",
       "minItems": 1,

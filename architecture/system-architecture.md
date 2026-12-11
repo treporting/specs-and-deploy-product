@@ -569,3 +569,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 45.1.1 | 2026-12-11 | ARC_323: the import per kind of object, as the extractor writes the storage | #173 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 46.1.1 | 2026-12-11 | ARC_323: test procedures as a kind of their own, a library named empty | #175 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 47.1.1 | 2026-12-11 | The connector gives access only, extractor-trace runs the extraction: ARC_62 to ARC_64, ARC_79 and ARC_85 to extractor-trace, ARC_78 obsolete beside ARC_283; ARC_20 is read by extractor-trace alone, the converter takes its configuration over ARC_19; the sections of ARC_15, ARC_20 and ARCD_6 | #177 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 48.1.1 | 2026-12-11 | ARC_20: configuration.schema.json names for each repository its system and its address there | #179 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
