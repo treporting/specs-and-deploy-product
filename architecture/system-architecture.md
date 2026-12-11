@@ -31,9 +31,7 @@ flowchart LR
   attrs -- ARC_14 --> exsys
   exsys -- ARC_15 files --> excon
   exsys -- ARC_19 items --> conv
-  conf -. ARC_20 .-> exsys
   conf -. ARC_20 .-> excon
-  conf -. ARC_20 .-> conv
   excon -- ARC_16 --> stor
   conv -- ARC_13 --> stor
   stor -- ARC_12 --> rep
@@ -263,15 +261,15 @@ the counts handed in (ARC_75); until the import is done the data set is marked a
 (ARC_77). What extractor-trace and the converter hand over it stands in their requirements with
 `interface: information` and `interface: import`.
 
-### ARC_20 configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+### ARC_20 configuration customer - extractor-trace
 
-The configuration of the customer is used on both ways into the storage. Each of the three uses it
-for what it does itself: the connector-SYSTEM only for the access to the system (ARC_310),
-extractor-trace and the converter for the run and the mapping. The way of the file-based systems maps
+The configuration of the customer is read by extractor-trace alone. The connector-SYSTEM is
+given the access to its system (ARC_310), and the converter what it needs, when it is called, over
+ARC_19 - neither of them reads the configuration. The way of the file-based systems maps
 too: that our own YAML matches the model is chance. The configuration is taken from a file, from
-the command line and from the environment (ARC_78, ARCD_6), it names per release the libraries
-it delivers (ARC_79), and it is checked against the data of its system before it is used (ARC_85);
-all three are extractor-trace's, not the connector's.
+the command line and from an environment variable (ARC_283, ARCD_6), it names per release the
+libraries it delivers (ARC_79), and it is checked against the data of its system before it is used
+(ARC_85).
 
 **Figure ways** - the two ways the data come into the storage
 
@@ -279,15 +277,13 @@ all three are extractor-trace's, not the connector's.
 way 1 - file-based (SHAREPOINT, SVN, GITHUB, JFROG)
 
   system ──ARC_14──▶ connector-SYSTEM ──ARC_15──▶ extractor-trace ──ARC_16──▶ storage (import)
-                          ▲                             ▲
-  customer ──▶ config ────┴────────────ARC_20───────────┘
+                                                        ▲
+  customer ──▶ config ─────────────────ARC_20───────────┘
 
 
 way 2 - attribute-based (DOORS, JIRA, DMS, CODEBEAMER)
 
   system ──ARC_14──▶ connector-SYSTEM ──ARC_19──▶ converter ──ARC_13──▶ storage (import)
-                          ▲                          ▲
-  customer ──▶ config ────┴────────────ARC_20────────┘
 ```
 
 ### ARC_52 Model Context Protocol mcp-trace - assistant
@@ -487,13 +483,13 @@ and the duty of keeping passwords.
 
 ### ARCD_6 Sources of the configuration
 
-**Decision**: the configuration is taken from a file, from the command line and from the
-environment, each part from any of them; the operator manual says which way is preferred for
-which part.
+**Decision**: the configuration is taken from a file, from the command line and from an
+environment variable, each part from any of them; the operator manual says which way is preferred
+for which part.
 
 **Example**: the organization, the projects with their repositories and the libraries of each
 release stand in one file, the same for every run; the repository and the tag of one run are
-given on the command line; the token of the system is given in the environment.
+given on the command line; the token of the system is given in an environment variable.
 
 **Why**: in practice no single way serves every part: what holds for many runs belongs in a
 file, what changes with each run on the command line, and a secret is best kept out of both,
@@ -572,4 +568,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 44.1.1 | 2026-12-10 | ARC_323: the extractor hands the information to a running reporter, POST /import | #168 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 45.1.1 | 2026-12-11 | ARC_323: the import per kind of object, as the extractor writes the storage | #173 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 46.1.1 | 2026-12-11 | ARC_323: test procedures as a kind of their own, a library named empty | #175 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
-| 47.1.1 | 2026-12-11 | The connector gives access only, extractor-trace runs the extraction: ARC_62 to ARC_64, ARC_78, ARC_79 and ARC_85 to extractor-trace; the sections of ARC_15 and ARC_20 | #177 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 47.1.1 | 2026-12-11 | The connector gives access only, extractor-trace runs the extraction: ARC_62 to ARC_64, ARC_79 and ARC_85 to extractor-trace, ARC_78 obsolete beside ARC_283; ARC_20 is read by extractor-trace alone, the converter takes its configuration over ARC_19; the sections of ARC_15, ARC_20 and ARCD_6 | #177 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
