@@ -3265,7 +3265,7 @@ elements:
     rproject, one file per rproject: architecture/schemas/configuration.schema.json'
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_52
   object_version: '2.1.1'
