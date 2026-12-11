@@ -3318,7 +3318,7 @@ elements:
   contract: architecture/rest-api.json
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_21
   object_version: '1.6.1'
