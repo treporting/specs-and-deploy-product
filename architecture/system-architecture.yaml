@@ -450,7 +450,7 @@ requirements:
   source_ids: [SYS_22@1.2.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_62
   object_version: '5.1.1'
@@ -459,7 +459,7 @@ requirements:
   source_ids: [SYS_8@1.1.1, SYS_17@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_63
   object_version: '5.1.1'
@@ -469,7 +469,7 @@ requirements:
   source_ids: [SYS_15@1.1.1, SYS_24@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_64
   object_version: '5.1.1'
@@ -479,7 +479,7 @@ requirements:
   source_ids: [SYS_2@1.1.1, SYS_12@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_311
   object_version: '2.1.1'
@@ -663,7 +663,7 @@ requirements:
   source_ids: [SYS_17@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_80
   object_version: '3.1.1'
@@ -722,7 +722,7 @@ requirements:
   source_ids: [SYS_61@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_86
   object_version: '1.1.1'
@@ -767,7 +767,7 @@ requirements:
   source_ids: [SYS_11@1.2.1, SYS_83@1.2.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_320
   object_version: '2.1.1'
@@ -778,7 +778,7 @@ requirements:
   source_ids: [SYS_20@1.2.2, SYS_21@1.2.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_322
   object_version: '2.1.1'
@@ -790,7 +790,7 @@ requirements:
   source_ids: [SYS_21@1.2.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_324
   object_version: '1.1.1'
@@ -863,7 +863,7 @@ requirements:
   source_ids: [SYS_60@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_93
   object_version: '4.1.1'
@@ -875,7 +875,7 @@ requirements:
   source_ids: [SYS_62@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_94
   object_version: '1.1.1'
@@ -1073,7 +1073,7 @@ requirements:
   source_ids: [SYS_60@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_113
   object_version: '3.1.1'
@@ -1084,7 +1084,7 @@ requirements:
   source_ids: [SYS_61@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_114
   object_version: '3.1.1'
@@ -1096,7 +1096,7 @@ requirements:
   source_ids: [SYS_62@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_115
   object_version: '1.1.1'
@@ -2854,7 +2854,7 @@ requirements:
   source_ids: [ARCD_6@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_284
   object_version: '3.1.1'
@@ -2865,7 +2865,7 @@ requirements:
   source_ids: [ARCD_6@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_285
   object_version: '2.1.1'
@@ -3215,7 +3215,7 @@ elements:
   contract: a file with its content, its identity in the system and its attributes
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_16
   object_version: '2.1.1'
@@ -3265,7 +3265,7 @@ elements:
     rproject, one file per rproject: architecture/schemas/configuration.schema.json'
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_52
   object_version: '2.1.1'
