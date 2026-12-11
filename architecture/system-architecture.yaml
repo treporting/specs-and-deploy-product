@@ -684,11 +684,11 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_82
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/mcp
-  object_text: 'operation: be installed and started from a release by its part of the operator
-    manual'
-  source_ids: [SYS_35@1.1.1]
+  object_text: 'operation: be installed and started with no start option and in no mode of operation
+    other than those described for it'
+  source_ids: [SYS_35@2.1.1, SYS_108@1.1.1, SYS_109@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -1290,11 +1290,11 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_132
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/storage
-  object_text: 'operation: be installed and started from a release by its part of the operator
-    manual'
-  source_ids: [SYS_35@1.1.1]
+  object_text: 'operation: be installed and started with no start option and in no mode of operation
+    other than those described for it'
+  source_ids: [SYS_35@2.1.1, SYS_108@1.1.1, SYS_109@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -1832,11 +1832,11 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_183
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/reporter
-  object_text: 'operation: be installed and started from a release by its part of the operator
-    manual'
-  source_ids: [SYS_35@1.1.1]
+  object_text: 'operation: be installed and started with no start option and in no mode of operation
+    other than those described for it'
+  source_ids: [SYS_35@2.1.1, SYS_108@1.1.1, SYS_109@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -2524,11 +2524,11 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_250
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/viewer
-  object_text: 'operation: be installed and started from a release by its part of the operator
-    manual'
-  source_ids: [SYS_35@1.1.1]
+  object_text: 'operation: be installed and started with no start option and in no mode of operation
+    other than those described for it'
+  source_ids: [SYS_35@2.1.1, SYS_108@1.1.1, SYS_109@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
