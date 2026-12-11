@@ -372,13 +372,13 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_35
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   feature: Operation
-  object_text: be installed and started from a release by following its operator manual alone
+  object_text: be installed and started by following operation-manual.md alone
   source_ids: [UN_QUALITIES_17@1.1.2]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_36
@@ -1167,4 +1167,25 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: SYS_108
+  object_version: '1.1.1'
+  feature: Operation
+  object_text: describe in operation-manual.md every mode of operation of each part of the system
+  source_ids: [UN_QUALITIES_17@1.1.2]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [inspection]
+  platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: SYS_109
+  object_version: '1.1.1'
+  feature: Operation
+  object_text: describe in operation-manual.md every start option of each part of the system, with its
+    name, its value and its meaning
+  source_ids: [UN_QUALITIES_17@1.1.2]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [inspection]
   platform_launch: treporting = 2_selfhosted, 1_demo

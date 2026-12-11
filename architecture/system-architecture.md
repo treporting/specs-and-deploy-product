@@ -484,7 +484,7 @@ and the duty of keeping passwords.
 ### ARCD_6 Sources of the configuration
 
 **Decision**: the configuration is taken from a file, from the command line and from an
-environment variable, each part from any of them; the operator manual says which way is preferred
+environment variable, each part from any of them; operation-manual.md says which way is preferred
 for which part.
 
 **Example**: the organization, the projects with their repositories and the libraries of each
@@ -570,3 +570,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 46.1.1 | 2026-12-11 | ARC_323: test procedures as a kind of their own, a library named empty | #175 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 47.1.1 | 2026-12-11 | The connector gives access only, extractor-trace runs the extraction: ARC_62 to ARC_64, ARC_79 and ARC_85 to extractor-trace, ARC_78 obsolete beside ARC_283; ARC_20 is read by extractor-trace alone, the converter takes its configuration over ARC_19; the sections of ARC_15, ARC_20 and ARCD_6 | #177 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 48.1.1 | 2026-12-11 | ARC_20: configuration.schema.json names for each repository its system and its address there | #179 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 49.1.1 | 2026-12-11 | ARC_82, ARC_132, ARC_183, ARC_250: started with the start options and in the modes of operation described for them; ARCD_6: operation-manual.md | #181 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
