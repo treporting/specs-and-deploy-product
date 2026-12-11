@@ -442,20 +442,19 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_310
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: connector/system
   interface: system access system - connector-SYSTEM
-  object_text: 'log in: log in to the system with the access the configuration names, as the system
-    asks, e.g. with a token in GITHUB, with basic, digest or NTLM in SVN'
+  object_text: 'log in: log in to the system with the access it is given, as the system asks, e.g.
+    with a token in GITHUB, with basic, digest or NTLM in SVN'
   source_ids: [SYS_22@1.2.2]
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [test]
 - object_key: ARC_62
-  object_version: '4.1.1'
-  component: connector/system
-  interface: files connector-SYSTEM - extractor-trace
+  object_version: '5.1.1'
+  component: trace/extractor
   object_text: 'baseline first: name the baseline - its name and its date - before its files'
   source_ids: [SYS_8@1.1.1, SYS_17@1.1.1]
   priority: 'medium'
@@ -463,9 +462,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_63
-  object_version: '4.1.1'
-  component: connector/system
-  interface: files connector-SYSTEM - extractor-trace
+  object_version: '5.1.1'
+  component: trace/extractor
   object_text: 'file: hand each file with its path, its content, its kind and its identity in the
     system - the system, the revision of the file'
   source_ids: [SYS_15@1.1.1, SYS_24@2.1.1]
@@ -474,9 +472,8 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_64
-  object_version: '4.1.1'
-  component: connector/system
-  interface: files connector-SYSTEM - extractor-trace
+  object_version: '5.1.1'
+  component: trace/extractor
   object_text: 'end: say when the files of a baseline are all handed over, so that what spans
     several files - a link - is made after the last'
   source_ids: [SYS_2@1.1.1, SYS_12@1.1.1]
@@ -648,20 +645,19 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_78
-  object_version: '4.1.1'
+  object_version: '5.1.1'
   component: connector/system
-  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
   object_text: 'sources: take the configuration from a file, from the command line and from the
     environment, each part from any of them'
   source_ids: [ARCD_6@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: obsolete
   verification_method: [test]
 - object_key: ARC_79
-  object_version: '4.1.1'
-  component: connector/system
-  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+  object_version: '5.1.1'
+  component: trace/extractor
+  interface: configuration customer - extractor-trace
   object_text: 'releases: name per release the libraries it delivers, of one subsystem or of several,
     in their order in time'
   source_ids: [SYS_17@1.1.1]
@@ -718,9 +714,9 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_85
-  object_version: '3.1.1'
-  component: connector/system
-  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+  object_version: '4.1.1'
+  component: trace/extractor
+  interface: configuration customer - extractor-trace
   object_text: 'configuration check: check a configuration against the data of its system before it
     is used, and name every attribute and every value it does not map'
   source_ids: [SYS_61@1.1.1]
@@ -762,9 +758,9 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_317
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/extractor
-  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+  interface: configuration customer - extractor-trace
   object_text: 'priorities and safety classes: take the priorities and the safety classes of a
     project from the configuration, each a list in order from the lowest to the highest, and hand
     them per project'
@@ -774,9 +770,9 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_320
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/extractor
-  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+  interface: configuration customer - extractor-trace
   object_text: 'storage named: write to the storage of the mode the configuration names, and hand
     the information the same way for every mode, with no part of its own per mode'
   source_ids: [SYS_20@1.2.2, SYS_21@1.2.1]
@@ -785,9 +781,9 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_322
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/extractor
-  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+  interface: configuration customer - extractor-trace
   object_text: 'data file where it runs: in the modes database with the reporter and file, write
     the data file at the place the configuration names, also apart from the reporter, so that it
     can be brought to the reporter'
@@ -859,9 +855,9 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_92
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/extractor
-  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+  interface: configuration customer - extractor-trace
   object_text: 'mapping: map values by the configuration file of the customer, and by code of the
     customer kept outside the core only where the configuration cannot say it'
   source_ids: [SYS_60@1.1.1]
@@ -870,9 +866,9 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_93
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/extractor
-  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+  interface: configuration customer - extractor-trace
   object_text: 'place of the customer: read the configurations and catalogues of a customer from the
     place the operator sets for it, apart from those of other customers and outside the
     installation'
@@ -1068,9 +1064,9 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_112
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+  interface: items connector-SYSTEM - converter-trace
   object_text: 'mapping: map attributes and values by the configuration file of the customer per
     system, and by code of the customer kept outside the core only where the configuration cannot
     say it'
@@ -1080,9 +1076,9 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_113
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+  interface: items connector-SYSTEM - converter-trace
   object_text: 'configuration check: check a configuration against the items of its system before it
     is used, and name every attribute and every value it does not map'
   source_ids: [SYS_61@1.1.1]
@@ -1091,9 +1087,9 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_114
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
+  interface: items connector-SYSTEM - converter-trace
   object_text: 'place of the customer: read the configurations and catalogues of a customer from the
     place the operator sets for it, apart from those of other customers and outside the
     installation'
@@ -2850,22 +2846,22 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_283
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/extractor
-  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
-  object_text: 'sources: take the configuration from a file, from the command line and from the
-    environment, each part from any of them'
+  interface: configuration customer - extractor-trace
+  object_text: 'sources: take the configuration from a file, from the command line and from an
+    environment variable, each part from any of them'
   source_ids: [ARCD_6@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [test]
 - object_key: ARC_284
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
-  object_text: 'sources: take the configuration from a file, from the command line and from the
-    environment, each part from any of them'
+  interface: items connector-SYSTEM - converter-trace
+  object_text: 'sources: take the configuration from a file, from the command line and from an
+    environment variable, each part from any of them'
   source_ids: [ARCD_6@1.1.1]
   priority: 'medium'
   safety: ''
@@ -3212,11 +3208,11 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_15
-  object_version: '2.1.1'
+  object_version: '2.1.2'
   kind: interface
   object_text: files connector-SYSTEM - extractor-trace
   between: connector-SYSTEM → extractor-trace
-  contract: a file with its kind and its identity in the system
+  contract: a file with its content, its identity in the system and its attributes
   priority: 'medium'
   safety: ''
   status: approved
@@ -3261,10 +3257,10 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_20
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   kind: interface
-  object_text: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
-  between: customer → connector-SYSTEM, extractor-trace, converter
+  object_text: configuration customer - extractor-trace
+  between: customer → extractor-trace
   contract: 'the mapping of attributes and of values, where a file one per customer; the import of an
     rproject, one file per rproject: architecture/schemas/configuration.schema.json'
   priority: 'medium'
