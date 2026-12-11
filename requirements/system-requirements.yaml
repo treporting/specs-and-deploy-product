@@ -378,7 +378,7 @@ requirements:
   source_ids: [UN_QUALITIES_17@1.1.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_36
@@ -1175,7 +1175,7 @@ requirements:
   source_ids: [UN_QUALITIES_17@1.1.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [inspection]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_109
@@ -1186,6 +1186,6 @@ requirements:
   source_ids: [UN_QUALITIES_17@1.1.2]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [inspection]
   platform_launch: treporting = 2_selfhosted, 1_demo
