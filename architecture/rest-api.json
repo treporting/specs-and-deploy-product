@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "description": "The contract of ARC_11 and ARC_323: what the viewer and the mcp ask the reporter, and what an extractor hands it to import. Every operation answers 422 to a query key it does not know, and to a value it cannot answer.",
+    "description": "The contract of ARC_11 and ARC_323: what the viewer and the mcp ask the reporter, and what an extractor hands it to import, kind by kind. Every operation answers 422 to a query key it does not know, and to a value it cannot answer.",
     "title": "REST API of the reporter",
     "version": "1.0.0"
   },
@@ -925,14 +925,45 @@
         ]
       }
     },
-    "/import": {
-      "post": {
-        "operationId": "postImport",
+    "/import/links/{kind}": {
+      "parameters": [
+        {
+          "description": "the kind of link, the kind of each end",
+          "in": "path",
+          "name": "kind",
+          "required": true,
+          "schema": {
+            "enum": [
+              "project-project",
+              "system-project",
+              "baseline-project",
+              "baseline-baseline",
+              "component-component",
+              "artifact-baseline",
+              "artifact-system",
+              "requirement-requirement",
+              "requirement-testcase",
+              "testprocedure-testcase",
+              "testcase-testresult",
+              "requirement-code",
+              "hazard-hazard",
+              "hazard-requirement"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "put": {
+        "operationId": "putImportLinks",
+        "summary": "Link objects, as an extractor links them in the storage.",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Import"
+                "items": {
+                  "$ref": "#/components/schemas/ImportLink"
+                },
+                "type": "array"
               }
             }
           },
@@ -943,11 +974,11 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ObjectCounts"
+                  "$ref": "#/components/schemas/ImportCount"
                 }
               }
             },
-            "description": "the import is done: what was stored, counted from the storage (ARC_75)"
+            "description": "how many links were written"
           },
           "422": {
             "content": {
@@ -957,7 +988,7 @@
                 }
               }
             },
-            "description": "information it cannot take, with the reason"
+            "description": "a kind, a key or information it cannot take, with the reason"
           },
           "500": {
             "content": {
@@ -977,10 +1008,280 @@
                 }
               }
             },
-            "description": "the storage cannot be written"
+            "description": "the data are still being prepared, the storage cannot be written, or the reporter keeps its data in memory or in a file (ARC_25, ARC_26)"
           }
         },
-        "summary": "Import the information an extractor hands.",
+        "tags": [
+          "import"
+        ]
+      }
+    },
+    "/import/{kind}": {
+      "parameters": [
+        {
+          "description": "the kind of object",
+          "in": "path",
+          "name": "kind",
+          "required": true,
+          "schema": {
+            "enum": [
+              "projects",
+              "systems",
+              "baselines",
+              "components",
+              "artifacts",
+              "requirements",
+              "testcases",
+              "testresults",
+              "hazards",
+              "code",
+              "head"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "put": {
+        "operationId": "putImport",
+        "summary": "Write objects of one kind, as an extractor writes them to the storage.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/ImportObject"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ImportObject"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "the objects written, each with the id the storage gave it"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "a kind, a key or information it cannot take, with the reason"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data are still being prepared, the storage cannot be written, or the reporter keeps its data in memory or in a file (ARC_25, ARC_26)"
+          }
+        },
+        "tags": [
+          "import"
+        ]
+      },
+      "get": {
+        "operationId": "getImport",
+        "summary": "Find objects of one kind, narrowed by the keys named.",
+        "parameters": [
+          {
+            "description": "the organization",
+            "in": "query",
+            "name": "organization",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "a project; several by repeating it",
+            "in": "query",
+            "name": "project",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "the release",
+            "in": "query",
+            "name": "release",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the library",
+            "in": "query",
+            "name": "library",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the key of an object",
+            "in": "query",
+            "name": "key",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the level, by its key",
+            "in": "query",
+            "name": "level",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the name of an object",
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ImportObject"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "the objects found, each with its id"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "a kind, a key or information it cannot take, with the reason"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data are still being prepared, the storage cannot be written, or the reporter keeps its data in memory or in a file (ARC_25, ARC_26)"
+          }
+        },
+        "tags": [
+          "import"
+        ]
+      },
+      "delete": {
+        "operationId": "deleteImport",
+        "summary": "Delete objects of one kind, narrowed by the keys named.",
+        "parameters": [
+          {
+            "description": "the level, by its key",
+            "in": "query",
+            "name": "level",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportCount"
+                }
+              }
+            },
+            "description": "how many objects were deleted"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "a kind, a key or information it cannot take, with the reason"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data are still being prepared, the storage cannot be written, or the reporter keeps its data in memory or in a file (ARC_25, ARC_26)"
+          }
+        },
         "tags": [
           "import"
         ]
@@ -2727,8 +3028,40 @@
         ],
         "type": "object"
       },
-      "Import": {
-        "description": "the information of an import, as extractor-trace hands it to the storage over ARC_16: objects, links, work products, reviews and findings, what it refused and its counts, its errors and warnings",
+      "ImportCount": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "type": "object"
+      },
+      "ImportLink": {
+        "description": "a pair of objects to link, in the order the kind of link names them",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/ImportObject"
+          },
+          "to": {
+            "$ref": "#/components/schemas/ImportObject"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "ImportObject": {
+        "description": "an object of the kind of the route, with the attributes the storage keeps for it (ARC_21, attributes.md), and the id the storage gave it once it is written",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
         "type": "object"
       },
       "LevelCount": {

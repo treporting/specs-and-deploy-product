@@ -323,8 +323,9 @@ ARC_14.
 Where extractor-trace reaches only the URL of the reporter and not the storage - in the CI of a
 repository, for instance -, it hands the information to the reporter over a REST API of its own
 (ARC_325), and the reporter keeps it in the storage it answers from, the same way as the import of
-ARC_13 (ARC_324). The contract is POST /import in [rest-api.json](rest-api.json). ARC_11 stays the
-API the viewer and the mcp read over.
+ARC_13 (ARC_324). The contract is the routes under /import in [rest-api.json](rest-api.json): per
+kind of object it writes, finds and deletes, and it links the objects in pairs, as the extractor
+does in the storage. ARC_11 stays the API the viewer and the mcp read over.
 
 ## Rationale
 
@@ -567,3 +568,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 42.1.1 | 2026-12-07 | Table source: the design technique of a test case (ARC_312) | #160 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 43.1.1 | 2026-12-10 | Table source: the priorities and the safety classes of a project in their order (ARC_318) | #164 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 44.1.1 | 2026-12-10 | ARC_323: the extractor hands the information to a running reporter, POST /import | #168 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 45.1.1 | 2026-12-11 | ARC_323: the import per kind of object, as the extractor writes the storage | #173 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

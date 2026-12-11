@@ -3311,7 +3311,7 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_323
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   kind: interface
   object_text: REST API store reporter-trace - extractor-trace
   between: extractor → reporter
