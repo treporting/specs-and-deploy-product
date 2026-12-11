@@ -453,36 +453,33 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_62
-  object_version: '4.1.1'
-  component: connector/system
-  interface: files connector-SYSTEM - extractor-trace
+  object_version: '5.1.1'
+  component: trace/extractor
   object_text: 'baseline first: name the baseline - its name and its date - before its files'
   source_ids: [SYS_8@1.1.1, SYS_17@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_63
-  object_version: '4.1.1'
-  component: connector/system
-  interface: files connector-SYSTEM - extractor-trace
+  object_version: '5.1.1'
+  component: trace/extractor
   object_text: 'file: hand each file with its path, its content, its kind and its identity in the
     system - the system, the revision of the file'
   source_ids: [SYS_15@1.1.1, SYS_24@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_64
-  object_version: '4.1.1'
-  component: connector/system
-  interface: files connector-SYSTEM - extractor-trace
+  object_version: '5.1.1'
+  component: trace/extractor
   object_text: 'end: say when the files of a baseline are all handed over, so that what spans
     several files - a link - is made after the last'
   source_ids: [SYS_2@1.1.1, SYS_12@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_311
   object_version: '2.1.1'
@@ -648,26 +645,26 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_78
-  object_version: '4.1.1'
-  component: connector/system
+  object_version: '5.1.1'
+  component: trace/extractor
   interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
   object_text: 'sources: take the configuration from a file, from the command line and from the
     environment, each part from any of them'
   source_ids: [ARCD_6@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_79
-  object_version: '4.1.1'
-  component: connector/system
+  object_version: '5.1.1'
+  component: trace/extractor
   interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
   object_text: 'releases: name per release the libraries it delivers, of one subsystem or of several,
     in their order in time'
   source_ids: [SYS_17@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_80
   object_version: '3.1.1'
@@ -718,15 +715,15 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_85
-  object_version: '3.1.1'
-  component: connector/system
+  object_version: '4.1.1'
+  component: trace/extractor
   interface: configuration customer - connector-SYSTEM, extractor-trace, converter-trace
   object_text: 'configuration check: check a configuration against the data of its system before it
     is used, and name every attribute and every value it does not map'
   source_ids: [SYS_61@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_86
   object_version: '1.1.1'
@@ -3212,14 +3209,14 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_15
-  object_version: '2.1.1'
+  object_version: '2.1.2'
   kind: interface
   object_text: files connector-SYSTEM - extractor-trace
   between: connector-SYSTEM → extractor-trace
-  contract: a file with its kind and its identity in the system
+  contract: a file with its content, its identity in the system and its attributes
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [analysis]
 - object_key: ARC_16
   object_version: '2.1.1'

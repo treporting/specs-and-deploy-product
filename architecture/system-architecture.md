@@ -235,13 +235,14 @@ fails, with the cause (ARC_61).
 
 ### ARC_15 files connector-SYSTEM - extractor-trace
 
-The connector of a file-based system hands extractor-trace the files of a baseline: first the
-baseline, its name and its date (ARC_62), then each file with its path, its content, its kind and
-its identity in the system (ARC_63) and with the attributes the system keeps for it (ARC_311), and
-at the end that the files are all handed over, so that what spans several files - a link - is made
-after the last (ARC_64). The release a library is delivered into is not handed over here; it is in
-the configuration (ARC_20). The connector also hands extractor-trace the content of a file chosen at
-a revision and a location (ARC_299).
+The connector of a file-based system gives extractor-trace access to the files, nothing more: the
+content of a file chosen at a revision and a location (ARC_299), and the attributes the system
+keeps for it (ARC_311). The run of an extraction is extractor-trace's own: it names a baseline,
+its name and its date, before its files (ARC_62), hands its packages each file with its path, its
+content, its kind and its identity in the system (ARC_63), and says at the end that the files are
+all handed over, so that what spans several files - a link - is made after the last (ARC_64). The
+release a library is delivered into is not read from the system; it is in the configuration
+(ARC_20).
 
 ### ARC_16 information storage-trace - extractor-trace
 
@@ -265,11 +266,12 @@ the counts handed in (ARC_75); until the import is done the data set is marked a
 ### ARC_20 configuration customer - connector-SYSTEM, extractor-trace, converter-trace
 
 The configuration of the customer is used on both ways into the storage. Each of the three uses it
-for what it does itself: the connector-SYSTEM in reading the system, extractor-trace and the
-converter in mapping. The way of the file-based systems maps
+for what it does itself: the connector-SYSTEM only for the access to the system (ARC_310),
+extractor-trace and the converter for the run and the mapping. The way of the file-based systems maps
 too: that our own YAML matches the model is chance. The configuration is taken from a file, from
-the command line and from the environment (ARC_78, ARCD_6), and it names per release the libraries
-it delivers (ARC_79).
+the command line and from the environment (ARC_78, ARCD_6), it names per release the libraries
+it delivers (ARC_79), and it is checked against the data of its system before it is used (ARC_85);
+all three are extractor-trace's, not the connector's.
 
 **Figure ways** - the two ways the data come into the storage
 
@@ -570,3 +572,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 44.1.1 | 2026-12-10 | ARC_323: the extractor hands the information to a running reporter, POST /import | #168 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 45.1.1 | 2026-12-11 | ARC_323: the import per kind of object, as the extractor writes the storage | #173 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 46.1.1 | 2026-12-11 | ARC_323: test procedures as a kind of their own, a library named empty | #175 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 47.1.1 | 2026-12-11 | The connector gives access only, extractor-trace runs the extraction: ARC_62 to ARC_64, ARC_78, ARC_79 and ARC_85 to extractor-trace; the sections of ARC_15 and ARC_20 | #177 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
