@@ -569,3 +569,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 43.1.1 | 2026-12-10 | Table source: the priorities and the safety classes of a project in their order (ARC_318) | #164 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 44.1.1 | 2026-12-10 | ARC_323: the extractor hands the information to a running reporter, POST /import | #168 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 45.1.1 | 2026-12-11 | ARC_323: the import per kind of object, as the extractor writes the storage | #173 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 46.1.1 | 2026-12-11 | ARC_323: test procedures as a kind of their own, a library named empty | #175 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

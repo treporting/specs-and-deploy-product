@@ -1032,6 +1032,7 @@
               "artifacts",
               "requirements",
               "testcases",
+              "testprocedures",
               "testresults",
               "hazards",
               "code",
@@ -1141,7 +1142,7 @@
             }
           },
           {
-            "description": "the library",
+            "description": "the library; named but empty: the objects with no library",
             "in": "query",
             "name": "library",
             "required": false,
