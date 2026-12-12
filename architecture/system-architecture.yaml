@@ -666,13 +666,13 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_80
-  object_version: '3.1.1'
-  component: trace/extractor
+  object_version: '4.1.1'
+  component: connector/process
   object_text: 'plug-ins: start a package for each kind of content as a program of its own'
   source_ids: [SYS_22@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_81
   object_version: '1.1.1'
@@ -3169,6 +3169,28 @@ elements:
   safety: ''
   status: approved
   verification_method: [analysis]
+- object_key: ARC_326
+  object_version: '1.1.1'
+  kind: subsystem
+  repo: connector/configuration
+  object_text: 'reads the configuration of the customer from its file, in the format of ARC_20, and gives
+    it to extractor-trace and to every package; a package in a repo of its own imports it without
+    trace'
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [analysis]
+- object_key: ARC_327
+  object_version: '1.1.1'
+  kind: subsystem
+  repo: connector/process
+  object_text: 'starts a package for each kind of content as a program of its own and speaks with it for
+    extractor-trace: hands it the configuration, each library before its files, each file it wants,
+    and the end of a run'
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [analysis]
 - object_key: ARC_11
   object_version: '3.1.1'
   kind: interface
@@ -3257,10 +3279,10 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_20
-  object_version: '4.1.3'
+  object_version: '4.1.4'
   kind: interface
   object_text: configuration customer - extractor-trace
-  between: customer → extractor-trace
+  between: customer → connector-configuration → extractor-trace
   contract: 'the mapping of attributes and of values, where a file one per customer; the import of an
     rproject, one file per rproject: architecture/schemas/configuration.schema.json'
   priority: 'medium'

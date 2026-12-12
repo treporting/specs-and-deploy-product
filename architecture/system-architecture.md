@@ -25,13 +25,17 @@ flowchart LR
     gen[generator-trace]
     rcon[reporter-connector]
     vcon[viewer-connector]
+    ccfg[connector-configuration]
+    cproc[connector-process]
   end
 
   files -- ARC_14 --> exsys
   attrs -- ARC_14 --> exsys
   exsys -- ARC_15 files --> excon
   exsys -- ARC_19 items --> conv
-  conf -. ARC_20 .-> excon
+  conf -. ARC_20 .-> ccfg
+  ccfg -. ARC_20 .-> excon
+  excon --> cproc
   excon -- ARC_16 --> stor
   conv -- ARC_13 --> stor
   stor -- ARC_12 --> rep
@@ -63,21 +67,25 @@ flowchart LR
 | generator-trace | ARC_291 |
 | viewer-connector | ARC_294 |
 | reporter-connector | ARC_295 |
+| connector-configuration | ARC_326 |
+| connector-process | ARC_327 |
 
 A subsystem in a folder of a repo is named in two forms with one meaning: `reporter-trace`, its
 name followed by the repo, and for the repo connector the repo followed by the system,
-`connector-github`; and `trace/reporter`, the repo and its folder, as the requirements of the
-architecture write it in `component`.
+`connector-github`, or by what it does, `connector-configuration`; and `trace/reporter`, the repo
+and its folder, as the requirements of the architecture write it in `component`.
 
 There are two kinds of system:
 
 - **file-based** systems - SHAREPOINT, SVN, GITHUB, JFROG, FILE - only manage files: the content lies
   in the folders and files themselves. extractor-trace reads it: it takes the files from the
   connector of the system and hands them to a package for each kind of content, each a plug-in, a
-  program of its own that extractor-trace starts (ARC_80). FILE is a folder of a file system, a disk
-  or a share, read as it lies; it keeps no revisions, so a library is a folder below it and the
-  revision of a file the date of its last change. Its connector is connector-file, in
-  `connector/file`.
+  program of its own that extractor-trace starts through connector-process (ARC_80).
+  connector-configuration reads the configuration of the customer and connector-process speaks with
+  the packages; both lie in the repo connector, so that a package in a repo of its own imports them
+  without trace. FILE is a folder of a file system, a disk or a share, read as it lies; it keeps no
+  revisions, so a library is a folder below it and the revision of a file the date of its last
+  change. Its connector is connector-file, in `connector/file`.
 - **attribute-based** systems - DOORS, JIRA, a DMS, CODEBEAMER - hold items whose attributes are
   customized by each customer. The converter maps those attributes to the model, by a
   configuration file of the customer.
@@ -266,7 +274,8 @@ the counts handed in (ARC_75); until the import is done the data set is marked a
 
 ### ARC_20 configuration customer - extractor-trace
 
-The configuration of the customer is read by extractor-trace alone. The connector-SYSTEM is
+The configuration of the customer is read by connector-configuration, for extractor-trace and
+every package it starts. The connector-SYSTEM is
 given the access to its system (ARC_310), and the converter what it needs, when it is called, over
 ARC_19 - neither of them reads the configuration. The way of the file-based systems maps
 too: that our own YAML matches the model is chance. The configuration is taken from a file, from
@@ -281,7 +290,7 @@ way 1 - file-based (SHAREPOINT, SVN, GITHUB, JFROG, FILE)
 
   system ──ARC_14──▶ connector-SYSTEM ──ARC_15──▶ extractor-trace ──ARC_16──▶ storage (import)
                                                         ▲
-  customer ──▶ config ─────────────────ARC_20───────────┘
+  customer ─▶ config ─▶ connector-configuration ─ARC_20─┘
 
 
 way 2 - attribute-based (DOORS, JIRA, DMS, CODEBEAMER)
@@ -576,3 +585,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 49.1.1 | 2026-12-11 | ARC_82, ARC_132, ARC_183, ARC_250: started with the start options and in the modes of operation described for them; ARCD_6: operation-manual.md | #181 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 50.1.1 | 2026-12-11 | ARC_20: configuration.schema.json without required releases; a library where a run names it | #183 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 51.1.1 | 2026-12-11 | FILE a file-based system, its connector connector-file | #185 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 52.1.1 | 2026-12-12 | connector-configuration and connector-process, subsystems in the repo connector: ARC_326, ARC_327; ARC_80 to connector-process; ARC_20 read by connector-configuration | #187 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
