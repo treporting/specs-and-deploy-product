@@ -641,6 +641,138 @@
         ]
       }
     },
+    "/configuration/priorities": {
+      "get": {
+        "operationId": "getPriorities",
+        "parameters": [
+          {
+            "description": "format = json|csv",
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "rproject",
+            "in": "query",
+            "name": "rproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one release, * is refused",
+            "in": "query",
+            "name": "release",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "one lproject, or * for every lproject of the rproject; a star here or on library is a star on both",
+            "in": "query",
+            "name": "lproject",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "library, or * for the newest each lproject delivered in the release; a star here or on lproject is a star on both",
+            "in": "query",
+            "name": "library",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the key of the level whose objects the priorities come from; none for the roots",
+            "in": "query",
+            "name": "level",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the process generated data is read as, with a level only",
+            "in": "query",
+            "name": "process",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "description": "format=csv: the columns of the table, in their order",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the priorities the objects carry, in the order of the project, lowest first"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "unknown parameter, or a value it cannot answer"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data source cannot be read"
+          }
+        },
+        "summary": "Get the priorities the objects of a scope carry.",
+        "tags": [
+          "configuration"
+        ]
+      }
+    },
     "/configuration/projects": {
       "get": {
         "operationId": "getProjects",

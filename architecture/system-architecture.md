@@ -157,6 +157,7 @@ beyond the scope
 | GET /configuration/systems | the stores and what each holds | process (organization only) | yes |
 | GET /configuration/functions | the functions of a scope | level, process | yes |
 | GET /configuration/features | the features of a scope | level, process | yes |
+| GET /configuration/priorities | the priorities of a scope, in the order of the project | level, process | yes |
 | GET /configuration/safety | the safety classes of a scope | - | yes |
 | GET /configuration/components | the components of the code and their units; release `*` names every release | - (no library) | yes |
 | GET /maturity/requirements | the trace from a level, one row per object | level, narrowing, component, unit, process, above, keys | yes |
@@ -586,3 +587,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 50.1.1 | 2026-12-11 | ARC_20: configuration.schema.json without required releases; a library where a run names it | #183 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 51.1.1 | 2026-12-11 | FILE a file-based system, its connector connector-file | #185 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 52.1.1 | 2026-12-12 | connector-configuration and connector-process, subsystems in the repo connector: ARC_326, ARC_327; ARC_80 to connector-process; ARC_20 read by connector-configuration | #187 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 53.1.1 | 2026-12-12 | ARC_11: GET /configuration/priorities in rest-api.json and in the table of routes | #190 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
