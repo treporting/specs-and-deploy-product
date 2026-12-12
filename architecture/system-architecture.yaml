@@ -3192,14 +3192,14 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_11
-  object_version: '3.1.1'
+  object_version: '3.1.2'
   kind: interface
   object_text: REST API reporter-trace - viewer-trace, mcp-trace
   between: viewer, mcp → reporter
   contract: architecture/rest-api.json
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [analysis]
 - object_key: ARC_12
   object_version: '2.1.1'
