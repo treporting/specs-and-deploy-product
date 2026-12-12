@@ -226,7 +226,8 @@ and hands them to the reporter, the same for every mode.
 | that the data set is still being filled (ARC_49) | refusing while the data are not there | SYS_34, SYS_54 |
 
 How the storage computes and reads what it hands is said by ARC_126, ARC_141, ARC_142, ARC_144,
-ARC_145, ARC_150, ARC_152, ARC_153, ARC_155, ARC_157 and ARC_160.
+ARC_145, ARC_150, ARC_152, ARC_153, ARC_155, ARC_157, ARC_160 and ARC_328; what it records of
+its errors and warnings by ARC_329.
 
 Every item of data that goes across is a type, an attribute or a link of the information model
 (ARC_21). The states of the read and of the storage (ARC_48, ARC_49) are not, nor what the storage
@@ -588,3 +589,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 51.1.1 | 2026-12-11 | FILE a file-based system, its connector connector-file | #185 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 52.1.1 | 2026-12-12 | connector-configuration and connector-process, subsystems in the repo connector: ARC_326, ARC_327; ARC_80 to connector-process; ARC_20 read by connector-configuration | #187 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 53.1.1 | 2026-12-12 | ARC_11: GET /configuration/priorities in rest-api.json and in the table of routes | #190 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 54.1.1 | 2026-12-12 | ARC_12: ARC_328 read only and ARC_329 errors, requirements of the storage | #192 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
