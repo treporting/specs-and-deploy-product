@@ -666,7 +666,7 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_80
-  object_version: '3.1.2'
+  object_version: '4.1.1'
   component: connector/process
   object_text: 'plug-ins: start a package for each kind of content as a program of its own'
   source_ids: [SYS_22@1.1.1]
