@@ -329,6 +329,26 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: ARC_328
+  object_version: '1.1.1'
+  component: trace/storage
+  interface: StorageSource storage-trace - reporter-trace
+  object_text: 'read only: leave a data set unchanged by every read'
+  source_ids: [SYS_19@1.2.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+- object_key: ARC_329
+  object_version: '1.1.1'
+  component: trace/storage
+  interface: StorageSource storage-trace - reporter-trace
+  object_text: 'errors: record its errors and warnings with time and cause'
+  source_ids: [SYS_38@1.2.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
 - object_key: ARC_50
   object_version: '2.1.1'
   component: trace/storage
