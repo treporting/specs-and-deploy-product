@@ -337,7 +337,7 @@ requirements:
   source_ids: [SYS_19@1.2.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_329
   object_version: '1.1.1'
@@ -347,7 +347,7 @@ requirements:
   source_ids: [SYS_38@1.2.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_50
   object_version: '2.1.1'
