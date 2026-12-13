@@ -73,26 +73,28 @@ The maturity of a requirement is how far it has got along the head, from its own
 share of the steps of the chain it has reached. The number of steps is not fixed: each process
 reference model has its own chain, and source code and object code have a step for each code
 coverage level coded, such as sc1 function and sc2 statement coverage, or oc1 object and oc2 assembler
-coverage. The table shows, as an example, the chain of ASPICE; with one code coverage level each it has 20 steps, so
-each step is 5 %. A step whose level is empty is skipped and the others count more,
-so that 100 % can always be reached.
+coverage. The table shows, as an example, the chain of ASPICE; with one code coverage level each it
+has 27 steps of the V, so each step is about 3.7 %, and 29 with the two of risk, HARA and safety
+goal. A step whose level is empty is skipped and the others count more, so that 100 % can always be
+reached.
 
 | Order | Object | ASPICE | Group |
 |---|---|---|---|
 | 1 | stakeholder requirement | SYS.1 | RG-SYS-R |
 | 2 | system requirement | SYS.2 | RG-SYS-R |
 | 3 | system architecture | SYS.3 | RG-SYS-R |
-| 4 | software requirement | SWE.1 | RG-SW-R |
-| 5 | software architecture | SWE.2 | RG-SW-R |
-| 6 | detailed design | SWE.3 | RG-SW-R |
-| 7 | source code, one step per code coverage level (sc1, sc2, ...) | SWE.3 | RG-SC |
-| 8 | object code, one step per code coverage level (oc1, oc2, ...) | build | RG-OC |
-| 9 | test case, test result of the unit test | SWE.4 | RG-SW-TC, RG-SW-TR |
-| 10 | test case, test result of the software integration test | SWE.5 | RG-SW-TC, RG-SW-TR |
-| 11 | test case, test result of the software qualification test | SWE.6 | RG-SW-TC, RG-SW-TR |
-| 12 | test case, test result of the system integration test | SYS.4 | RG-SYS-TC, RG-SYS-TR |
-| 13 | test case, test result of the system qualification test | SYS.5 | RG-SYS-TC, RG-SYS-TR |
-| 14 | test case, test result of the validation | VAL.1 | RG-SYS-TC, RG-SYS-TR |
+| 4 | the level system architecture and software requirement share | SYS.3=SWE.1 | RG-SYS-R, RG-SW-R |
+| 5 | software requirement | SWE.1 | RG-SW-R |
+| 6 | software architecture | SWE.2 | RG-SW-R |
+| 7 | detailed design | SWE.3 | RG-SW-R |
+| 8 | source code, one step per code coverage level (sc1, sc2, ...) | SWE.3 | RG-SC |
+| 9 | object code, one step per code coverage level (oc1, oc2, ...) | build | RG-OC |
+| 10 | test procedure, test case, test result of the unit test | SWE.4 | RG-SW-TC, RG-SW-TR |
+| 11 | test procedure, test case, test result of the software integration test | SWE.5 | RG-SW-TC, RG-SW-TR |
+| 12 | test procedure, test case, test result of the software qualification test | SWE.6 | RG-SW-TC, RG-SW-TR |
+| 13 | test procedure, test case, test result of the system integration test | SYS.4 | RG-SYS-TC, RG-SYS-TR |
+| 14 | test procedure, test case, test result of the system qualification test | SYS.5 | RG-SYS-TC, RG-SYS-TR |
+| 15 | test procedure, test case, test result of the validation | VAL.1 | RG-SYS-TC, RG-SYS-TR |
 
 ## Modes of operation
 
@@ -151,3 +153,4 @@ against criteria; the verification method says how its realization is shown to m
 | 11.1.1 | 2026-12-03 | Maturity: along the head, from the level of the requirement down; ASPICE as an example | #108 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 12.1.1 | 2026-12-05 | Features: Content, what a source system holds | #135 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 13.1.1 | 2026-12-07 | Features: Verification, the design technique of a test case | #158 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 14.1.1 | 2026-12-13 | Maturity: the chain of ASPICE has 27 steps of the V, 29 with risk | #194 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
