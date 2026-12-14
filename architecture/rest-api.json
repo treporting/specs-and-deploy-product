@@ -218,6 +218,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "one lproject, or * or empty for every lproject of the rproject; the releases of the rproject are listed either way",
+            "in": "query",
+            "name": "lproject",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
