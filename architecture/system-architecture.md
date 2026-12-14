@@ -258,7 +258,7 @@ release a library is delivered into is not read from the system; it is in the co
 ### ARC_16 information storage-trace - extractor-trace
 
 extractor-trace hands the storage, over ARC_13, what it read from the files: the objects (ARC_65),
-the links, also where an end is missing (ARC_66), the files as work products (ARC_67), and per work
+the links, and how many of them have an end that is missing (ARC_66), the files as work products (ARC_67), and per work
 product its reviews and the findings of the customer (ARC_68). Every value goes across as the file
 holds it, and beside it its mapped and intermediate value, which may be empty (ARC_69). What it
 could not read is named with the reason (ARC_70); what it read and refused is counted per kind, per
@@ -592,3 +592,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 54.1.1 | 2026-12-12 | ARC_12: ARC_328 read only and ARC_329 errors, requirements of the storage | #192 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 55.1.1 | 2026-12-14 | ARC_12: ARC_38, ARC_46 and the table of what goes across say rproject; rest-api.json: the bars per release of the rproject | #196 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 56.1.1 | 2026-12-14 | ARC_11: GET /configuration/baselines takes the lproject, in rest-api.json and in the table of routes | #198 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 57.1.1 | 2026-12-14 | ARC_16: ARC_66 says how many links read have an end that is missing | #200 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
