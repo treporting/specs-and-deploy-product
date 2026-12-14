@@ -525,11 +525,11 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_66
-  object_version: '4.1.1'
+  object_version: '5.1.1'
   component: trace/extractor
   interface: information storage-trace - extractor-trace
-  object_text: 'links: hand every link read, with its type and its two ends, also where an end is
-    missing'
+  object_text: 'links: hand every link read, with its type and its two ends, and say how many links
+    read have an end that is missing'
   source_ids: [SYS_2@1.1.1, SYS_12@1.1.1]
   priority: 'medium'
   safety: ''
