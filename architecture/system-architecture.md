@@ -152,7 +152,7 @@ beyond the scope
 | GET /health | that the reporter runs: 200, "ok" | - | no - for the operation |
 | PUT /configuration | the lists the filters offer for a scope, from the filter sent; release `*` names the newest release (ARC_56) | filter (body) | yes |
 | GET /configuration/projects | the projects of an organization and how they are split | - (organization only) | yes |
-| GET /configuration/baselines | the releases and libraries of a project | - (organization, project only) | yes |
+| GET /configuration/baselines | the releases of a project and the libraries of its lprojects, or of the one chosen | - (organization, project, lproject only) | yes |
 | GET /configuration/artefacts | every work product of a subsystem, with its revision, kind, tool and baseline | process; no baseline | yes |
 | GET /configuration/systems | the stores and what each holds | process (organization only) | yes |
 | GET /configuration/functions | the functions of a scope | level, process | yes |
@@ -591,3 +591,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 53.1.1 | 2026-12-12 | ARC_11: GET /configuration/priorities in rest-api.json and in the table of routes | #190 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 54.1.1 | 2026-12-12 | ARC_12: ARC_328 read only and ARC_329 errors, requirements of the storage | #192 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 55.1.1 | 2026-12-14 | ARC_12: ARC_38, ARC_46 and the table of what goes across say rproject; rest-api.json: the bars per release of the rproject | #196 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 56.1.1 | 2026-12-14 | ARC_11: GET /configuration/baselines takes the lproject, in rest-api.json and in the table of routes | #198 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
