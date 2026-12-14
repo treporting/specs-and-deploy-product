@@ -82,7 +82,7 @@ analysis, its threats share level h1 with the hazards (`safety/hazard-and-risk-a
   A report is not a record. A report is made from the data at one moment; a record is what
   treporting keeps as evidence.
 - **head**: the row of headers of the trace of one project, in their order: the levels of its
-  repositories one after another, those of the requirements project first. Each header is a level
+  repositories one after another, those of the rproject first. Each header is a level
   of `levels.yaml` of specs-and-deploy-process, with the name the project gives it, such as `SR` or
   `SWE.4 TC`. Which levels a project has is not read from its repositories; the operator sets it
   with the import. Data of a level the head does not name is not shown, and is reported. A level
@@ -162,3 +162,4 @@ branch below the requirement reaches it. The rule is fixed; no user can choose a
 | 11.1.1 | 2026-11-30 | Two functions, ANSWERS and QUALITIES, and the classes as their features; SETUP in OPERATE; new keys | #102 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 12.1.1 | 2026-12-03 | Terms: head, level below, last requirement level; gap and maturity by them | #108 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 13.1.1 | 2026-12-05 | The classes are examples; a need may name a class of its own | #133 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 14.1.1 | 2026-12-14 | Terms: the head names the rproject | #196 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

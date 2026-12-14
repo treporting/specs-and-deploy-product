@@ -1614,7 +1614,7 @@
                 }
               }
             },
-            "description": "a bar per release of the vehicle project, in their order"
+            "description": "a bar per release of the rproject, in their order"
           },
           "422": {
             "content": {

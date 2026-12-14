@@ -187,7 +187,7 @@ and hands them to the reporter, the same for every mode.
 
 | What goes across | Needed for | SYS |
 |---|---|---|
-| the names of every scope: organizations, requirements projects and their subsystems, releases, libraries (ARC_38) | the lists to choose from; refusing a scope that does not exist | SYS_9, SYS_20 |
+| the names of every scope: organizations, rprojects and their subsystems, releases, libraries (ARC_38) | the lists to choose from; refusing a scope that does not exist | SYS_9, SYS_20 |
 | each baseline with its project, start and end; for a library the release it went into (ARC_39) | the baselines over time, the libraries in their order | SYS_17 |
 | every object with its scope, its key, its level by key and its state, as read and mapped (ARC_40) | the answer from one scope; the states and their counts | SYS_1, SYS_5, SYS_8, SYS_20 |
 | the links downward, each object once however many link to it (ARC_41) | the trace down, the missing places | SYS_1, SYS_2, SYS_6, SYS_12, SYS_13 |
@@ -196,8 +196,8 @@ and hands them to the reporter, the same for every mode.
 | per requirement its verification method, and per level whether it is verified (ARC_44) | a missing test case | SYS_2, SYS_73 |
 | per test case its design technique (ARC_312) | the design technique on the tests tab | SYS_106 |
 | per object its component and unit, and the components with their units (ARC_45) | narrowing the code | SYS_1 |
-| per requirements project its head: the levels in order, with key, name and views (ARC_46) | the levels of the trace | SYS_14, SYS_49 |
-| per requirements project its priorities and safety classes, in order from the lowest to the highest (ARC_318) | the lists in that order; the highest where the parents differ | SYS_11, SYS_83 |
+| per rproject its head: the levels in order, with key, name and views (ARC_46) | the levels of the trace | SYS_14, SYS_49 |
+| per rproject its priorities and safety classes, in order from the lowest to the highest (ARC_318) | the lists in that order; the highest where the parents differ | SYS_11, SYS_83 |
 | the work products with baseline, revision, level, kind and store, and the stores with their work products (ARC_47) | the work products of a baseline | SYS_15 |
 | with every answer the data set, its revision and the build of the storage (ARC_125) | the data set on every view | SYS_18 |
 | per baseline the version of code and test procedures, and what changed between two baselines (ARC_124) | the changes of a baseline | SYS_16 |
@@ -590,3 +590,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 52.1.1 | 2026-12-12 | connector-configuration and connector-process, subsystems in the repo connector: ARC_326, ARC_327; ARC_80 to connector-process; ARC_20 read by connector-configuration | #187 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 53.1.1 | 2026-12-12 | ARC_11: GET /configuration/priorities in rest-api.json and in the table of routes | #190 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 54.1.1 | 2026-12-12 | ARC_12: ARC_328 read only and ARC_329 errors, requirements of the storage | #192 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 55.1.1 | 2026-12-14 | ARC_12: ARC_38, ARC_46 and the table of what goes across say rproject; rest-api.json: the bars per release of the rproject | #196 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

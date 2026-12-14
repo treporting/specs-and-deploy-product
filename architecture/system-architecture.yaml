@@ -179,15 +179,15 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_38
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/storage
   interface: StorageSource storage-trace - reporter-trace
-  object_text: 'scope names: hand the names of every scope - organizations, requirements projects and
-    their subsystems, releases, libraries'
+  object_text: 'scope names: hand the names of every scope - organizations, rprojects and their
+    subsystems, releases, libraries'
   source_ids: [SYS_9@2.1.1, SYS_20@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_39
   object_version: '3.1.1'
@@ -276,15 +276,14 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_46
-  object_version: '3.2.1'
+  object_version: '4.1.1'
   component: trace/storage
   interface: StorageSource storage-trace - reporter-trace
-  object_text: 'head: hand per requirements project its head - the levels in order, with key, name and
-    views'
+  object_text: 'head: hand per rproject its head - the levels in order, with key, name and views'
   source_ids: [SYS_14@1.1.1, SYS_49@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_318
   object_version: '1.1.1'
