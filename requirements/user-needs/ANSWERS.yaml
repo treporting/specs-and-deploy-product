@@ -436,6 +436,6 @@ requirements:
     each answers, and removes one no longer wanted.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 1_demo
