@@ -428,3 +428,14 @@ requirements:
   status: approved
   verification_method: [test]
   platform_launch: treporting = 1_demo
+- object_key: UN_ANSWERS_42
+  object_version: '1.1.1'
+  function: ANSWERS
+  feature: CONTENT
+  object_text: Names the source systems to look into, each with its address and access, sees whether
+    each answers, and removes one no longer wanted.
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
+  platform_launch: treporting = 1_demo
