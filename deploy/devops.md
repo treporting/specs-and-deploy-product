@@ -6,53 +6,52 @@ reads. It is written for whoever starts the product on a machine of their own.
 
 ## Environment
 
-| Service | Port | What it is |
-|---|---|---|
-| reporter-trace | 8080 | the REST API under `/api/v1`, no pages; viewer-trace reaches it as `reporter-trace:8080` |
-| viewer-trace | **8087** | nginx with the pages of the viewer; it proxies `/api` to reporter-trace, so this port serves both |
+reporter-trace and viewer-trace run as two images, started together by
+`reporter/docker-compose.yml` of trace:
+
+| Service | Container | Port | What it is |
+|---|---|---|---|
+| reporter-trace | `trace-reporter-trace-1` | 8086 | the REST API under `/api/v1`, no pages |
+| viewer-trace | `trace-viewer-trace-1` | **8087** | nginx with the pages of the viewer; it proxies `/api` to `reporter-trace:8080` over the network of the stack, so this port serves both |
 
 The viewer is the one to open in a browser: `http://localhost:8087/app-trace.html`.
 
-reporter-trace answers from exactly one source of data, chosen on its command line for the life of
-the process:
+reporter-trace answers from exactly one source of data, chosen when it is started, for the life of
+the process. The compose file generates the data; an overlay puts the same two images on another
+source:
 
-| Option | Source | `/api/v1/version` says |
-|---|---|---|
-| `-synthetic tiny`, `small`, `medium`, `large`, `big` | data generated at startup, by the generator of trace; `tiny` where nothing is named | `mem=small` |
-| `-fd <file>` | the json file such data were written to; with `-synthetic` it is where they are written | `file=<file>` |
-| `-sqlite <file>` | a sqlite file, read per request | `sqlite:<file>` |
-| `-fo <file>`, and `-branch <branch>` | a branch of a gel instance, read per request; the file names the instance and its branch and holds its password, `-branch` reads another branch | `gel:<branch>` |
+| Source | Option | Started with | `/api/v1/version` says |
+|---|---|---|---|
+| data generated at startup, as many as `TRACE_FORMAT` names: `tiny`, `small`, `medium`, `large`, `big` | `-synthetic` | `docker-compose.yml`, `medium` by default | `mem=medium` |
+| the json file such data were written to | `-fd` | `docker-compose.file.yml`, `DATA_FILE` | `file=/data/data.json` |
+| a sqlite file, read per request | `-sqlite` | `docker-compose.sqlite.yml`, `SQLITE_FILE` | `sqlite:/data/store.db` |
+| a branch of a gel instance, read per request | `-fo`, `-branch` | `docker-compose.live.yml`, `GEL_OPTIONS` and `GEL_BRANCH` in `.env` | `gel:testdata` |
 
-`-host` sets the address it listens on, `localhost:5005` where none is named.
+`small` builds in seconds and holds every kind of object; `medium` holds about two million objects
+and takes about 3 GiB of memory in its container.
 
 ## The demo on this machine
 
-reporter-trace runs as a program on the machine and viewer-trace as an image beside it, from a
-checkout of trace. reporter-trace is built with the revision it is made of, which `/api/v1/version`
-answers:
+From `reporter/` of a checkout of trace. The three variables say what is built: the revision of
+reporter-trace and the time it was built, which `/api/v1/version` answers, and the number of commits
+the viewer was built from, which its foot shows. Without them both answer `unknown`:
 
-    REVISION=$(sh reporter/cmd/reporter-trace/revision.sh)
-    BUILT=$(date -u +%Y-%m-%dT%H:%MZ)
-    go build -ldflags "-X github.com/treporting/trace/reporter/routers.revision=$REVISION \
-      -X github.com/treporting/trace/reporter/routers.built=$BUILT" \
-      -o bin/reporter-trace ./reporter/cmd/reporter-trace
-    bin/reporter-trace -host 127.0.0.1:8080 -synthetic small
+    REVISION=$(sh cmd/reporter-trace/revision.sh) \
+    BUILT=$(date -u +%Y-%m-%dT%H:%MZ) \
+    VIEWER_BUILD=$(git rev-list --count HEAD) \
+    docker compose -f docker-compose.yml up -d --build
 
-`small` builds in a few seconds and holds every kind of object; `medium` and above take longer to
-build and more memory to hold.
+`TRACE_FORMAT=small` in front of it starts with less data; `TRACE_API_PORT` and
+`TRACE_VIEWER_PORT` move the two ports.
 
-viewer-trace is built with the number of commits, which its foot shows, and started on 8087; its
-nginx finds `reporter-trace` on the machine through `host-gateway`:
+Another source runs as a second stack beside the first, under a project name and ports of its own,
+e.g. a sqlite file:
 
-    docker image build --build-arg VIEWER_BUILD=$(git rev-list --count HEAD) -t viewer-trace viewer/
-    docker run -d --name viewer-trace --add-host reporter-trace:host-gateway -p 8087:80 viewer-trace
+    SQLITE_FILE=/path/to/medium.db TRACE_API_PORT=8286 TRACE_VIEWER_PORT=8287 \
+    docker compose -p trace-sqlite -f docker-compose.yml -f docker-compose.sqlite.yml up -d --build
 
-A new build of the viewer replaces the container, since its image is fixed when it is created:
-
-    docker rm -f viewer-trace
-    docker run -d --name viewer-trace --add-host reporter-trace:host-gateway -p 8087:80 viewer-trace
-
-A new build of the reporter is the program stopped and started again; the viewer stays.
+`-p` is needed: without it compose replaces the containers of the first stack. The ports go on the
+command line, because a list in an overlay is added to and not replaced.
 
 ## Which build is running
 
