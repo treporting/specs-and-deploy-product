@@ -1189,3 +1189,14 @@ requirements:
   status: approved
   verification_method: [inspection]
   platform_launch: treporting = 2_selfhosted, 1_demo
+- object_key: SYS_110
+  object_version: '1.1.1'
+  feature: Content
+  object_text: keep the source systems named, each with its address and access, never hand a password
+    back, and say whether each can be reached
+  source_ids: [UN_ANSWERS_42@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
+  platform_launch: treporting = 1_demo
