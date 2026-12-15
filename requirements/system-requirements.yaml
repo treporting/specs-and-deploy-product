@@ -1197,6 +1197,6 @@ requirements:
   source_ids: [UN_ANSWERS_42@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 1_demo
