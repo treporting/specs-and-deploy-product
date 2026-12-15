@@ -14,7 +14,8 @@ reporter-trace and viewer-trace run as two images, started together as a stack b
 | reporter-trace | `reporter-trace-mem-small` | 8086 | the REST API under `/api/v1`, no pages |
 | viewer-trace | `viewer-trace-mem-small` | **8087** | nginx with the pages of the viewer; it proxies `/api` to `reporter-trace:8080` over the network of the stack, so this port serves both |
 
-The viewer is the one to open in a browser: `http://localhost:8087/app-trace.html`.
+The viewer is the one to open in a browser: `http://localhost:8087/index.html`, the page of the demo,
+which leads on to app-trace.html.
 
 reporter-trace answers from exactly one source of data, chosen when it is started, for the life of
 the process. The compose file generates the data; an overlay puts the same two images on another
@@ -74,3 +75,4 @@ commit.
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-15 | - | #202 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 2.1.1 | 2026-12-15 | the viewer is opened at index.html | #204 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
