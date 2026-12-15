@@ -48,8 +48,8 @@ documents:
 - name: deploy/devops.md
   type: document
   object_version: '2.1.1'
-  object_hash: '8a9b820'
-  status: draft
+  object_hash: 'b22618e'
+  status: approved
   verification_method: [review]
 - name: sbom/sbom.md
   type: document
