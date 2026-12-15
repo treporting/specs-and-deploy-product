@@ -58,6 +58,48 @@ e.g. a sqlite file:
 The overlay names the stack and its containers itself, `trace-live-sqlite` here. The ports go on
 the command line, because a list in an overlay is added to and not replaced.
 
+## An import with extractor-trace
+
+The demo shows generated data. What the repositories of the product hold gets into a sqlite file
+by extractor-trace, with the package extractyaml, and the stack `trace-live-sqlite` shows that
+file. Both programs are built from the root of a checkout of trace:
+
+    go build -o <dir>/extractor-trace ./extractor/cmd/extractor-trace
+    go build -o <dir>/extractyaml ./extractor/cmd/extractyaml
+
+The configuration of the import is `extractor/cmd/extractor-trace/configurations/product.yaml` of
+trace. It names the repositories, the subsystems and the libraries each release delivers, but no
+storage. One line more names the sqlite file, which the first run creates:
+
+    { cat extractor/cmd/extractor-trace/configurations/product.yaml
+      echo "storage: sqlite:<dir>/product.db"; } > <dir>/product.yaml
+
+The access to GitHub comes from the environment, never from the configuration:
+
+    export GITHUB_TOKEN=$(gh auth token)
+
+One run per repository, and in trace one per subsystem and library. specs-and-deploy-product comes
+first, because it writes the releases the libraries of trace are delivered into. The head of
+`product.yaml` lists the runs; from `<dir>`:
+
+    ./extractor-trace -config product.yaml -repo specs-and-deploy-product -t '*' \
+        -plugin "$PWD/extractyaml"
+    ./extractor-trace -config product.yaml -repo trace -lproject trace/reporter -t P050.0 \
+        -plugin "$PWD/extractyaml"
+    # and so on for each subsystem and library the head of product.yaml names
+
+A run goes on past a library that fails, and ends with exit 1 after the last one where any did.
+The product took 2 minutes, the ten runs of trace 40 seconds together; all of them used about 80
+of the 5000 requests GitHub allows per hour. connector has no library yet, so no run reads it.
+
+The file then goes to the stack `trace-live-sqlite`, from `reporter/` of trace, as in the demo
+with the overlay:
+
+    SQLITE_FILE=<dir>/product.db TRACE_API_PORT=8286 TRACE_VIEWER_PORT=8287 \
+    docker compose -f docker-compose.yml -f docker-compose.sqlite.yml up -d --build
+
+`http://localhost:8287/index.html` shows it; `/api/v1/version` says `sqlite:/data/store.db`.
+
 ## Which build is running
 
 The foot of the viewer, bottom left, reads `v<count>.<revision>`: the number of commits the viewer
@@ -76,3 +118,4 @@ commit.
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-15 | - | #202 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 2.1.1 | 2026-12-15 | the viewer is opened at index.html | #204 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 3.1.1 | 2026-12-15 | An import with extractor-trace | #206 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
