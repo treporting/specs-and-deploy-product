@@ -12,6 +12,7 @@ the product, and for the auditor who looks for the evidence.
 | [safety/hazards.yaml](safety/hazards.yaml) | the hazards and threats (h1) and their controls (h2), explained in [hazard-and-risk-analysis.md](safety/hazard-and-risk-analysis.md) |
 | [levels.yaml](levels.yaml) | the levels of the product; the repos of the subsystems take theirs from here |
 | [reviews/](reviews/) | the criteria of each level, and the result of every review made in this repo |
+| [deploy/devops.md](deploy/devops.md) | how the product runs: its services, their ports and data, and the demo on this machine |
 | [documents.yaml](documents.yaml) | every Markdown file, with its version and status |
 
 The rules of the work, the formats, the schemas and the regulatory requirements lie in
