@@ -321,7 +321,9 @@ the mode database or file, so that these answer the same (ARC_293).
 ### ARC_296 REST API reporter-connector - viewer-connector
 
 viewer-connector asks reporter-connector what a source system holds before it is imported: level
-by level (ARC_302), the revisions (ARC_304) and the users (ARC_305).
+by level (ARC_302), the revisions (ARC_304) and the users (ARC_305). It also names the source
+systems to ask, removes one, and asks whether each can be reached (ARC_331); reporter-connector
+keeps them with their access and answers them without their passwords (ARC_330).
 
 ### ARC_297 content connector-SYSTEM - reporter-connector, extractor-trace
 
@@ -593,3 +595,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 55.1.1 | 2026-12-14 | ARC_12: ARC_38, ARC_46 and the table of what goes across say rproject; rest-api.json: the bars per release of the rproject | #196 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 56.1.1 | 2026-12-14 | ARC_11: GET /configuration/baselines takes the lproject, in rest-api.json and in the table of routes | #198 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 57.1.1 | 2026-12-14 | ARC_16: ARC_66 says how many links read have an end that is missing | #200 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 58.1.1 | 2026-12-15 | ARC_296: the source systems named, ARC_330 and ARC_331 | #209 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
