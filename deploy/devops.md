@@ -50,8 +50,11 @@ the viewer was built from, which its foot shows. Without them both answer `unkno
 `TRACE_API_PORT` and `TRACE_VIEWER_PORT` move the two ports.
 
 Another source runs as a second stack beside the first, under its own name and ports of its own,
-e.g. a sqlite file:
+e.g. a sqlite file, with the same three variables:
 
+    REVISION=$(sh cmd/reporter-trace/revision.sh) \
+    BUILT=$(date -u +%Y-%m-%dT%H:%MZ) \
+    VIEWER_BUILD=$(git rev-list --count HEAD) \
     SQLITE_FILE=/path/to/medium.db TRACE_API_PORT=8286 TRACE_VIEWER_PORT=8287 \
     docker compose -f docker-compose.yml -f docker-compose.sqlite.yml up -d --build
 
@@ -93,8 +96,11 @@ The product took 2 minutes, the ten runs of trace 40 seconds together; all of th
 of the 5000 requests GitHub allows per hour. connector has no library yet, so no run reads it.
 
 The file then goes to the stack `trace-live-sqlite`, from `reporter/` of trace, as in the demo
-with the overlay:
+with the overlay and the three variables:
 
+    REVISION=$(sh cmd/reporter-trace/revision.sh) \
+    BUILT=$(date -u +%Y-%m-%dT%H:%MZ) \
+    VIEWER_BUILD=$(git rev-list --count HEAD) \
     SQLITE_FILE=<dir>/product.db TRACE_API_PORT=8286 TRACE_VIEWER_PORT=8287 \
     docker compose -f docker-compose.yml -f docker-compose.sqlite.yml up -d --build
 
@@ -119,3 +125,4 @@ commit.
 | 1.1.1 | 2026-12-15 | - | #202 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 2.1.1 | 2026-12-15 | the viewer is opened at index.html | #204 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 3.1.1 | 2026-12-15 | An import with extractor-trace | #206 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 4.1.1 | 2026-12-16 | the build stamps in the commands of trace-live-sqlite | #215 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
