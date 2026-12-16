@@ -81,9 +81,9 @@ The access to GitHub comes from the environment, never from the configuration:
 
     export GITHUB_TOKEN=$(gh auth token)
 
-One run per repository, and in trace one per subsystem and library. specs-and-deploy-product comes
-first, because it writes the releases the libraries of trace are delivered into. The head of
-`product.yaml` lists the runs; from `<dir>`:
+One run per repository, and in trace and connector one per subsystem and library.
+specs-and-deploy-product comes first, because it writes the releases the libraries of trace and
+connector are delivered into. The head of `product.yaml` lists the runs; from `<dir>`:
 
     ./extractor-trace -config product.yaml -repo specs-and-deploy-product -t '*' \
         -plugin "$PWD/extractyaml"
@@ -92,8 +92,14 @@ first, because it writes the releases the libraries of trace are delivered into.
     # and so on for each subsystem and library the head of product.yaml names
 
 A run goes on past a library that fails, and ends with exit 1 after the last one where any did.
-The product took 2 minutes, the ten runs of trace 40 seconds together; all of them used about 80
-of the 5000 requests GitHub allows per hour. connector has no library yet, so no run reads it.
+Measured on 2026-12-16, up to P051: the run of specs-and-deploy-product took 3 minutes and 551
+requests, the 16 runs of trace 4.5 minutes and 434, the 8 runs of connector 40 seconds and about
+60. That is about 1050 of the 5000 requests GitHub allows per hour. `gh api rate_limit` answers
+from another pool and is no measure of it. The headers of a real request tell what is left and
+when it is reset:
+
+    curl -s -D - -o /dev/null -H "Authorization: Bearer $GITHUB_TOKEN" \
+        https://api.github.com/repos/treporting/trace | grep -i '^x-ratelimit-\(remaining\|reset\)'
 
 The file then goes to the stack `trace-live-sqlite`, from `reporter/` of trace, as in the demo
 with the overlay and the three variables:
@@ -126,3 +132,4 @@ commit.
 | 2.1.1 | 2026-12-15 | the viewer is opened at index.html | #204 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 3.1.1 | 2026-12-15 | An import with extractor-trace | #206 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 4.1.1 | 2026-12-16 | the build stamps in the commands of trace-live-sqlite | #215 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 5.1.1 | 2026-12-16 | An import with extractor-trace: the requests and times as measured, the runs of connector | #217 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
