@@ -3112,7 +3112,7 @@ requirements:
   source_ids: [SYS_27@2.1.1, SYS_51@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_333
   object_version: '1.1.1'
@@ -3123,7 +3123,7 @@ requirements:
   source_ids: [SYS_20@1.2.2, SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 elements:
 - object_key: ARC_1
