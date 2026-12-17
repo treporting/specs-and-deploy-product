@@ -306,7 +306,7 @@ An assistant asks the MCP server over the Model Context Protocol. The server off
 view of the viewer (ARC_53); each tool asks the reporter over the REST API (ARC_11) and answers its figures
 as the view shows them (SYS_99), with the view and the filters that show the same (SYS_100).
 An answer carries at most as many rows as the assistant names, 100 where it names none, and says
-how many rows it left out (ARC_54).
+how many rows it left out (ARC_54, ARCR_2).
 The server answers from the one organization it is started with and never asks the assistant
 for it (ARC_55).
 
@@ -368,6 +368,17 @@ audit trail of entries, no second place where the truth could be.
 
 **What it rules out**: evaluating findings or approving releases in treporting - it would leave
 the maxim, and bring a way of working, an audit trail of entries and a second truth with it.
+
+### ARCR_2 Answers an assistant can read
+
+The artifacts of one project are thousands of rows and megabytes. That is no answer an assistant
+can read. So an answer to an assistant carries a limited number of rows, and says how many it
+left out (ARC_54).
+
+**Why**: an assistant reads an answer as a whole. What does not fit, it cannot weigh, and it
+cannot tell that something is missing unless the answer says so.
+
+**What it rules out**: handing an assistant every row a view holds.
 
 ## Decisions
 
@@ -597,3 +608,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 57.1.1 | 2026-12-14 | ARC_16: ARC_66 says how many links read have an end that is missing | #200 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 58.1.1 | 2026-12-15 | ARC_296: the source systems named, ARC_330 and ARC_331 | #209 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 59.1.1 | 2026-12-17 | ARC_292: the requirements on generator-trace for sizes, ARC_332, and the complete tree, ARC_333 | #220 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 60.1.1 | 2026-12-17 | ARC_54 names ARCR_2, answers an assistant can read, in place of its rationale; ARC_56 without a rationale beside its uplink | #219 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

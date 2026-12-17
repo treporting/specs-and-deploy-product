@@ -369,14 +369,12 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_54
-  object_version: '3.1.1'
+  object_version: '3.2.2'
   component: trace/mcp
   interface: Model Context Protocol mcp-trace - assistant
   object_text: 'limit: answer at most as many rows as the assistant names, 100 where it names none,
     and say how many rows were left out'
-  source_ids: [SYS_99@1.1.1]
-  rationale: the artifacts of one project are thousands of rows and megabytes, which is no answer an
-    assistant can read
+  source_ids: [SYS_99@1.1.1, ARCR_2@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -393,14 +391,13 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_56
-  object_version: '4.1.1'
+  object_version: '4.1.2'
   component: trace/reporter
   interface: REST API reporter-trace - viewer-trace, mcp-trace
   object_text: 'baseline: answer PUT /configuration with release `*` with the newest release of the
     project, and a request with library `*` from the newest library each lproject delivered in that
     release'
   source_ids: [SYS_9@2.1.1]
-  rationale: whoever opens a view looks at the newest first
   priority: 'medium'
   safety: ''
   status: approved
@@ -3425,6 +3422,10 @@ decisions:
 - object_key: ARCR_1
   object_version: '1.1.1'
   object_text: Read only
+  status: approved
+- object_key: ARCR_2
+  object_version: '1.1.1'
+  object_text: Answers an assistant can read
   status: approved
 - object_key: ARCD_1
   object_version: '2.1.1'
