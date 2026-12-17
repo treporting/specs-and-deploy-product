@@ -312,11 +312,11 @@ for it (ARC_55).
 
 ### ARC_292 generated data generator-trace - storage-trace
 
-The generator hands the storage one complete tree of the model of ARC_21, objects and links, with
-every fault of known content built in (ARC_129). The tree carries the sizes it was generated with,
-so a test asks the data it looks at how many of something to expect. The same size gives the same
-data. The storage answers from the tree in memory (ARC_26), and writes it whole into a data set of
-the mode database or file, so that these answer the same (ARC_293).
+The generator hands the storage one complete tree of the model of ARC_21, objects and links
+(ARC_333), with every fault of known content built in (ARC_129). The tree carries the sizes it was
+generated with, so a test asks the data it looks at how many of something to expect. The same size
+gives the same data (ARC_332). The storage answers from the tree in memory (ARC_26), and writes it
+whole into a data set of the mode database or file, so that these answer the same (ARC_293).
 
 ### ARC_296 REST API reporter-connector - viewer-connector
 
@@ -596,3 +596,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 56.1.1 | 2026-12-14 | ARC_11: GET /configuration/baselines takes the lproject, in rest-api.json and in the table of routes | #198 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 57.1.1 | 2026-12-14 | ARC_16: ARC_66 says how many links read have an end that is missing | #200 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 58.1.1 | 2026-12-15 | ARC_296: the source systems named, ARC_330 and ARC_331 | #209 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 59.1.1 | 2026-12-17 | ARC_292: the requirements on generator-trace for sizes, ARC_332, and the complete tree, ARC_333 | #220 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
