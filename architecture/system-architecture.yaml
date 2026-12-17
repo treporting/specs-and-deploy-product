@@ -377,7 +377,7 @@ requirements:
   source_ids: [SYS_99@1.1.1, ARCR_2@1.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_55
   object_version: '3.1.1'
@@ -400,7 +400,7 @@ requirements:
   source_ids: [SYS_9@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 - object_key: ARC_57
   object_version: '6.1.1'
@@ -3426,7 +3426,7 @@ decisions:
 - object_key: ARCR_2
   object_version: '1.1.1'
   object_text: Answers an assistant can read
-  status: draft
+  status: approved
 - object_key: ARCD_1
   object_version: '2.1.1'
   object_text: Independent count (SYS_23)
