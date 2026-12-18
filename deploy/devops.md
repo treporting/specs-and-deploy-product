@@ -150,13 +150,40 @@ Where the demo asks for a password, the assistant sends it as a header:
 ## The demo on render
 
 The public demo is the web service `cm-demo` on render, at `https://cm-demo.onrender.com`. It runs
-the image `ghcr.io/treporting/cm-demo:latest`. Today that image was not built from trace; the demo
-image of trace, `deploy/container/`, is the one to take its place.
+the image `ghcr.io/treporting/cm-demo:latest`, the demo image of trace, `deploy/container/`.
 
 render does not build the image and does not pull it when it is pushed. A new image gets there by
-hand: built from the root of a checkout of trace, tagged as `ghcr.io/treporting/cm-demo:latest` and
-pushed to ghcr, then deployed in render's dashboard with Manual Deploy -> Deploy latest reference.
-`https://cm-demo.onrender.com/api/v1/version` then answers the revision built.
+hand, in four steps.
+
+1. Build it from main of trace, from the root of a checkout, with the three stamps:
+
+       docker image build -t cm-demo -f deploy/container/Dockerfile \
+         --build-arg REVISION=$(sh reporter/cmd/reporter-trace/revision.sh) \
+         --build-arg BUILT=$(date -u +%Y-%m-%dT%H:%MZ) \
+         --build-arg VIEWER_BUILD=$(git rev-list --count HEAD) .
+
+   and run it as render will, with the memory of a free instance, before it leaves the machine:
+
+       docker run --rm -p 8389:10000 --memory 512m -e PORT=10000 \
+         -e RENDER_EXTERNAL_URL=https://cm-demo.onrender.com cm-demo
+
+   `http://localhost:8389/api/v1/version` answers the revision, and `data` turns from `pending` to
+   `mem=small` once the data are generated; `/mcp` answers an `initialize`.
+
+2. Tag and push it, logged in to ghcr with a token that has `write:packages`, e.g. with
+   `gh auth token | docker login ghcr.io -u <user> --password-stdin`:
+
+       docker image tag  cm-demo ghcr.io/treporting/cm-demo:latest
+       docker image push ghcr.io/treporting/cm-demo:latest
+
+3. In render's dashboard, at the service `cm-demo`: Manual Deploy -> Deploy latest reference.
+   render pulls the image when it deploys, not when it is pushed.
+
+4. Check that the demo runs what was built:
+
+       curl -s https://cm-demo.onrender.com/api/v1/version
+
+   answers the revision of step 1, and `https://cm-demo.onrender.com/mcp` answers.
 
 The environment the image reads:
 
@@ -197,3 +224,4 @@ commit.
 | 4.1.1 | 2026-12-16 | the build stamps in the commands of trace-live-sqlite | #215 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 5.1.1 | 2026-12-16 | An import with extractor-trace: the requests and times as measured, the runs of connector | #217 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 6.1.1 | 2026-12-18 | The MCP server; The demo on render | #225 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 7.1.1 | 2026-12-18 | The demo on render: the image of trace, the four steps of a deploy with their commands | #226 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
