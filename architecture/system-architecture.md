@@ -263,7 +263,9 @@ release a library is delivered into is not read from the system; it is in the co
 extractor-trace hands the storage, over ARC_13, what it read from the files: the objects (ARC_65),
 the links, and each of them whose end is missing, with the id and the status of its source and of
 its target (ARC_66), the files as work products (ARC_67), and per work product its reviews and the
-findings of the customer (ARC_68). Every value goes across as the file
+findings of the customer (ARC_68), and the object code the object code report of a baseline
+gives, each function at the levels of object code with the key of its function of the source code
+(ARC_334). Every value goes across as the file
 holds it, and beside it its mapped and intermediate value, which may be empty (ARC_69). What it
 could not read is named with the reason (ARC_70); what it read and refused is counted per kind, per
 type of link and per state (ARC_71); its errors and warnings go across with time and cause (ARC_72).
@@ -621,3 +623,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 63.1.1 | 2026-12-18 | ARC_323: PUT /import/baselines/filters, the reporter works out the filter values of the baselines of a release | #227 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 64.1.1 | 2026-12-18 | rest-api.json is rest-api-trace.json, the contract of ARC_11 and ARC_323; ARC_296: rest-api-connector.json | #234 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 65.1.1 | 2026-12-18 | ARC_20: a column of the head names one prefix or several, e.g. ARC, ARCR and ARCD of r3 | connector#56 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 66.1.1 | 2026-12-18 | ARC_16: ARC_334, extractor-trace hands the object code of the object code report | #237 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
