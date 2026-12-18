@@ -7,7 +7,7 @@ requirement (r2).
 
 ```mermaid
 flowchart LR
-  files[(file-based<br>SHAREPOINT, SVN,<br>GITHUB, JFROG, FILE)]
+  files[(file-based<br>SHAREPOINT, CONFLUENCE,<br>SVN, GITHUB, BITBUCKET,<br>JFROG, FILE)]
   attrs[(attribute-based<br>DOORS, JIRA,<br>DMS, CODEBEAMER)]
   conf[/configuration<br>of the customer/]
   idp[proxy or identity provider]
@@ -77,18 +77,21 @@ and its folder, as the requirements of the architecture write it in `component`.
 
 There are two kinds of system:
 
-- **file-based** systems - SHAREPOINT, SVN, GITHUB, JFROG, FILE - only manage files: the content lies
-  in the folders and files themselves. extractor-trace reads it: it takes the files from the
-  connector of the system and hands them to a package for each kind of content, each a plug-in, a
-  program of its own that extractor-trace starts through connector-process (ARC_80).
-  connector-configuration reads the configuration of the customer and connector-process speaks with
-  the packages; both lie in the repo connector, so that a package in a repo of its own imports them
-  without trace. FILE is a folder of a file system, a disk or a share, read as it lies; it keeps no
-  revisions, so a library is a folder below it and the revision of a file the date of its last
-  change. Its connector is connector-file, in `connector/file`.
+- **file-based** systems - SHAREPOINT, CONFLUENCE, SVN, GITHUB, BITBUCKET, JFROG, FILE - only manage
+  files: the content lies in the folders and files themselves. extractor-trace reads it: it takes
+  the files from the connector of the system and hands them to a package for each kind of content,
+  each a plug-in, a program of its own that extractor-trace starts through connector-process
+  (ARC_80). connector-configuration reads the configuration of the customer and connector-process
+  speaks with the packages; both lie in the repo connector, so that a package in a repo of its own
+  imports them without trace. FILE is a folder of a file system, a disk or a share, read as it
+  lies; it keeps no revisions, so a library is a folder below it and the revision of a file the
+  date of its last change. Its connector is connector-file, in `connector/file`. BITBUCKET holds
+  git repositories, as GITHUB does; its connector is connector-bitbucket, in `connector/bitbucket`.
+  CONFLUENCE holds pages, as SHAREPOINT holds documents: the content lies in the text of a page and
+  in its attachments; its connector is connector-confluence, in `connector/confluence`.
 - **attribute-based** systems - DOORS, JIRA, a DMS, CODEBEAMER - hold items whose attributes are
   customized by each customer. The converter maps those attributes to the model, by a
-  configuration file of the customer.
+  configuration file of the customer. The connector of JIRA is connector-jira, in `connector/jira`.
 
 Every system has a connector of its own that lists and fetches what it holds. Converter,
 storage and reporter speak one language, the information model (ARC_21), whose contract is
@@ -289,7 +292,7 @@ libraries it delivers (ARC_79), and it is checked against the data of its system
 **Figure ways** - the two ways the data come into the storage
 
 ```
-way 1 - file-based (SHAREPOINT, SVN, GITHUB, JFROG, FILE)
+way 1 - file-based (SHAREPOINT, CONFLUENCE, SVN, GITHUB, BITBUCKET, JFROG, FILE)
 
   system ──ARC_14──▶ connector-SYSTEM ──ARC_15──▶ extractor-trace ──ARC_16──▶ storage (import)
                                                         ▲
@@ -611,3 +614,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 59.1.1 | 2026-12-17 | ARC_292: the requirements on generator-trace for sizes, ARC_332, and the complete tree, ARC_333 | #220 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 60.1.1 | 2026-12-17 | ARC_54 names ARCR_2, answers an assistant can read, in place of its rationale; ARC_56 without a rationale beside its uplink | #219 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 61.1.1 | 2026-12-17 | ARC_16: ARC_66 says each link read whose end is missing, with the id and the status of its source and of its target | #222 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 62.1.1 | 2026-12-18 | BITBUCKET and CONFLUENCE file-based systems; connector-jira, connector-confluence and connector-bitbucket in the repo connector | #229 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

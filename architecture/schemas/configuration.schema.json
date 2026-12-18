@@ -152,7 +152,9 @@
         "GITHUB",
         "SVN",
         "JFROG",
-        "FILE"
+        "FILE",
+        "BITBUCKET",
+        "CONFLUENCE"
       ],
       "description": "the system that holds the repository; extractor-trace asks its connector (ARC_15, ARC_297). A value the extractor has no connector for is refused when the configuration is read"
     },
