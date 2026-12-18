@@ -139,7 +139,7 @@ Each interface between two subsystems, with what passes over it. Its requirement
 
 ### ARC_11 REST API reporter-trace - viewer-trace, mcp-trace
 
-The viewer and the MCP server ask the reporter over a REST API. The technical form is [rest-api.json](rest-api.json), in OpenAPI;
+The viewer and the MCP server ask the reporter over a REST API. The technical form is [rest-api-trace.json](rest-api-trace.json), in OpenAPI;
 this section says what goes across it. Every request names its scope (ARC_29) and may name the
 process reference model (ARC_30); PUT /configuration with release `*` answers with the newest
 release, and library `*` names the newest library each lproject delivered in it (ARC_56). The routes on the trace and the states narrow the rows (ARC_31),
@@ -327,7 +327,8 @@ whole into a data set of the mode database or file, so that these answer the sam
 viewer-connector asks reporter-connector what a source system holds before it is imported: level
 by level (ARC_302), the revisions (ARC_304) and the users (ARC_305). It also names the source
 systems to ask, removes one, and asks whether each can be reached (ARC_331); reporter-connector
-keeps them with their access and answers them without their passwords (ARC_330).
+keeps them with their access and answers them without their passwords (ARC_330). The technical
+form is [rest-api-connector.json](rest-api-connector.json), in OpenAPI.
 
 ### ARC_297 content connector-SYSTEM - reporter-connector, extractor-trace
 
@@ -341,7 +342,7 @@ ARC_14.
 Where extractor-trace reaches only the URL of the reporter and not the storage - in the CI of a
 repository, for instance -, it hands the information to the reporter over a REST API of its own
 (ARC_325), and the reporter keeps it in the storage it answers from, the same way as the import of
-ARC_13 (ARC_324). The contract is the routes under /import in [rest-api.json](rest-api.json): per
+ARC_13 (ARC_324). The contract is the routes under /import in [rest-api-trace.json](rest-api-trace.json): per
 kind of object it writes, finds and deletes, and it links the objects in pairs, as the extractor
 does in the storage. At the end of a run it has the reporter work out the filter values of the
 baselines of a release, out of what the release holds there, so the extractor reads nothing over
@@ -618,3 +619,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 61.1.1 | 2026-12-17 | ARC_16: ARC_66 says each link read whose end is missing, with the id and the status of its source and of its target | #222 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 62.1.1 | 2026-12-18 | BITBUCKET and CONFLUENCE file-based systems; connector-jira, connector-confluence and connector-bitbucket in the repo connector | #229 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 63.1.1 | 2026-12-18 | ARC_323: PUT /import/baselines/filters, the reporter works out the filter values of the baselines of a release | #227 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 64.1.1 | 2026-12-18 | rest-api.json is rest-api-trace.json, the contract of ARC_11 and ARC_323; ARC_296: rest-api-connector.json | #234 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "description": "The contract of ARC_11 and ARC_323: what the viewer and the mcp ask the reporter, and what an extractor hands it to import, kind by kind. Every operation answers 422 to a query key it does not know, and to a value it cannot answer.",
-    "title": "REST API of the reporter",
+    "title": "REST API of reporter-trace",
     "version": "1.0.0"
   },
   "servers": [
