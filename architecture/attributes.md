@@ -490,7 +490,7 @@ of the four attributes of creation and modification.
 | at | the place of the column in the head, counted from 0 | configuration |
 | key | the key of the level, such as `r5`, `r5tc`, `sc1`: the place of the column in the V | configuration |
 | name | what the project calls the column, such as `SWE.4 TC` | configuration |
-| prefix | the abbreviation of the work product at this level, such as `LH`; empty where there is none | configuration |
+| prefix | the abbreviation of the work product at this level, such as `LH`, or several where the level holds objects of several, such as `ARC`, `ARCR` and `ARCD` of r3; empty where there is none | configuration |
 | views | the views the column stands in: `sys`, `swe`, `risk` or `norm`, or several, such as `sys,swe` | configuration; left out, the view of its key |
 | verification_method | `false` where the requirements of the column are not verified, and then none of them misses a test; `true` otherwise | configuration |
 | kind | what the column holds: `requirement`, `implementation`, `testcase`, `testprocedure`, `testresult`, `hazard` or `normative` | derived from the key, never stored |
@@ -538,3 +538,4 @@ Prototype: same - the type `Header`.
 | 15.1.1 | 2026-12-05 | The system GIT becomes GITHUB | #130 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 16.1.1 | 2026-12-06 | The status of code and of a test procedure: its change against the last revision, what new, changed and unchanged mean | #140 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 17.1.1 | 2026-12-06 | Code, status: Prototype `same`; Deviations from the prototype: the row of `mstatus` of code and of a test procedure removed | #142 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 18.1.1 | 2026-12-18 | Head: prefix one abbreviation or several | connector#56 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
