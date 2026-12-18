@@ -184,8 +184,21 @@
             "description": "what the project calls the column, e.g. SWE.4 TC"
           },
           "prefix": {
-            "type": "string",
-            "description": "the abbreviation of the work product at this level, e.g. LH; left out where there is none"
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            ],
+            "description": "the abbreviation of the work product at this level, e.g. LH, or several where the level holds objects of several, e.g. [ARC, ARCR, ARCD]: every object whose key begins with one of them stands in the column; left out where there is none"
           },
           "views": {
             "type": "string",

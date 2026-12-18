@@ -3337,7 +3337,7 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_20
-  object_version: '4.1.4'
+  object_version: '4.1.5'
   kind: interface
   object_text: configuration customer - extractor-trace
   between: customer → connector-configuration → extractor-trace

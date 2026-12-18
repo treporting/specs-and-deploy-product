@@ -620,3 +620,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 62.1.1 | 2026-12-18 | BITBUCKET and CONFLUENCE file-based systems; connector-jira, connector-confluence and connector-bitbucket in the repo connector | #229 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 63.1.1 | 2026-12-18 | ARC_323: PUT /import/baselines/filters, the reporter works out the filter values of the baselines of a release | #227 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 64.1.1 | 2026-12-18 | rest-api.json is rest-api-trace.json, the contract of ARC_11 and ARC_323; ARC_296: rest-api-connector.json | #234 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 65.1.1 | 2026-12-18 | ARC_20: a column of the head names one prefix or several, e.g. ARC, ARCR and ARCD of r3 | connector#56 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
