@@ -1,0 +1,1001 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "description": "The contract of ARC_296: what viewer-connector asks reporter-connector of a source system before it is imported - what it holds, level by level, and its revisions - and the source systems it names, removes and asks to be reached. A system and the list of systems go across as json encrypted with pgp, with the passphrase both sides are given.",
+    "title": "REST API of reporter-connector",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/connect": {
+      "post": {
+        "operationId": "connect",
+        "summary": "Connect to a system and answer its status.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string",
+                "description": "the System as json, encrypted with pgp"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "the server info of the system; where it cannot be reached, the status \"connection error\" and in reason why not, as the system or the network said it",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "systems"
+        ]
+      }
+    },
+    "/github/branches": {
+      "get": {
+        "operationId": "getGithubBranches",
+        "summary": "The branches of a github repository, every page of them.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the organization",
+            "in": "query",
+            "name": "organization",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the repository",
+            "in": "query",
+            "name": "repository",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "github"
+        ]
+      }
+    },
+    "/github/commit": {
+      "get": {
+        "operationId": "getGithubCommit",
+        "summary": "One commit of a github repository, with the files it changed.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the organization",
+            "in": "query",
+            "name": "organization",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the repository",
+            "in": "query",
+            "name": "repository",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the commit",
+            "in": "query",
+            "name": "commitID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "github"
+        ]
+      }
+    },
+    "/github/commits": {
+      "get": {
+        "operationId": "getGithubCommits",
+        "summary": "The commits on a branch of a github repository, the newest 30 - the first page only.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the organization",
+            "in": "query",
+            "name": "organization",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the repository",
+            "in": "query",
+            "name": "repository",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the branch",
+            "in": "query",
+            "name": "branch",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "github"
+        ]
+      }
+    },
+    "/github/files": {
+      "get": {
+        "operationId": "getGithubFiles",
+        "summary": "The files of a tree of a github repository.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the organization",
+            "in": "query",
+            "name": "organization",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the repository",
+            "in": "query",
+            "name": "repository",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the tree, e.g. a branch, a tag or a commit",
+            "in": "query",
+            "name": "treeID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "github"
+        ]
+      }
+    },
+    "/github/organizations": {
+      "get": {
+        "operationId": "getGithubOrganizations",
+        "summary": "The organizations of a github system, every page of them.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "github"
+        ]
+      }
+    },
+    "/github/repositories": {
+      "get": {
+        "operationId": "getGithubRepositories",
+        "summary": "The repositories of a github organization, every page of them.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the organization",
+            "in": "query",
+            "name": "organization",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "github"
+        ]
+      }
+    },
+    "/github/tags": {
+      "get": {
+        "operationId": "getGithubTags",
+        "summary": "The tags of a github repository, every page of them.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the organization",
+            "in": "query",
+            "name": "organization",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the repository",
+            "in": "query",
+            "name": "repository",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "github"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Whether the reporter is up.",
+        "responses": {
+          "200": {
+            "description": "{\"status\": \"UP\"}",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/jfrog/items": {
+      "get": {
+        "operationId": "getJfrogItems",
+        "summary": "The folders and files directly below a folder of a jfrog repository, each with its path, whether it is a folder, the date of its last change and who made it.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the repository, by its key",
+            "in": "query",
+            "name": "repository",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the folder below the repository, e.g. library/1.2.3; none for the repository itself",
+            "in": "query",
+            "name": "path",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the folders and files, each with its path from the repository on; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "no repository is named",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "jfrog"
+        ]
+      }
+    },
+    "/jfrog/repositories": {
+      "get": {
+        "operationId": "getJfrogRepositories",
+        "summary": "The repositories of a jfrog system, each with its key, its kind and its package type.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "jfrog"
+        ]
+      }
+    },
+    "/svn/entries": {
+      "get": {
+        "operationId": "getSvnEntries",
+        "summary": "The entries of a folder of an svn system: its files and folders, at the youngest revision.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the folder - with a / in front from the root of the repository as the entries name it, e.g. /subversion/branches, without from the url-root of the system, e.g. build; none for the url-root",
+            "in": "query",
+            "name": "path",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the entries, each with its path, its kind, its size, its revision, its date and its author, the youngest revision in the header SVN-Youngest-Rev, the url of the folder in Content-Location; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "the path is not below the url-base of the system",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "svn"
+        ]
+      }
+    },
+    "/svn/revisions": {
+      "get": {
+        "operationId": "getSvnRevisions",
+        "summary": "The newest hundred revisions of an svn system, or of a folder of it, each with its author, its date and the paths it changed.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the folder - with a / in front from the root of the repository as the entries name it, e.g. /subversion/branches, without from the url-root of the system, e.g. build; none for every revision of the system",
+            "in": "query",
+            "name": "path",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the revisions, the newest first, the youngest revision of the system in the header SVN-Youngest-Rev, the url asked in Content-Location; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "the path is not below the url-base of the system",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "svn"
+        ]
+      }
+    },
+    "/system": {
+      "get": {
+        "operationId": "getSystem",
+        "summary": "What a page shows of the system it lists: its type and its urls, unencrypted, without the user and the password.",
+        "parameters": [
+          {
+            "description": "the system, as GET /systems lists it",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the system",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemShown"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "no system has this id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "systems"
+        ]
+      }
+    },
+    "/systems": {
+      "delete": {
+        "operationId": "deleteSystem",
+        "summary": "Delete a system from the systems known.",
+        "parameters": [
+          {
+            "description": "the system to delete",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{\"status\": \"system deleted\"}",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "systems"
+        ]
+      },
+      "get": {
+        "operationId": "getSystems",
+        "summary": "The systems known, without their passwords.",
+        "responses": {
+          "200": {
+            "description": "the systems, a list of System as json, encrypted with pgp, as text",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "systems"
+        ]
+      },
+      "put": {
+        "operationId": "addSystem",
+        "summary": "Add a system to the systems known, unless one with the same name and urls is there.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string",
+                "description": "the System as json, encrypted with pgp"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{\"status\": \"new system added\"} or {\"status\": \"system already exists\"}",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "systems"
+        ]
+      }
+    },
+    "/version": {
+      "get": {
+        "operationId": "getVersion",
+        "summary": "Get the revision and the build time of this service.",
+        "responses": {
+          "200": {
+            "description": "the revision this binary was built from, and when",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildInfo"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "version"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BuildInfo": {
+        "type": "object",
+        "required": [
+          "built",
+          "revision",
+          "service"
+        ],
+        "properties": {
+          "built": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "service": {
+            "type": "string"
+          }
+        }
+      },
+      "Status": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "System": {
+        "type": "object",
+        "description": "a source system with its access; GET /systems leaves the password empty",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "system": {
+            "type": "string",
+            "description": "the kind of system, e.g. GITHUB, SVN or JFROG"
+          },
+          "urlBase": {
+            "type": "string"
+          },
+          "urlRoot": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "keys": {
+            "type": "string"
+          }
+        }
+      },
+      "SystemShown": {
+        "type": "object",
+        "required": [
+          "id",
+          "system",
+          "urlBase",
+          "urlRoot"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "system": {
+            "type": "string"
+          },
+          "urlBase": {
+            "type": "string"
+          },
+          "urlRoot": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
