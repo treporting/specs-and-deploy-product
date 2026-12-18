@@ -33,11 +33,11 @@ flowchart LR
   attrs -- ARC_14 --> exsys
   exsys -- ARC_15 files --> excon
   exsys -- ARC_19 items --> conv
+  conv -- ARC_15 files --> excon
   conf -. ARC_20 .-> ccfg
   ccfg -. ARC_20 .-> excon
   excon --> cproc
   excon -- ARC_16 --> stor
-  conv -- ARC_13 --> stor
   stor -- ARC_12 --> rep
   rep -- ARC_11 --> view
   view --> user
@@ -75,7 +75,8 @@ name followed by the repo, and for the repo connector the repo followed by the s
 `connector-github`, or by what it does, `connector-configuration`; and `trace/reporter`, the repo
 and its folder, as the requirements of the architecture write it in `component`.
 
-There are two kinds of system:
+There are two kinds of system. The kind says how a system holds its data, not the way they take:
+every system takes the same, its connector hands extractor-trace (Figure ways).
 
 - **file-based** systems - SHAREPOINT, CONFLUENCE, SVN, GITHUB, BITBUCKET, JFROG, FILE - only manage
   files: the content lies in the folders and files themselves. extractor-trace reads it: it takes
@@ -90,13 +91,16 @@ There are two kinds of system:
   CONFLUENCE holds pages, as SHAREPOINT holds documents: the content lies in the text of a page and
   in its attachments; its connector is connector-confluence, in `connector/confluence`.
 - **attribute-based** systems - DOORS, JIRA, a DMS, CODEBEAMER - hold items whose attributes are
-  customized by each customer. The converter maps those attributes to the model, by a
-  configuration file of the customer. The connector of JIRA is connector-jira, in `connector/jira`.
+  customized by each customer. Where they are to be converted before they are read, converter-trace
+  maps those attributes to the model, by a configuration file of the customer, between the
+  connector and extractor-trace: it takes the items of the connector (ARC_19) and hands them on to
+  extractor-trace as a connector does (ARC_15). The connector of JIRA is connector-jira, in
+  `connector/jira`.
 
 Every system has a connector of its own that lists and fetches what it holds. Converter,
 storage and reporter speak one language, the information model (ARC_21), whose contract is
 [attributes.md](attributes.md). Our own data in YAML has the schemas of ARC_22 as its contract, in
-[schemas/](https://github.com/treporting/specs-and-deploy-process/tree/main/schemas); each schema names it as `@refines ARC_22`, and is a draft of the gel schema. Both ways end in
+[schemas/](https://github.com/treporting/specs-and-deploy-process/tree/main/schemas); each schema names it as `@refines ARC_22`, and is a draft of the gel schema. The way ends in
 the import of the storage, which works the same for every system. A subsystem is either a folder
 of a code repo, `treporting/<repo>/<subsystem>`, or a repo of its own, `treporting/<subsystem>`;
 the field `repo` of its element says which. The folder of a subsystem in a code repo is its name
@@ -249,6 +253,9 @@ fails, with the cause (ARC_61).
 
 ### ARC_15 files connector-SYSTEM - extractor-trace
 
+converter-trace, where data are converted, stands between a connector and extractor-trace and hands
+over this interface as the connector does: extractor-trace reads the same either way.
+
 The connector of a file-based system gives extractor-trace access to the files, nothing more: the
 content of a file chosen at a revision and a location (ARC_299), and the attributes the system
 keeps for it (ARC_311). The run of an extraction is extractor-trace's own: it names a baseline,
@@ -270,15 +277,16 @@ holds it, and beside it its mapped and intermediate value, which may be empty (A
 could not read is named with the reason (ARC_70); what it read and refused is counted per kind, per
 type of link and per state (ARC_71); its errors and warnings go across with time and cause (ARC_72).
 
-### ARC_13 import storage-trace - converter-trace, extractor-trace
+### ARC_13 import storage-trace - extractor-trace
 
 The storage takes the information of every system the same way, into the model of ARC_21 (ARC_73),
 and stores every value as it is handed, derives none (ARC_3). It builds from the same information
 the same data set on every import (ARC_74). After the import it counts what it stored, apart from
 the counts handed in (ARC_75); until the import is done the data set is marked as being filled
 (ARC_76). A data set of size large is imported, with the checks of Integrity, within the time given
-(ARC_77). What extractor-trace and the converter hand over it stands in their requirements with
-`interface: information` and `interface: import`.
+(ARC_77). What extractor-trace hands over it stands in its requirements with `interface: information` and
+`interface: import`; what converter-trace hands extractor-trace, in its requirements with
+`interface: files`.
 
 ### ARC_20 configuration customer - extractor-trace
 
@@ -291,19 +299,17 @@ the command line and from an environment variable (ARC_283, ARCD_6), it names pe
 libraries it delivers (ARC_79), and it is checked against the data of its system before it is used
 (ARC_85).
 
-**Figure ways** - the two ways the data come into the storage
+**Figure ways** - the ways of the data of every system, file-based or attribute-based: to
+reporter-connector, and into the storage, with converter-trace where they are converted
 
 ```
-way 1 - file-based (SHAREPOINT, CONFLUENCE, SVN, GITHUB, BITBUCKET, JFROG, FILE)
+  system ──ARC_14──▶ connector-SYSTEM ──ARC_297──▶ reporter-connector
 
-  system ──ARC_14──▶ connector-SYSTEM ──ARC_15──▶ extractor-trace ──ARC_16──▶ storage (import)
-                                                        ▲
-  customer ─▶ config ─▶ connector-configuration ─ARC_20─┘
+  system ──ARC_14──▶ connector-SYSTEM ──────────────ARC_15──────────────▶ extractor-trace ──ARC_16──▶ storage (import)
 
-
-way 2 - attribute-based (DOORS, JIRA, DMS, CODEBEAMER)
-
-  system ──ARC_14──▶ connector-SYSTEM ──ARC_19──▶ converter ──ARC_13──▶ storage (import)
+  system ──ARC_14──▶ connector-SYSTEM ──ARC_19──▶ converter-trace ──ARC_15──▶ extractor-trace ──ARC_16──▶ storage (import)
+                                                                                 ▲
+                                    customer ─▶ config ─▶ connector-configuration ─ARC_20─┘
 ```
 
 ### ARC_52 Model Context Protocol mcp-trace - assistant
@@ -624,3 +630,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 64.1.1 | 2026-12-18 | rest-api.json is rest-api-trace.json, the contract of ARC_11 and ARC_323; ARC_296: rest-api-connector.json | #234 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 65.1.1 | 2026-12-18 | ARC_20: a column of the head names one prefix or several, e.g. ARC, ARCR and ARCD of r3 | connector#56 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 66.1.1 | 2026-12-18 | ARC_16: ARC_334, extractor-trace hands the object code of the object code report | #237 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 67.1.1 | 2026-12-18 | One way for every system: its connector hands extractor-trace, converter-trace between the two where data are converted; ARC_13 from extractor-trace alone, ARC_15 from converter-trace too; ARC_20: JIRA a system of a repository | #238 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
