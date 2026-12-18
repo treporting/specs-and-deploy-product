@@ -112,6 +112,69 @@ with the overlay and the three variables:
 
 `http://localhost:8287/index.html` shows it; `/api/v1/version` says `sqlite:/data/store.db`.
 
+## The MCP server
+
+mcp-trace answers an assistant the questions the viewer answers a person, from the same
+reporter-trace. It runs in two places, and in both it is reached through the viewer at `/mcp`.
+
+**In the stack `trace-live-sqlite`.** `docker-compose.sqlite.yml` starts it as a third service,
+mcp-trace in the container `mcp-trace-live-sqlite`, beside reporter-trace and viewer-trace. It has
+no port of its own: the viewer hands `/mcp` on to it over the network of the stack. It is started
+with
+
+    /app/mcp-trace -http :8080 -host http://reporter-trace:8080 \
+        -organization ${TRACE_ORGANIZATION:-treporting} \
+        -viewer http://localhost:${TRACE_VIEWER_PORT:-8087}/app-trace.html
+
+`-host` is the reporter it asks, `-organization` the organization every call is asked for,
+treporting where `TRACE_ORGANIZATION` names none, and `-viewer` the page it tells the assistant to
+open. With the ports of the import above it answers at `http://localhost:8287/mcp`.
+
+**In the demo image.** `deploy/container/` of trace builds one image with all three: nginx on the
+public port, reporter-trace and mcp-trace on the loopback, reachable only through nginx. mcp-trace
+is started with `-http 127.0.0.1:8090 -host http://127.0.0.1:8080 -organization organization-1`,
+the organization of every size of generated data. The container does not know its public address,
+so `-viewer` comes from the environment: `VIEWER_URL`, or else the external url the host hands in
+as `RENDER_EXTERNAL_URL` with `/app-trace.html` added. With neither, the assistant is told there is
+no viewer. The image answers at `/mcp` of its address.
+
+An assistant is pointed at it by that url, over HTTP. For Claude Code:
+
+    claude mcp add --transport http trace http://localhost:8287/mcp
+
+Where the demo asks for a password, the assistant sends it as a header:
+
+    claude mcp add --transport http trace https://<address>/mcp \
+        --header "Authorization: Basic $(printf '%s:%s' "$DEMO_USER" "$DEMO_PASSWORD" | base64)"
+
+## The demo on render
+
+The public demo is the web service `cm-demo` on render, at `https://cm-demo.onrender.com`. It runs
+the image `ghcr.io/treporting/cm-demo:latest`. Today that image was not built from trace; the demo
+image of trace, `deploy/container/`, is the one to take its place.
+
+render does not build the image and does not pull it when it is pushed. A new image gets there by
+hand: built from the root of a checkout of trace, tagged as `ghcr.io/treporting/cm-demo:latest` and
+pushed to ghcr, then deployed in render's dashboard with Manual Deploy -> Deploy latest reference.
+`https://cm-demo.onrender.com/api/v1/version` then answers the revision built.
+
+The environment the image reads:
+
+| Variable | Set by | What it does |
+|---|---|---|
+| `PORT` | render | the port nginx listens on; 80 where none is named |
+| `DEMO_USER`, `DEMO_PASSWORD` | the dashboard | a password in front of the pages, `/api` and `/mcp`; none unless both are set |
+| `RENDER_EXTERNAL_URL` | render | the public address, from which mcp-trace learns where the viewer is |
+| `VIEWER_URL` | the dashboard | the viewer's page told to the assistant, in place of the one above |
+| `SYNTHETIC` | the dashboard | the size of the data generated at start, `small` where none is named |
+| `GOMEMLIMIT` | the dashboard | the memory the reporter keeps under; three quarters of the container's where none is named |
+
+Its MCP server answers at `https://cm-demo.onrender.com/mcp`, as above.
+
+A free instance has 512 MB. Measured with that limit on 2026-12-17: the demo runs, 10 heavy tool
+calls at once answer in 1 to 3 seconds, and of 20 at once 8 run into the 30 seconds mcp-trace waits
+for the reporter.
+
 ## Which build is running
 
 The foot of the viewer, bottom left, reads `v<count>.<revision>`: the number of commits the viewer
@@ -133,3 +196,4 @@ commit.
 | 3.1.1 | 2026-12-15 | An import with extractor-trace | #206 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 4.1.1 | 2026-12-16 | the build stamps in the commands of trace-live-sqlite | #215 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 5.1.1 | 2026-12-16 | An import with extractor-trace: the requests and times as measured, the runs of connector | #217 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 6.1.1 | 2026-12-18 | The MCP server; The demo on render | #225 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
