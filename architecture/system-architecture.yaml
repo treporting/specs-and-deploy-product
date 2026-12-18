@@ -598,67 +598,67 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_73
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/storage
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: import storage-trace - extractor-trace
   object_text: 'one import: take the information of every system the same way, into the model of
     ARC_21'
   source_ids: [SYS_22@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_74
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/storage
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: import storage-trace - extractor-trace
   object_text: 'same data set: build from the same information the same data set on every import'
   source_ids: [SYS_24@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_75
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/storage
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: import storage-trace - extractor-trace
   object_text: 'stored count: count what was stored from the storage after the import, apart from
     the counts handed in'
   source_ids: [SYS_23@2.1.1, ARCD_1@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_76
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/storage
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: import storage-trace - extractor-trace
   object_text: 'being filled: mark the data set as being filled until the import is done'
   source_ids: [SYS_34@1.1.1, SYS_54@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_77
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/storage
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: import storage-trace - extractor-trace
   object_text: 'time: import a data set of size large, with the checks of Integrity, within the time
     given'
   source_ids: [SYS_53@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_321
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/storage
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: import storage-trace - extractor-trace
   object_text: 'every mode: take the information handed the same way, whichever mode keeps it'
   source_ids: [SYS_24@2.2.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_78
   object_version: '5.1.1'
@@ -925,99 +925,99 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_97
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'links: hand every link of an item, with its type and its two ends, also where an end
     is missing'
   source_ids: [SYS_2@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_98
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'person responsible: hand per object the person responsible, as the item holds it'
   source_ids: [SYS_7@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_99
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'kinds of test: hand test cases, test procedures and test results as kinds apart'
   source_ids: [SYS_8@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_100
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'carried attributes: hand per object its safety class, function, feature, priority,
     platform and launch as the item holds them'
   source_ids: [SYS_11@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_101
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'hazards: hand hazards, threats and their measures with their links, as the items
     hold them'
   source_ids: [SYS_12@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_102
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'work products: hand each item read as a work product with its baseline, revision,
     level, kind and store'
   source_ids: [SYS_15@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_103
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'baseline: hand every object with the baseline its item was read in'
   source_ids: [SYS_17@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_104
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'refused: name every item it could not map, with the reason'
   source_ids: [SYS_22@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_105
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'counted: hand per kind of object, per type of link and per state how many were read
     and how many refused'
   source_ids: [SYS_23@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_106
   object_version: '1.1.1'
@@ -1030,45 +1030,45 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_107
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'fingerprint: hand per object the fields that matter as the system holds them'
   source_ids: [SYS_25@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_108
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'known content: hand every fault of a data set of known content as the items hold it,
     unrepaired'
   source_ids: [SYS_27@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_109
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'unknown: hand a value the item does not give as unknown, apart from an empty one'
   source_ids: [SYS_28@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_110
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'errors: hand its errors and warnings with time and cause'
   source_ids: [SYS_38@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_111
   object_version: '1.1.1'
@@ -1124,69 +1124,69 @@ requirements:
   status: draft
   verification_method: [test]
 - object_key: ARC_116
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'as read: hand every value as the item holds it, and beside it its mapped (`M`) and
     intermediate (`I`) value, which may be empty'
   source_ids: [SYS_68@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_117
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'findings: hand every finding of the customer with its evaluation, as the items hold
     it'
   source_ids: [SYS_72@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_118
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'verification method: hand per requirement its verification method, as the item holds
     it'
   source_ids: [SYS_73@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_313
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'design technique: hand per test case its design technique, as the item holds it'
   source_ids: [SYS_106@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_119
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'reviews: hand per work product its status, its approval and its reviews - criteria,
     result per criterion, reviewer, time, revision reviewed'
   source_ids: [SYS_74@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_120
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/converter
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: files connector-SYSTEM - extractor-trace
   object_text: 'plausibility apart: hand every object whatever a check of plausibility finds; a
     check never stops or changes what is handed'
   source_ids: [SYS_101@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_121
   object_version: '2.1.1'
@@ -1252,15 +1252,15 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_127
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/storage
-  interface: import storage-trace - converter-trace, extractor-trace
+  interface: import storage-trace - extractor-trace
   object_text: 'fingerprint: compare at every import the fingerprint of the fields that matter of
     each object handed with the object as stored, and name every object that differs'
   source_ids: [SYS_25@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_128
   object_version: '2.1.1'
@@ -3269,13 +3269,13 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_13
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   kind: interface
-  object_text: import storage-trace - converter-trace, extractor-trace
-  between: converter, extractor-trace → storage
+  object_text: import storage-trace - extractor-trace
+  between: extractor-trace → storage
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [analysis]
 - object_key: ARC_14
   object_version: '2.1.1'
@@ -3288,14 +3288,14 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_15
-  object_version: '2.1.2'
+  object_version: '2.1.3'
   kind: interface
   object_text: files connector-SYSTEM - extractor-trace
-  between: connector-SYSTEM → extractor-trace
+  between: connector-SYSTEM, converter-trace → extractor-trace
   contract: a file with its content, its identity in the system and its attributes
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [analysis]
 - object_key: ARC_16
   object_version: '2.1.1'
@@ -3337,7 +3337,7 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_20
-  object_version: '4.1.5'
+  object_version: '4.1.6'
   kind: interface
   object_text: configuration customer - extractor-trace
   between: customer → connector-configuration → extractor-trace
@@ -3345,7 +3345,7 @@ elements:
     rproject, one file per rproject: architecture/schemas/configuration.schema.json'
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [analysis]
 - object_key: ARC_52
   object_version: '2.1.1'
