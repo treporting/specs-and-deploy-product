@@ -96,6 +96,16 @@
             "minLength": 1,
             "description": "the folder of the repository the lproject is in; required where a repository holds several lprojects, each with a folder of its own; left out, the lproject is the whole repository"
           },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "files of the repository outside the folder of the lproject that its runs read too, each by its path from the root of the repository, e.g. testreports/object-code.md"
+          },
           "head": {
             "$ref": "#/$defs/head"
           }

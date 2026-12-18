@@ -297,7 +297,8 @@ ARC_19 - neither of them reads the configuration. The way of the file-based syst
 too: that our own YAML matches the model is chance. The configuration is taken from a file, from
 the command line and from an environment variable (ARC_283, ARCD_6), it names per release the
 libraries it delivers (ARC_79), and it is checked against the data of its system before it is used
-(ARC_85).
+(ARC_85). An lproject names the folder of its repository it is in and, where its runs read more,
+the files of the repository outside that folder, such as the object code report at its root.
 
 **Figure ways** - the ways of the data of every system, file-based or attribute-based: to
 reporter-connector, and into the storage, with converter-trace where they are converted
@@ -631,3 +632,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 65.1.1 | 2026-12-18 | ARC_20: a column of the head names one prefix or several, e.g. ARC, ARCR and ARCD of r3 | connector#56 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 66.1.1 | 2026-12-18 | ARC_16: ARC_334, extractor-trace hands the object code of the object code report | #237 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 67.1.1 | 2026-12-18 | One way for every system: its connector hands extractor-trace, converter-trace between the two where data are converted; ARC_13 from extractor-trace alone, ARC_15 from converter-trace too; ARC_20: JIRA a system of a repository | #238 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 68.1.1 | 2026-12-18 | ARC_20: an lproject names files of its repository outside its folder, in configuration.schema.json | #244 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
