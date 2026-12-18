@@ -29,7 +29,7 @@ documents:
   level: r3
   object_version: '63.1.1'
   object_hash: 'e49267f'
-  status: draft
+  status: approved
   verification_method: [review]
 - name: architecture/attributes.md
   type: explanation
