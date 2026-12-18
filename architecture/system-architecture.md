@@ -343,7 +343,9 @@ repository, for instance -, it hands the information to the reporter over a REST
 (ARC_325), and the reporter keeps it in the storage it answers from, the same way as the import of
 ARC_13 (ARC_324). The contract is the routes under /import in [rest-api.json](rest-api.json): per
 kind of object it writes, finds and deletes, and it links the objects in pairs, as the extractor
-does in the storage. ARC_11 stays the API the viewer and the mcp read over.
+does in the storage. At the end of a run it has the reporter work out the filter values of the
+baselines of a release, out of what the release holds there, so the extractor reads nothing over
+the API. ARC_11 stays the API the viewer and the mcp read over.
 
 ## Rationale
 
@@ -615,3 +617,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 60.1.1 | 2026-12-17 | ARC_54 names ARCR_2, answers an assistant can read, in place of its rationale; ARC_56 without a rationale beside its uplink | #219 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 61.1.1 | 2026-12-17 | ARC_16: ARC_66 says each link read whose end is missing, with the id and the status of its source and of its target | #222 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 62.1.1 | 2026-12-18 | BITBUCKET and CONFLUENCE file-based systems; connector-jira, connector-confluence and connector-bitbucket in the repo connector | #229 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 63.1.1 | 2026-12-18 | ARC_323: PUT /import/baselines/filters, the reporter works out the filter values of the baselines of a release | #227 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

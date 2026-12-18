@@ -1066,6 +1066,87 @@
         ]
       }
     },
+    "/import/baselines/filters": {
+      "put": {
+        "operationId": "putImportBaselineFilters",
+        "summary": "Work out the filter values of the baselines of a release and write them, as an extractor writes them to the storage at the end of a run.",
+        "description": "The platforms, launches, safety classes and streams the viewer offers to narrow by, worked out of the objects the release holds in the storage the reporter answers from. So the extractor reads nothing over the API; it calls this once the objects of the release are written.",
+        "parameters": [
+          {
+            "description": "the organization",
+            "in": "query",
+            "name": "organization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the rproject",
+            "in": "query",
+            "name": "project",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the release",
+            "in": "query",
+            "name": "release",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportCount"
+                }
+              }
+            },
+            "description": "how many baselines got their filter values"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "a key it cannot take, or a release the storage does not hold, with the reason"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data are still being prepared, the storage cannot be written, or the reporter keeps its data in memory or in a file (ARC_25, ARC_26)"
+          }
+        },
+        "tags": [
+          "import"
+        ]
+      }
+    },
     "/import/links/{kind}": {
       "parameters": [
         {
