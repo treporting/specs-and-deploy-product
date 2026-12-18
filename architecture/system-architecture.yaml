@@ -597,6 +597,19 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: ARC_334
+  object_version: '1.1.1'
+  component: trace/extractor
+  interface: information storage-trace - extractor-trace
+  object_text: 'object code: hand the object code the object code report of a baseline gives - per
+    function of a build output a piece of code at the levels of object code, with the key of its
+    function of the source code, the hash of its code there and its coverage by the tests -,
+    implementing what that function of the source code implements'
+  source_ids: [SYS_77@1.2.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
 - object_key: ARC_73
   object_version: '4.1.1'
   component: trace/storage
