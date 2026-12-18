@@ -322,6 +322,14 @@ reviewed and approved the way a requirement is.
 | Comes from | derived, by the import |
 | Prototype | same |
 
+### coverage
+
+| | |
+|---|---|
+| Meaning | how far the tests cover this piece of code at its level: at a level of function coverage (`sc1`, `oc1`) `called` or `not called`, at a level of statement coverage (`oc2`) the statements the tests run of all, such as `7/15`. What a requirement reaches, its `coverage`, is read off the code that implements it |
+| Comes from | derived, from the coverage reports of the test runs, such as the object code report of a baseline |
+| Prototype | new - the prototype keeps no coverage of code |
+
 ### mfeature, mfunction, msafety, mpriority, mplatform_launch
 
 | | |
@@ -509,6 +517,7 @@ Prototype: same - the type `Header`.
 | `prefix` of a document | renamed to `module_prefix` | the same thing as on its objects |
 | ReviewCriteria, ReviewResult, the link `reviewedBy` | new | the review of every requirement before it is approved |
 | `component` of a test result | new, derived from the test case | the tests per component |
+| `coverage` of code | new, derived from the coverage reports | the code coverage levels measure each piece of code |
 | `cstatus` of a clause | new: computed where needed | the compliance state is computed, not kept |
 | `applies_to`, `not_realized` of a clause | new | the regulatory requirements of treporting itself |
 
@@ -539,3 +548,4 @@ Prototype: same - the type `Header`.
 | 16.1.1 | 2026-12-06 | The status of code and of a test procedure: its change against the last revision, what new, changed and unchanged mean | #140 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 17.1.1 | 2026-12-06 | Code, status: Prototype `same`; Deviations from the prototype: the row of `mstatus` of code and of a test procedure removed | #142 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 18.1.1 | 2026-12-18 | Head: prefix one abbreviation or several | connector#56 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 19.1.1 | 2026-12-18 | Code: coverage, how far the tests cover a piece of code at its level | #241 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
