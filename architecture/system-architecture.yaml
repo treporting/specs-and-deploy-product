@@ -3117,14 +3117,14 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_331
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: connector/viewer
-  object_text: 'systems: add a source system with its access, remove one, and show whether each can be
-    reached'
+  object_text: 'systems: add a source system with its access, change one, remove one, and show whether
+    each can be reached'
   source_ids: [SYS_110@1.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_332
   object_version: '1.1.1'
