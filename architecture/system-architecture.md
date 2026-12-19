@@ -299,7 +299,7 @@ too: that our own YAML matches the model is chance. The configuration is taken f
 the command line and from an environment variable (ARC_283, ARCD_6), it names per release the
 libraries it delivers (ARC_79), and it is checked against the data of its system before it is used
 (ARC_85). An lproject names the folder of its repository it is in and, where its runs read more,
-the files of the repository outside that folder, such as the object code report at its root.
+the files of the repository outside that folder.
 
 **Figure ways** - the ways of the data of every system, file-based or attribute-based: to
 reporter-connector, and into the storage, with converter-trace where they are converted
@@ -635,3 +635,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 67.1.1 | 2026-12-18 | One way for every system: its connector hands extractor-trace, converter-trace between the two where data are converted; ARC_13 from extractor-trace alone, ARC_15 from converter-trace too; ARC_20: JIRA a system of a repository | #238 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 68.1.1 | 2026-12-18 | ARC_20: an lproject names files of its repository outside its folder, in configuration.schema.json | #244 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 69.1.1 | 2026-12-19 | ARC_14: ARC_335, a connector keeps to the rate limit of its system | connector#77 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 70.1.1 | 2026-12-19 | ARC_20: the object code report lies below the folder of its subsystem, no longer named as a file outside it | #247 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
