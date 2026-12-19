@@ -1207,6 +1207,6 @@ requirements:
   source_ids: [UN_QUALITIES_24@1.1.2, UN_ANSWERS_40@1.1.2]
   priority: 'medium'
   safety: ''
-  status: review
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
