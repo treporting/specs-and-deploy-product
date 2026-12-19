@@ -1200,3 +1200,13 @@ requirements:
   status: approved
   verification_method: [test]
   platform_launch: treporting = 1_demo
+- object_key: SYS_111
+  object_version: '1.1.1'
+  feature: Integrity
+  object_text: read a source system that limits its requests completely, keeping to the limit it sets
+  source_ids: [UN_QUALITIES_24@1.1.2, UN_ANSWERS_40@1.1.2]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
+  platform_launch: treporting = 2_selfhosted, 2_demo
