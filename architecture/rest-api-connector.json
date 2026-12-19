@@ -632,11 +632,19 @@
             }
           },
           "502": {
-            "description": "the system did not answer, or answered with an error",
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -704,11 +712,19 @@
             }
           },
           "502": {
-            "description": "the system did not answer, or answered with an error",
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -776,11 +792,19 @@
             }
           },
           "502": {
-            "description": "the system did not answer, or answered with an error",
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -848,11 +872,19 @@
             }
           },
           "502": {
-            "description": "the system did not answer, or answered with an error",
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -893,11 +925,19 @@
             }
           },
           "502": {
-            "description": "the system did not answer, or answered with an error",
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -947,11 +987,19 @@
             }
           },
           "502": {
-            "description": "the system did not answer, or answered with an error",
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -1010,11 +1058,19 @@
             }
           },
           "502": {
-            "description": "the system did not answer, or answered with an error",
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -1109,11 +1165,19 @@
             }
           },
           "502": {
-            "description": "the system did not answer, or answered with an error",
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -1154,11 +1218,19 @@
             }
           },
           "502": {
-            "description": "the system did not answer, or answered with an error",
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -1466,11 +1538,19 @@
             }
           },
           "502": {
-            "description": "the system did not answer, or answered with an error",
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -1530,11 +1610,19 @@
             }
           },
           "502": {
-            "description": "the system did not answer, or answered with an error",
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
