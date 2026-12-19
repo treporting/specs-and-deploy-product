@@ -336,9 +336,9 @@ whole into a data set of the mode database or file, so that these answer the sam
 
 viewer-connector asks reporter-connector what a source system holds before it is imported: level
 by level (ARC_302), the revisions (ARC_304) and the users (ARC_305). It also names the source
-systems to ask, removes one, and asks whether each can be reached (ARC_331); reporter-connector
-keeps them with their access and answers them without their passwords (ARC_330). The technical
-form is [rest-api-connector.json](rest-api-connector.json), in OpenAPI.
+systems to ask, changes one, removes one, and asks whether each can be reached (ARC_331);
+reporter-connector keeps them with their access and answers them without their passwords
+(ARC_330). The technical form is [rest-api-connector.json](rest-api-connector.json), in OpenAPI.
 
 ### ARC_297 content connector-SYSTEM - reporter-connector, extractor-trace
 
@@ -636,3 +636,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 68.1.1 | 2026-12-18 | ARC_20: an lproject names files of its repository outside its folder, in configuration.schema.json | #244 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 69.1.1 | 2026-12-19 | ARC_14: ARC_335, a connector keeps to the rate limit of its system | connector#77 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 70.1.1 | 2026-12-19 | ARC_20: the object code report lies below the folder of its subsystem, no longer named as a file outside it | #247 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 71.1.1 | 2026-12-19 | ARC_296: ARC_331, viewer-connector changes a source system too | connector#111 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
