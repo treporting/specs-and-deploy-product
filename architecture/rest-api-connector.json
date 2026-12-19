@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "description": "The contract of ARC_296: what viewer-connector asks reporter-connector of a source system before it is imported - what it holds, level by level, and its revisions - and the source systems it names, removes and asks to be reached. A system and the list of systems go across as json encrypted with pgp, with the passphrase both sides are given.",
+    "description": "The contract of ARC_296: what viewer-connector asks reporter-connector of a source system before it is imported - what it holds, level by level, and its revisions - and the source systems it names, changes, removes and asks to be reached. A system and the list of systems go across as json encrypted with pgp, with the passphrase both sides are given.",
     "title": "REST API of reporter-connector",
     "version": "1.0.0"
   },
@@ -15,6 +15,17 @@
       "post": {
         "operationId": "connect",
         "summary": "Connect to a system and answer its status.",
+        "parameters": [
+          {
+            "description": "the system being changed, as GET /systems lists it: its password is taken where the body names none",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -842,6 +853,77 @@
               "text/plain": {
                 "schema": {
                   "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "systems"
+        ]
+      },
+      "patch": {
+        "operationId": "changeSystem",
+        "summary": "Change a system known: what it was added with, but its kind; a password left empty keeps the one kept.",
+        "parameters": [
+          {
+            "description": "the system to change, as GET /systems lists it",
+            "in": "query",
+            "name": "systemId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string",
+                "description": "the System as json, encrypted with pgp"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{\"status\": \"system changed\"}",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "the body cannot be decrypted, or names another kind than the system has",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "no system has this id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
