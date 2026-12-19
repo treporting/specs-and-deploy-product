@@ -1,8 +1,9 @@
 # devops
 
 How treporting runs: what is started to see reporter-trace and viewer-trace working from the code
-of [trace](https://github.com/treporting/trace), which port each listens on, and which data each
-reads. It is written for whoever starts the product on a machine of their own.
+of [trace](https://github.com/treporting/trace), and reporter-connector and viewer-connector from
+the code of [connector](https://github.com/treporting/connector), which port each listens on, and
+which data each reads. It is written for whoever starts the product on a machine of their own.
 
 ## Environment
 
@@ -202,6 +203,45 @@ A free instance has 512 MB. Measured with that limit on 2026-12-17: the demo run
 calls at once answer in 1 to 3 seconds, and of 20 at once 8 run into the 30 seconds mcp-trace waits
 for the reporter.
 
+## The source systems: reporter-connector and viewer-connector
+
+viewer-connector shows what a source system holds, as its connector reads it; reporter-connector
+answers it and keeps the systems added, with their access. Both run as two images, started together
+as the stack `connector` by `docker-compose.yml` at the root of connector:
+
+| Container | Port on the host | Inside | What it is |
+|---|---|---|---|
+| `viewer-connector` | 8097, `CONNECTOR_VIEWER_PORT` | 80 | nginx with the pages; hands `/api` on to `reporter-connector:8080` |
+| `reporter-connector` | 8096, `CONNECTOR_API_PORT` | 8080 | the api, `/api/v1` |
+
+The systems and their access are kept encrypted with `PGP_PASSPHRASE`, and the viewer sends a system
+encrypted with it. The stack does not start without it; it comes from the environment or from `.env`
+beside `docker-compose.yml`, which git does not track:
+
+    PGP_PASSPHRASE=...
+
+The systems added lie in `/app/data/systems.json.pgp` of reporter-connector, in the volume
+`connector-systems`: they stay when a container is built anew or restarted.
+
+From the root of a checkout of connector, with the three variables that say what is built, as for
+trace:
+
+    REVISION=$(git rev-parse --short HEAD) \
+    BUILT=$(date -u +%Y-%m-%dT%H:%MZ) \
+    VIEWER_BUILD=$(git rev-list --count HEAD) \
+    docker compose up -d --build
+
+The viewer is opened at http://localhost:8097/index.html; Configure the systems adds one. Whether the
+api answers, and which build it is:
+
+    curl -s http://localhost:8097/api/v1/health
+    curl -s http://localhost:8097/api/v1/version
+
+To stop the two, and to stop them and remove the systems kept:
+
+    docker compose down
+    docker compose down -v
+
 ## Which build is running
 
 The foot of the viewer, bottom left, reads `v<count>.<revision>`: the number of commits the viewer
@@ -225,3 +265,4 @@ commit.
 | 5.1.1 | 2026-12-16 | An import with extractor-trace: the requests and times as measured, the runs of connector | #217 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 6.1.1 | 2026-12-18 | The MCP server; The demo on render | #225 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 7.1.1 | 2026-12-18 | The demo on render: the image of trace, the four steps of a deploy with their commands | #226 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 8.1.1 | 2026-12-18 | The source systems: reporter-connector and viewer-connector as the stack connector | connector#92 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
