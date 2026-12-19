@@ -249,7 +249,8 @@ identity in the system (ARC_58). It counts what a baseline holds by a query of i
 the listing and fetching (ARC_59); a system with no count of its own, as GitHub over its REST API,
 does not meet it, and its data set is then unverified (ARCD_2). It never writes into the system and
 changes nothing it counts (ARC_60, ARCR_1), and says a system it cannot reach, or a fetch that
-fails, with the cause (ARC_61).
+fails, with the cause (ARC_61). Where the system limits its requests, the connector keeps to the
+limit: it waits as long as the system asks, and asks a refused request again (ARC_335).
 
 ### ARC_15 files connector-SYSTEM - extractor-trace
 
@@ -633,3 +634,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 66.1.1 | 2026-12-18 | ARC_16: ARC_334, extractor-trace hands the object code of the object code report | #237 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 67.1.1 | 2026-12-18 | One way for every system: its connector hands extractor-trace, converter-trace between the two where data are converted; ARC_13 from extractor-trace alone, ARC_15 from converter-trace too; ARC_20: JIRA a system of a repository | #238 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 68.1.1 | 2026-12-18 | ARC_20: an lproject names files of its repository outside its folder, in configuration.schema.json | #244 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 69.1.1 | 2026-12-19 | ARC_14: ARC_335, a connector keeps to the rate limit of its system | connector#77 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
