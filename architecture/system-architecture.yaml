@@ -457,6 +457,18 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: ARC_335
+  object_version: '1.1.1'
+  component: connector/system
+  interface: system access system - connector-SYSTEM
+  object_text: 'rate limit: keep to the limit the system sets on its requests - wait as long as it
+    asks, and ask a request it refused for the limit again, e.g. on Retry-After in CONFLUENCE and
+    JIRA'
+  source_ids: [SYS_111@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
 - object_key: ARC_310
   object_version: '2.1.1'
   component: connector/system
