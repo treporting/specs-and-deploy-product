@@ -11,6 +11,538 @@
     }
   ],
   "paths": {
+    "/bitbucket/branches": {
+      "get": {
+        "operationId": "getBitbucketBranches",
+        "summary": "The branches of a bitbucket repository, each with the commit it points to.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the project or the workspace, by its key",
+            "in": "query",
+            "name": "project",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the repository, by its slug",
+            "in": "query",
+            "name": "repository",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "bitbucket"
+        ]
+      }
+    },
+    "/bitbucket/commit": {
+      "get": {
+        "operationId": "getBitbucketCommit",
+        "summary": "The files a commit of a bitbucket repository changed, each with its path and how.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the project or the workspace, by its key",
+            "in": "query",
+            "name": "project",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the repository, by its slug",
+            "in": "query",
+            "name": "repository",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the commit",
+            "in": "query",
+            "name": "commitID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "bitbucket"
+        ]
+      }
+    },
+    "/bitbucket/commits": {
+      "get": {
+        "operationId": "getBitbucketCommits",
+        "summary": "The commits of a branch of a bitbucket repository, the newest 100, each with its author and its date; the files of one as GET /bitbucket/commit answers them.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the project or the workspace, by its key",
+            "in": "query",
+            "name": "project",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the repository, by its slug",
+            "in": "query",
+            "name": "repository",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the branch",
+            "in": "query",
+            "name": "branch",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "bitbucket"
+        ]
+      }
+    },
+    "/bitbucket/projects": {
+      "get": {
+        "operationId": "getBitbucketProjects",
+        "summary": "The projects of a bitbucket data center, or the workspaces of bitbucket cloud, each with its key and its name.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "bitbucket"
+        ]
+      }
+    },
+    "/bitbucket/repositories": {
+      "get": {
+        "operationId": "getBitbucketRepositories",
+        "summary": "The repositories of a bitbucket project or workspace, each with its slug and its name.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the project or the workspace, by its key",
+            "in": "query",
+            "name": "project",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "bitbucket"
+        ]
+      }
+    },
+    "/bitbucket/tags": {
+      "get": {
+        "operationId": "getBitbucketTags",
+        "summary": "The tags of a bitbucket repository, each with the commit it names and the date of that commit, oldest first.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the project or the workspace, by its key",
+            "in": "query",
+            "name": "project",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the repository, by its slug",
+            "in": "query",
+            "name": "repository",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "bitbucket"
+        ]
+      }
+    },
+    "/confluence/pages": {
+      "get": {
+        "operationId": "getConfluencePages",
+        "summary": "The pages of a confluence space, each with its path of page titles from the top of the space, its version, the date of that version and who made it.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the space, by its key",
+            "in": "query",
+            "name": "space",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the pages, in the order of the tree of the space; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "confluence"
+        ]
+      }
+    },
+    "/confluence/spaces": {
+      "get": {
+        "operationId": "getConfluenceSpaces",
+        "summary": "The spaces of a confluence system, each with its key and its name.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "confluence"
+        ]
+      }
+    },
     "/connect": {
       "post": {
         "operationId": "connect",
@@ -634,6 +1166,254 @@
         },
         "tags": [
           "jfrog"
+        ]
+      }
+    },
+    "/jira/components": {
+      "get": {
+        "operationId": "getJiraComponents",
+        "summary": "The components of a jira project, each with its id, its name, its description, whether it is archived and its assignee.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the project, by its key",
+            "in": "query",
+            "name": "project",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "jira"
+        ]
+      }
+    },
+    "/jira/issues": {
+      "get": {
+        "operationId": "getJiraIssues",
+        "summary": "The issues of a jira project fixed in a version, each with its key, its type, its summary and the date of its last change.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the project, by its key",
+            "in": "query",
+            "name": "project",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the version the issues are fixed in, by its name or its id",
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "jira"
+        ]
+      }
+    },
+    "/jira/projects": {
+      "get": {
+        "operationId": "getJiraProjects",
+        "summary": "The projects of a jira system, each with its id, its key and its name.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "jira"
+        ]
+      }
+    },
+    "/jira/versions": {
+      "get": {
+        "operationId": "getJiraVersions",
+        "summary": "The versions of a jira project, each with its id, its name, its release date and whether it is released, oldest first.",
+        "parameters": [
+          {
+            "description": "the system to ask, as GET /systems lists it; none or an unknown one answers \"no system\"",
+            "in": "query",
+            "name": "systemId",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the project, by its key",
+            "in": "query",
+            "name": "project",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "what the system answers, as json; the text \"no system\" where systemId names none",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "the system did not answer, or answered with an error; the error and the name of the system",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "system": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "jira"
         ]
       }
     },
