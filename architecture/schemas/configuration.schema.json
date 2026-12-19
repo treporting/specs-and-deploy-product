@@ -104,7 +104,7 @@
               "type": "string",
               "minLength": 1
             },
-            "description": "files of the repository outside the folder of the lproject that its runs read too, each by its path from the root of the repository, e.g. testreports/object-code.md"
+            "description": "files of the repository outside the folder of the lproject that its runs read too, each by its path from the root of the repository"
           },
           "head": {
             "$ref": "#/$defs/head"
