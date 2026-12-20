@@ -577,7 +577,7 @@ requirements:
   source_ids: [SYS_28@2.1.1, ARCD_3@3.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: review
   verification_method: [test]
 - object_key: ARC_70
   object_version: '4.1.1'
@@ -1084,7 +1084,7 @@ requirements:
   source_ids: [SYS_28@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: review
   verification_method: [test]
 - object_key: ARC_110
   object_version: '3.1.1'
@@ -1343,7 +1343,7 @@ requirements:
   source_ids: [SYS_28@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: review
   verification_method: [test]
 - object_key: ARC_131
   object_version: '2.1.1'
@@ -1875,7 +1875,7 @@ requirements:
   source_ids: [SYS_28@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: review
   verification_method: [test]
 - object_key: ARC_181
   object_version: '2.1.1'
@@ -2538,7 +2538,7 @@ requirements:
   source_ids: [SYS_28@2.1.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: review
   verification_method: [test]
 - object_key: ARC_245
   object_version: '1.1.1'
