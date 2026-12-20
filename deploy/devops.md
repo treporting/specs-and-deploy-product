@@ -113,6 +113,37 @@ with the overlay and the three variables:
 
 `http://localhost:8287/index.html` shows it; `/api/v1/version` says `sqlite:/data/store.db`.
 
+## After a baseline
+
+Every release and every library writes its data into the store of treporting itself (PROC_7). A
+baseline does not start that itself: the store is the sqlite file of the stack `trace-live-sqlite`
+on this machine, which no workflow of GitHub reaches. So after each baseline its import is started
+by hand, into the file the stack reads, with the programs and the configuration of the section
+above:
+
+1. The configuration names the new library under the release it is delivered into, in `releases`,
+   and its run in its head: a library of trace or connector in `product.yaml`, e.g.
+   `trace/reporter: [P051.0, P051.1]`, a library of tools in `process-and-tools.yaml`, e.g.
+   `tools: [T051.0]`. Both lie in `extractor/cmd/extractor-trace/configurations/` of trace. A
+   release of specs-and-deploy-product or specs-and-deploy-process needs no line: its run reads
+   every tag.
+2. Both programs are built again from main of trace, and the configuration is written again with
+   the line of the storage, naming the file the stack reads.
+3. The headers of a real request say that enough requests are left: a run of
+   specs-and-deploy-process alone takes most of the 5000 requests GitHub allows per hour.
+4. One run per new library; a new release of a specs repository first, because it writes the
+   releases the libraries are delivered into. From `<dir>`, e.g.:
+
+        ./extractor-trace -config product.yaml -repo specs-and-deploy-product -t '*' \
+            -plugin "$PWD/extractyaml"
+        ./extractor-trace -config product.yaml -repo trace -lproject trace/reporter -t P052.0 \
+            -plugin "$PWD/extractyaml"
+        ./extractor-trace -config process-and-tools.yaml -repo tools -t T052.0 \
+            -plugin "$PWD/extractyaml"
+
+5. The stack reads the file per request, so it is not started again: the tab baselines of
+   `http://localhost:8287/index.html` shows the new baseline, and `/api/v1/version` the counts.
+
 ## The MCP server
 
 mcp-trace answers an assistant the questions the viewer answers a person, from the same
@@ -266,3 +297,4 @@ commit.
 | 6.1.1 | 2026-12-18 | The MCP server; The demo on render | #225 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 7.1.1 | 2026-12-18 | The demo on render: the image of trace, the four steps of a deploy with their commands | #226 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 8.1.1 | 2026-12-18 | The source systems: reporter-connector and viewer-connector as the stack connector | connector#92 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 9.1.1 | 2026-12-20 | After a baseline: its import by hand, as long as the store is local | #262 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
