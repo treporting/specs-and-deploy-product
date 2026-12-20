@@ -568,12 +568,13 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_69
-  object_version: '5.2.1'
+  object_version: '6.1.1'
   component: trace/extractor
   interface: information storage-trace - extractor-trace
-  object_text: 'as read: hand every value as the file holds it, an unknown value apart from an empty
-    one, and beside it its mapped (`M`) and intermediate (`I`) value, which may be empty'
-  source_ids: [SYS_28@1.1.1, ARCD_342@3.1.1]
+  object_text: 'as read: hand every value as the file holds it, and beside it its mapped (`M`) and
+    intermediate (`I`) value; an original the mapping has no entry for leaves its mapped value
+    empty'
+  source_ids: [SYS_28@2.1.1, ARCD_342@3.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -1076,11 +1077,11 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_109
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/converter
   interface: files connector-SYSTEM - extractor-trace
-  object_text: 'unknown: hand a value the item does not give as unknown, apart from an empty one'
-  source_ids: [SYS_28@1.1.1]
+  object_text: 'unknown: hand a value the item does not give as empty, never as a default'
+  source_ids: [SYS_28@2.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -1334,12 +1335,12 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_130
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/storage
   interface: StorageSource storage-trace - reporter-trace
-  object_text: 'unknown: store and hand a value that is unknown as unknown, distinct from zero,
-    empty or passed'
-  source_ids: [SYS_28@1.1.1]
+  object_text: 'unknown: store and hand an original and its mapped value as they are, a mapped value
+    left empty included, never a default in its place'
+  source_ids: [SYS_28@2.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -1866,12 +1867,12 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_180
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/reporter
   interface: REST API reporter-trace - viewer-trace, mcp-trace
-  object_text: 'unknown: answer a value that is unknown as unknown, distinct from zero, empty or
-    passed'
-  source_ids: [SYS_28@1.1.1]
+  object_text: 'unknown: answer a mapped value left empty as empty, its original beside it, and
+    never count it as zero or passed'
+  source_ids: [SYS_28@2.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -2531,11 +2532,10 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_244
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/viewer
-  object_text: 'unknown: show a value that is unknown as unknown, distinct from zero, empty or
-    passed'
-  source_ids: [SYS_28@1.1.1]
+  object_text: 'unknown: show a mapped value left empty as empty, never as zero or passed'
+  source_ids: [SYS_28@2.1.1]
   priority: 'medium'
   safety: ''
   status: approved
