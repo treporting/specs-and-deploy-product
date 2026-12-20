@@ -597,14 +597,13 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_55
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Performance
   object_text: run within the memory and the processor time given, where it answers from a data file
     or from data in memory
   measured: open
   target: open
   source_ids: [UN_QUALITIES_15@1.1.2]
-  rationale: runs the demo and the tests, which no user need asks for; their hosts set the limits
   priority: 'medium'
   safety: ''
   status: approved
@@ -710,12 +709,11 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_65
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Delivery
   object_text: be updatable to a release that fixes a vulnerability, without other changes coming with
     it
   source_ids: [UN_QUALITIES_12@1.1.2, REG_EU2024-2847_1@1.1.1, REG_EU2024-2847_2@1.1.1]
-  rationale: a release with the fix alone keeps the change traceable, and adds no new problem
   priority: 'medium'
   safety: ''
   status: approved
