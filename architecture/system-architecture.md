@@ -642,3 +642,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 72.1.1 | 2026-12-19 | ARC_296: changing a source system in rest-api-connector.json - PATCH /systems, and the system being changed on POST /connect | #254 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 73.1.1 | 2026-12-20 | ARC_296: the routes of Bitbucket, Confluence and Jira in rest-api-connector.json, and 502 as the json the reporter sends | #255 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 74.1.1 | 2026-12-20 | ARC_19: ARC_336 and ARC_337, connector-SYSTEM hands each item with its attributes unmapped and with its links; the links in the contract of ARC_19 | #231 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 75.1.1 | 2026-12-20 | ARC_296: 400 of JFrog and SVN in rest-api-connector.json as the json the reporter sends | #260 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
