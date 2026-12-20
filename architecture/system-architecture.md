@@ -249,8 +249,8 @@ The connector of a system reaches the system per system: it logs in as the syste
 lists the baselines the system holds (ARC_57), and lists and fetches what a baseline holds, with its
 identity in the system (ARC_58). It counts what a baseline holds by a query of its own, apart from
 the listing and fetching (ARC_59); a system with no count of its own, as GitHub over its REST API,
-does not meet it, and its data set is then unverified (ARCD_2). It never writes into the system and
-changes nothing it counts (ARC_60, ARCR_1), and says a system it cannot reach, or a fetch that
+does not meet it, and its data set is then unverified (ARCD_341). It never writes into the system and
+changes nothing it counts (ARC_60, ARCR_338), and says a system it cannot reach, or a fetch that
 fails, with the cause (ARC_61). Where the system limits its requests, the connector keeps to the
 limit: it waits as long as the system asks, and asks a refused request again (ARC_335).
 
@@ -298,7 +298,7 @@ every package it starts. The connector-SYSTEM is
 given the access to its system (ARC_310), and the converter what it needs, when it is called, over
 ARC_19 - neither of them reads the configuration. The way of the file-based systems maps
 too: that our own YAML matches the model is chance. The configuration is taken from a file, from
-the command line and from an environment variable (ARC_283, ARCD_6), it names per release the
+the command line and from an environment variable (ARC_283, ARCD_345), it names per release the
 libraries it delivers (ARC_79), and it is checked against the data of its system before it is used
 (ARC_85). An lproject names the folder of its repository it is in and, where its runs read more,
 the files of the repository outside that folder.
@@ -322,7 +322,7 @@ An assistant asks the MCP server over the Model Context Protocol. The server off
 view of the viewer (ARC_53); each tool asks the reporter over the REST API (ARC_11) and answers its figures
 as the view shows them (SYS_99), with the view and the filters that show the same (SYS_100).
 An answer carries at most as many rows as the assistant names, 100 where it names none, and says
-how many rows it left out (ARC_54, ARCR_2).
+how many rows it left out (ARC_54, ARCR_339).
 The server answers from the one organization it is started with and never asks the assistant
 for it (ARC_55).
 
@@ -364,7 +364,7 @@ the API. ARC_11 stays the API the viewer and the mcp read over.
 
 The principles every decision below follows.
 
-### ARCR_1 Read only
+### ARCR_338 Read only
 
 treporting only reads the data of its users. It never writes into a source system
 and never holds data that a user enters into treporting itself. What it writes are records of
@@ -388,7 +388,7 @@ audit trail of entries, no second place where the truth could be.
 **What it rules out**: evaluating findings or approving releases in treporting - it would leave
 the maxim, and bring a way of working, an audit trail of entries and a second truth with it.
 
-### ARCR_2 Answers an assistant can read
+### ARCR_339 Answers an assistant can read
 
 The artifacts of one project are thousands of rows and megabytes. That is no answer an assistant
 can read. So an answer to an assistant carries a limited number of rows, and says how many it
@@ -401,7 +401,7 @@ cannot tell that something is missing unless the answer says so.
 
 ## Decisions
 
-### ARCD_1 Independent count (SYS_23)
+### ARCD_340 Independent count (SYS_23)
 
 **Decision**: the source system is counted by a query of its own (ARC_14), in the connector of the system
 but in code apart from the reader, and the stored count is taken from the storage after the import. A reader never
@@ -426,7 +426,7 @@ an assessor asks for it, rather than run on every import.
 
 **Rejected**: the reader counting for itself - cheap, but it misses exactly the faults above.
 
-### ARCD_2 Import record (SYS_26, SYS_41)
+### ARCD_341 Import record (SYS_26, SYS_41)
 
 **Decision**: the import of the storage brings the four counts together - the count of the
 source system from the connector of the system, read and refused from extractor-trace or
@@ -453,7 +453,7 @@ import 2026-10-23T14:02:11Z  by m.fischer
 revision (REG_FDADI_1), it is the audit trail of a change of data (REG_CFR21-11_1), and it is the evidence that
 errors of an import are detected (REG_ISO26262-8_1, REG_IEC61508-3_1, REG_DO178C_1, REG_DO330_1).
 
-### ARCD_3 Original and derived values (SYS_11)
+### ARCD_342 Original and derived values (SYS_11)
 
 **Decision**: the storage always keeps the original as read from the source system. A derived value
 is never the original and is kept beside it under a name of its own, with a
@@ -491,7 +491,7 @@ with `MSafety = 'ASIL D'` in its analysis (SYS_70); the import reads the data as
 - the storage derives them in a view of the database. It binds the rule to the database, and the
   data file (SYS_21) would need the rule a second time.
 
-### ARCD_4 Configuration instead of code for the customer (SYS_22)
+### ARCD_343 Configuration instead of code for the customer (SYS_22)
 
 **Decision**: what differs from customer to customer - the customized attributes of an
 attribute-based system and the values to be mapped - is a configuration file, read by one
@@ -509,7 +509,7 @@ configuration stays with the customer; the mechanism stays public and is tested 
 **Rejected**: a converter in code per system - the proprietary formats would be in code, and the
 same mechanics would be written once per system.
 
-### ARCD_5 Identity (SYS_39)
+### ARCD_344 Identity (SYS_39)
 
 **Decision**: treporting keeps no users and no passwords of its own. It takes the identity from
 what the organization already has: preferably from a proxy in front of it that authenticates the
@@ -527,7 +527,7 @@ instead of bringing a second management. A proxy keeps that entirely outside tre
 **Rejected**: a user management of its own in treporting - a second place to lock an account,
 and the duty of keeping passwords.
 
-### ARCD_6 Sources of the configuration
+### ARCD_345 Sources of the configuration
 
 **Decision**: the configuration is taken from a file, from the command line and from an
 environment variable, each part from any of them; operation-manual.md says which way is preferred
@@ -643,3 +643,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 73.1.1 | 2026-12-20 | ARC_296: the routes of Bitbucket, Confluence and Jira in rest-api-connector.json, and 502 as the json the reporter sends | #255 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 74.1.1 | 2026-12-20 | ARC_19: ARC_336 and ARC_337, connector-SYSTEM hands each item with its attributes unmapped and with its links; the links in the contract of ARC_19 | #231 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 75.1.1 | 2026-12-20 | ARC_296: 400 of JFrog and SVN in rest-api-connector.json as the json the reporter sends | #260 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 76.1.1 | 2026-12-20 | ARCR_1, ARCR_2 renamed to ARCR_338, ARCR_339 and ARCD_1 to ARCD_6 to ARCD_340 to ARCD_345: a number appears once in its document | #268 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

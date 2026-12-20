@@ -1,0 +1,166 @@
+# Review of ARCR_338, ARCR_339, ARCD_340, ARCD_341, ARCD_342, ARCD_343, ARCD_344, ARCD_345 against the criteria of the level r3.
+# Made with reviewskeleton; a proposal of Claude Code - the reviewer decides.
+# Format: ../../formats.md, section Reviews.
+schema: schemas/review-result.schema.json
+type: review
+level: r3
+object_version: '1.1.1'
+status: completed
+created_by: Mathias Fischer
+created_at: '2026-12-20T23:15:57+01:00'
+completed_at: '2026-12-20T23:21:11+01:00'
+criteria: reviews/criteria-r3.yaml
+criteria_revision: 'eb81c31'
+results:
+- object_key: RR_1
+  target_ids: [ARCR_338]
+  revision: '9c4bbab'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11:
+      result: passed
+      note: ARCR_1 renamed, text, version and fields unchanged; its number follows ARC_337, once in
+        the document (formats.md 63.1.1)
+  verdict: passed
+- object_key: RR_2
+  target_ids: [ARCR_339]
+  revision: '9c4bbab'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11:
+      result: passed
+      note: ARCR_2 renamed, text, version and fields unchanged; its number follows ARC_337, once in
+        the document (formats.md 63.1.1)
+  verdict: passed
+- object_key: RR_3
+  target_ids: [ARCD_340]
+  revision: '9c4bbab'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11:
+      result: passed
+      note: ARCD_1 renamed, text, version and fields unchanged; its number follows ARC_337, once in
+        the document (formats.md 63.1.1)
+  verdict: passed
+- object_key: RR_4
+  target_ids: [ARCD_341]
+  revision: '9c4bbab'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11:
+      result: passed
+      note: ARCD_2 renamed, text, version and fields unchanged; its number follows ARC_337, once in
+        the document (formats.md 63.1.1)
+  verdict: passed
+- object_key: RR_5
+  target_ids: [ARCD_342]
+  revision: '9c4bbab'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11:
+      result: passed
+      note: ARCD_3 renamed, text, version and fields unchanged; its number follows ARC_337, once in
+        the document (formats.md 63.1.1)
+  verdict: passed
+- object_key: RR_6
+  target_ids: [ARCD_343]
+  revision: '9c4bbab'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11:
+      result: passed
+      note: ARCD_4 renamed, text, version and fields unchanged; its number follows ARC_337, once in
+        the document (formats.md 63.1.1)
+  verdict: passed
+- object_key: RR_7
+  target_ids: [ARCD_344]
+  revision: '9c4bbab'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11:
+      result: passed
+      note: ARCD_5 renamed, text, version and fields unchanged; its number follows ARC_337, once in
+        the document (formats.md 63.1.1)
+  verdict: passed
+- object_key: RR_8
+  target_ids: [ARCD_345]
+  revision: '9c4bbab'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11:
+      result: passed
+      note: ARCD_6 renamed, text, version and fields unchanged; its number follows ARC_337, once in
+        the document (formats.md 63.1.1)
+  verdict: passed
