@@ -3473,32 +3473,32 @@ decisions:
 - object_key: ARCR_338
   object_version: '1.1.1'
   object_text: Read only
-  status: draft
+  status: approved
 - object_key: ARCR_339
   object_version: '1.1.1'
   object_text: Answers an assistant can read
-  status: draft
+  status: approved
 - object_key: ARCD_340
   object_version: '2.1.1'
   object_text: Independent count (SYS_23)
-  status: draft
+  status: approved
 - object_key: ARCD_341
   object_version: '2.1.1'
   object_text: Import record (SYS_26, SYS_41)
-  status: draft
+  status: approved
 - object_key: ARCD_342
   object_version: '3.1.1'
   object_text: Original and derived values (SYS_11)
-  status: draft
+  status: approved
 - object_key: ARCD_343
   object_version: '3.1.1'
   object_text: Configuration instead of code for the customer (SYS_22)
-  status: draft
+  status: approved
 - object_key: ARCD_344
   object_version: '3.1.1'
   object_text: Identity (SYS_39)
-  status: draft
+  status: approved
 - object_key: ARCD_345
   object_version: '1.1.1'
   object_text: Sources of the configuration
-  status: draft
+  status: approved
