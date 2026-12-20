@@ -77,6 +77,18 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 | Used by | REG_FDADI_1, data attributable to whom it comes from; SYS_16, what changed between two baselines |
 | Prototype | new - REG_FDADI_1: data attributable to whom it comes from |
 
+### Mapping: a value the mapping has no entry for
+
+| | |
+|---|---|
+| Meaning | an `m` attribute holds its original mapped to the values of treporting, by the configuration of the customer |
+| Rule | an original the mapping has no entry for leaves the `m` attribute `""`, the original kept beside it - never a default, never the value of a parent; a parent's value only where the original is empty (`mplatform_launch`, `mpriority`) |
+| Reading | original set and `m` empty: it could not be mapped; both empty: the value is empty |
+| Where | `mstatus` of Requirement, Testresult, Hazard and measure, Normative; `mverification_method`, `mplatform_launch` of a Requirement; `mpriority` of a test case; `msafety`, `mfunction` of a Hazard |
+| Not | derived values, with no original to map: `mstatus` of Code, `mfeature`, `mfunction`, `msafety` of a test, `cstatus` |
+| Example | a test result `status = "blocked"` gives `mstatus = ""`, never `passed`, the only value that counts as reached (SYS_47) |
+| Prototype | changed - the prototype maps a state it has no entry for to a default, `open` |
+
 ## Requirement
 
 ### platform_launch
@@ -520,6 +532,7 @@ Prototype: same - the type `Header`.
 | `coverage` of code | new, derived from the coverage reports | the code coverage levels measure each piece of code |
 | `cstatus` of a clause | new: computed where needed | the compliance state is computed, not kept |
 | `applies_to`, `not_realized` of a clause | new | the regulatory requirements of treporting itself |
+| an `m` attribute whose original the mapping has no entry for | changed: `""`, the original beside it, never a default | a default takes an unknown value as known (HAZ_2) |
 
 ## Open
 
@@ -549,3 +562,4 @@ Prototype: same - the type `Header`.
 | 17.1.1 | 2026-12-06 | Code, status: Prototype `same`; Deviations from the prototype: the row of `mstatus` of code and of a test procedure removed | #142 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 18.1.1 | 2026-12-18 | Head: prefix one abbreviation or several | connector#56 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 19.1.1 | 2026-12-18 | Code: coverage, how far the tests cover a piece of code at its level | #241 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 20.1.1 | 2026-12-20 | Mapping: a value the mapping has no entry for leaves its mapped value empty, the original beside it | #125 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
