@@ -753,13 +753,13 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_69
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   feature: Derived values
   object_text: make the derived values of a stored data set again on request when a rule changes, back
     in time, without fetching the data from the source systems again
   priority: 'medium'
   safety: ''
-  rationale: moved to r3 as ARC_50, a requirement of the architecture that ARCD_3 made possible,
+  rationale: moved to r3 as ARC_50, a requirement of the architecture that ARCD_342 made possible,
     not one of a need
   status: obsolete
   verification_method: [test]
