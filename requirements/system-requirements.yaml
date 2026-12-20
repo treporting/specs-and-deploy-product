@@ -274,7 +274,7 @@ requirements:
   source_ids: [UN_QUALITIES_3@1.1.2, UN_QUALITIES_4@2.1.1, REG_ISO26262-8_1@1.1.1, REG_IEC61508-3_1@1.1.1, REG_DO178C_1@1.1.1, REG_DO330_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: review
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_26
@@ -286,7 +286,7 @@ requirements:
   source_ids: [UN_QUALITIES_4@2.1.1, UN_QUALITIES_6@1.1.2, REG_ISO26262-8_1@1.1.1, REG_IEC61508-3_1@1.1.1, REG_DO178C_1@1.1.1, REG_DO330_1@1.1.1]
   priority: 'medium'
   safety: ''
-  status: review
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_27
@@ -307,7 +307,7 @@ requirements:
   source_ids: [UN_QUALITIES_4@2.1.1]
   priority: 'medium'
   safety: ''
-  status: review
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_29
@@ -317,7 +317,7 @@ requirements:
   source_ids: [UN_QUALITIES_4@2.1.1]
   priority: 'medium'
   safety: ''
-  status: review
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_30
