@@ -36,10 +36,10 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_4
-  object_version: '1.1.2'
+  object_version: '2.1.1'
   function: QUALITIES
   feature: SAFETY
-  object_text: Relies on what is unknown being shown as unknown - never as zero, empty or passed.
+  object_text: Relies on what is unknown never being taken as known - never as zero or passed.
   priority: 'medium'
   safety: ''
   status: approved
