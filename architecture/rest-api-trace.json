@@ -3281,6 +3281,13 @@
       "ImportObject": {
         "description": "an object of the kind of the route, with the attributes the storage keeps for it (ARC_21, attributes.md), and the id the storage gave it once it is written",
         "properties": {
+          "childOf": {
+            "description": "baselines only, as found: for a library the releases it is delivered into, each with its name; left out for a release and when writing",
+            "items": {
+              "$ref": "#/components/schemas/ImportObject"
+            },
+            "type": "array"
+          },
           "id": {
             "type": "string"
           }
