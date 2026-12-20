@@ -94,7 +94,9 @@ every system takes the same, its connector hands extractor-trace (Figure ways).
   customized by each customer. Where they are to be converted before they are read, converter-trace
   maps those attributes to the model, by a configuration file of the customer, between the
   connector and extractor-trace: it takes the items of the connector (ARC_19) and hands them on to
-  extractor-trace as a connector does (ARC_15). The connector of JIRA is connector-jira, in
+  extractor-trace as a connector does (ARC_15). The connector hands each item unmapped, with its
+  identity in the system and its attributes as the system holds them (ARC_336), and with its links
+  to other items (ARC_337). The connector of JIRA is connector-jira, in
   `connector/jira`.
 
 Every system has a connector of its own that lists and fetches what it holds. Converter,
@@ -639,3 +641,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 71.1.1 | 2026-12-19 | ARC_296: ARC_331, viewer-connector changes a source system too | connector#111 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 72.1.1 | 2026-12-19 | ARC_296: changing a source system in rest-api-connector.json - PATCH /systems, and the system being changed on POST /connect | #254 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 73.1.1 | 2026-12-20 | ARC_296: the routes of Bitbucket, Confluence and Jira in rest-api-connector.json, and 502 as the json the reporter sends | #255 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 74.1.1 | 2026-12-20 | ARC_19: ARC_336 and ARC_337, connector-SYSTEM hands each item with its attributes unmapped and with its links | #231 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

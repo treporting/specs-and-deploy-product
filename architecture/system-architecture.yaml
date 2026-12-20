@@ -1104,6 +1104,30 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: ARC_336
+  object_version: '1.1.1'
+  component: connector/system
+  interface: items connector-SYSTEM - converter-trace
+  object_text: 'items: hand each item a baseline holds with its identity in the system and its
+    attributes and values as the system holds them, unmapped, e.g. the fields and custom fields of
+    an issue in JIRA, the attributes of an object in DOORS'
+  source_ids: [SYS_22@1.2.2, SYS_60@1.2.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+- object_key: ARC_337
+  object_version: '1.1.1'
+  component: connector/system
+  interface: items connector-SYSTEM - converter-trace
+  object_text: 'links: hand each item with its links to other items as the system holds them, each
+    with its type and the identity of the item it points to, e.g. the issue links in JIRA, the links
+    of an object in DOORS'
+  source_ids: [SYS_1@1.2.1, SYS_23@2.2.2]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
 - object_key: ARC_112
   object_version: '3.1.1'
   component: trace/converter
