@@ -1114,7 +1114,7 @@ requirements:
   source_ids: [SYS_22@1.2.2, SYS_60@1.2.1]
   priority: 'medium'
   safety: ''
-  status: review
+  status: approved
   verification_method: [test]
 - object_key: ARC_337
   object_version: '1.1.1'
@@ -1126,7 +1126,7 @@ requirements:
   source_ids: [SYS_1@1.2.1, SYS_23@2.2.2]
   priority: 'medium'
   safety: ''
-  status: review
+  status: approved
   verification_method: [test]
 - object_key: ARC_112
   object_version: '3.1.1'
@@ -3384,7 +3384,7 @@ elements:
     links to other items
   priority: 'medium'
   safety: ''
-  status: review
+  status: approved
   verification_method: [analysis]
 - object_key: ARC_20
   object_version: '4.1.8'
