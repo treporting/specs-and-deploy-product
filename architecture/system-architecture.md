@@ -638,3 +638,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 70.1.1 | 2026-12-19 | ARC_20: the object code report lies below the folder of its subsystem, no longer named as a file outside it | #247 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 71.1.1 | 2026-12-19 | ARC_296: ARC_331, viewer-connector changes a source system too | connector#111 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 72.1.1 | 2026-12-19 | ARC_296: changing a source system in rest-api-connector.json - PATCH /systems, and the system being changed on POST /connect | #254 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 73.1.1 | 2026-12-20 | ARC_296: the routes of Bitbucket, Confluence and Jira in rest-api-connector.json, and 502 as the json the reporter sends | #255 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
