@@ -301,13 +301,13 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_28
-  object_version: '1.2.2'
+  object_version: '2.1.1'
   feature: Errors
-  object_text: show a value that is unknown as unknown, distinct from zero, empty or passed
+  object_text: 'keep an original value the mapping has no entry for unmapped: its mapped value empty and the original beside it, e.g. a test result blocked, never passed'
   source_ids: [UN_QUALITIES_4@1.1.2]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_29

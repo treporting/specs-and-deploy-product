@@ -16,8 +16,8 @@ hazards:
   verification_method: [analysis]
 - object_key: HAZ_2
   object_version: '1.1.1'
-  object_text: an unknown value is shown as zero, empty or passed
-  cause: a value missing in the source turned into a default at the import or in a view
+  object_text: an original value the mapping has no entry for is mapped to a known value, e.g. a test result blocked to passed
+  cause: the mapping falls back on a default, or on the value of a parent, for a value it has no entry for
   effect: a state is taken as known that is not
   priority: 'medium'
   safety: ''
@@ -79,9 +79,9 @@ controls:
   verification_method: [analysis]
 - object_key: HAZC_2
   object_version: '1.1.1'
-  object_text: an unknown value is kept and shown as unknown
+  object_text: an original value the mapping has no entry for leaves its mapped value empty, the original kept beside it
   source_ids: [HAZ_2@1.1.1]
-  controls: [SYS_28@1.1.1]
+  controls: [SYS_28@2.1.1]
   priority: 'medium'
   status: draft
   verification_method: [analysis]
