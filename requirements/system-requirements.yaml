@@ -267,23 +267,23 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_25
-  object_version: '2.2.2'
+  object_version: '2.2.3'
   feature: Integrity
   object_text: compare at every import a fingerprint of the fields that matter of each object in the source system
     with the same object as stored, and name every object that differs
-  source_ids: [UN_QUALITIES_3@1.1.2, UN_QUALITIES_4@1.1.2, REG_ISO26262-8_1@1.1.1, REG_IEC61508-3_1@1.1.1, REG_DO178C_1@1.1.1, REG_DO330_1@1.1.1]
+  source_ids: [UN_QUALITIES_3@1.1.2, UN_QUALITIES_4@2.1.1, REG_ISO26262-8_1@1.1.1, REG_IEC61508-3_1@1.1.1, REG_DO178C_1@1.1.1, REG_DO330_1@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_26
-  object_version: '2.2.2'
+  object_version: '2.2.3'
   feature: Integrity
   object_text: mark every data set as complete, incomplete when its import showed a difference, or unverified
     when its source system could not be counted on a way of its own - on every view and in every report that
     answers from it
-  source_ids: [UN_QUALITIES_4@1.1.2, UN_QUALITIES_6@1.1.2, REG_ISO26262-8_1@1.1.1, REG_IEC61508-3_1@1.1.1, REG_DO178C_1@1.1.1, REG_DO330_1@1.1.1]
+  source_ids: [UN_QUALITIES_4@2.1.1, UN_QUALITIES_6@1.1.2, REG_ISO26262-8_1@1.1.1, REG_IEC61508-3_1@1.1.1, REG_DO178C_1@1.1.1, REG_DO330_1@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -301,20 +301,20 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_28
-  object_version: '1.2.2'
+  object_version: '2.1.1'
   feature: Errors
-  object_text: show a value that is unknown as unknown, distinct from zero, empty or passed
-  source_ids: [UN_QUALITIES_4@1.1.2]
+  object_text: 'keep an original value the mapping has no entry for unmapped: its mapped value empty and the original beside it, e.g. a test result blocked, never passed'
+  source_ids: [UN_QUALITIES_4@2.1.1]
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 2_demo
 - object_key: SYS_29
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   feature: Errors
   object_text: refuse a request it cannot answer, with the reason, rather than answer it empty
-  source_ids: [UN_QUALITIES_4@1.1.2]
+  source_ids: [UN_QUALITIES_4@2.1.1]
   priority: 'medium'
   safety: ''
   status: approved
