@@ -3419,14 +3419,14 @@ elements:
   status: approved
   verification_method: [analysis]
 - object_key: ARC_296
-  object_version: '1.1.4'
+  object_version: '1.1.5'
   kind: interface
   object_text: REST API reporter-connector - viewer-connector
   between: viewer-connector → reporter-connector
   contract: architecture/rest-api-connector.json
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [analysis]
 - object_key: ARC_297
   object_version: '2.1.1'
