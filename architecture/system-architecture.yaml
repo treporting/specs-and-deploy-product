@@ -349,11 +349,11 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_50
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   component: trace/storage
   object_text: 'derived values again: make the derived values of a stored data set again on request
     when a rule changes, back in time, without fetching the data from the source systems again'
-  source_ids: [ARCD_3@3.1.1]
+  source_ids: [ARCD_342@3.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -369,12 +369,12 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_54
-  object_version: '3.2.2'
+  object_version: '3.3.2'
   component: trace/mcp
   interface: Model Context Protocol mcp-trace - assistant
   object_text: 'limit: answer at most as many rows as the assistant names, 100 where it names none,
     and say how many rows were left out'
-  source_ids: [SYS_99@1.1.1, ARCR_2@1.1.1]
+  source_ids: [SYS_99@1.1.1, ARCR_339@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -425,23 +425,23 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_59
-  object_version: '4.1.1'
+  object_version: '4.2.1'
   component: connector/system
   interface: system access system - connector-SYSTEM
   object_text: 'count of its own: count what a baseline holds per kind by a query of its own, in
     code apart from the listing and fetching'
-  source_ids: [SYS_23@2.1.1, ARCD_1@2.1.1]
+  source_ids: [SYS_23@2.1.1, ARCD_340@2.1.1]
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [test]
 - object_key: ARC_60
-  object_version: '5.1.1'
+  object_version: '5.2.1'
   component: connector/system
   interface: system access system - connector-SYSTEM
   object_text: 'read only: never write into the system, and leave what the system counts unchanged,
     e.g. the download statistics of a file in JFROG'
-  source_ids: [ARCR_1@1.1.1]
+  source_ids: [ARCR_338@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -568,12 +568,12 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_69
-  object_version: '5.1.1'
+  object_version: '5.2.1'
   component: trace/extractor
   interface: information storage-trace - extractor-trace
   object_text: 'as read: hand every value as the file holds it, an unknown value apart from an empty
     one, and beside it its mapped (`M`) and intermediate (`I`) value, which may be empty'
-  source_ids: [SYS_28@1.1.1, ARCD_3@3.1.1]
+  source_ids: [SYS_28@1.1.1, ARCD_342@3.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -589,12 +589,12 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_71
-  object_version: '4.1.1'
+  object_version: '4.2.1'
   component: trace/extractor
   interface: information storage-trace - extractor-trace
   object_text: 'counted: hand per kind of object, per type of link and per state how many were read
     and how many refused'
-  source_ids: [SYS_23@2.1.1, ARCD_2@2.1.1]
+  source_ids: [SYS_23@2.1.1, ARCD_341@2.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -644,12 +644,12 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_75
-  object_version: '4.1.1'
+  object_version: '4.2.1'
   component: trace/storage
   interface: import storage-trace - extractor-trace
   object_text: 'stored count: count what was stored from the storage after the import, apart from
     the counts handed in'
-  source_ids: [SYS_23@2.1.1, ARCD_1@2.1.1]
+  source_ids: [SYS_23@2.1.1, ARCD_340@2.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -686,11 +686,11 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_78
-  object_version: '5.1.1'
+  object_version: '5.2.1'
   component: connector/system
   object_text: 'sources: take the configuration from a file, from the command line and from the
     environment, each part from any of them'
-  source_ids: [ARCD_6@1.1.1]
+  source_ids: [ARCD_345@1.1.1]
   priority: 'medium'
   safety: ''
   status: obsolete
@@ -2911,23 +2911,23 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_283
-  object_version: '4.1.1'
+  object_version: '4.2.1'
   component: trace/extractor
   interface: configuration customer - extractor-trace
   object_text: 'sources: take the configuration from a file, from the command line and from an
     environment variable, each part from any of them'
-  source_ids: [ARCD_6@1.1.1]
+  source_ids: [ARCD_345@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
   verification_method: [test]
 - object_key: ARC_284
-  object_version: '3.1.1'
+  object_version: '3.2.1'
   component: trace/converter
   interface: items connector-SYSTEM - converter-trace
   object_text: 'sources: take the configuration from a file, from the command line and from an
     environment variable, each part from any of them'
-  source_ids: [ARCD_6@1.1.1]
+  source_ids: [ARCD_345@1.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -3470,35 +3470,35 @@ elements:
   status: approved
   verification_method: [test]
 decisions:
-- object_key: ARCR_1
+- object_key: ARCR_338
   object_version: '1.1.1'
   object_text: Read only
-  status: approved
-- object_key: ARCR_2
+  status: draft
+- object_key: ARCR_339
   object_version: '1.1.1'
   object_text: Answers an assistant can read
-  status: approved
-- object_key: ARCD_1
+  status: draft
+- object_key: ARCD_340
   object_version: '2.1.1'
   object_text: Independent count (SYS_23)
-  status: approved
-- object_key: ARCD_2
+  status: draft
+- object_key: ARCD_341
   object_version: '2.1.1'
   object_text: Import record (SYS_26, SYS_41)
-  status: approved
-- object_key: ARCD_3
+  status: draft
+- object_key: ARCD_342
   object_version: '3.1.1'
   object_text: Original and derived values (SYS_11)
-  status: approved
-- object_key: ARCD_4
+  status: draft
+- object_key: ARCD_343
   object_version: '3.1.1'
   object_text: Configuration instead of code for the customer (SYS_22)
-  status: approved
-- object_key: ARCD_5
+  status: draft
+- object_key: ARCD_344
   object_version: '3.1.1'
   object_text: Identity (SYS_39)
-  status: approved
-- object_key: ARCD_6
+  status: draft
+- object_key: ARCD_345
   object_version: '1.1.1'
   object_text: Sources of the configuration
-  status: approved
+  status: draft
