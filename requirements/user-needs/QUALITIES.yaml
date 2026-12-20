@@ -42,7 +42,7 @@ requirements:
   object_text: Relies on what is unknown never being taken as known - never as zero or passed.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: review
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: UN_QUALITIES_5
