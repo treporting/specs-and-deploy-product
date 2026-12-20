@@ -3841,12 +3841,16 @@
         "additionalProperties": {
           "type": "string"
         },
-        "description": "one row of the trace table, flat: id and mode, and per column of the head its cell, keyed by the key of the column; an empty cell is left out",
+        "description": "one row of the trace table, flat: id, mode and object_title, and per column of the head its cell, keyed by the key of the column; an empty cell is left out",
         "properties": {
           "id": {
             "type": "integer"
           },
           "mode": {
+            "type": "string"
+          },
+          "object_title": {
+            "description": "the object_title of the object of the row, as the extractor wrote it; left out where the row is no object, such as a feature",
             "type": "string"
           }
         },
