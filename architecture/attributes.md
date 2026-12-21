@@ -475,10 +475,10 @@ The review of a requirement against criteria, kept like a test case and its resu
 | Used by | SYS_74, SYS_75 |
 | Prototype | new - the prototype reads review results from spreadsheets and shows them, with no type of its own |
 
-## Project, System, Baseline, Artifact, Component
+## Project, System, Baseline, Artifact, Component, DataSet
 
-The types of the structure: projects, the systems they keep their work in, baselines, documents and
-the architecture. They are no objects in a document, and have `name` and `text` instead of
+The types of the structure: projects, the systems they keep their work in, baselines, documents,
+the architecture and the data sets. They are no objects in a document, and have `name` and `text` instead of
 `object_key` and `object_text`.
 
 | Type | Attributes | category | Links | Prototype |
@@ -488,6 +488,21 @@ the architecture. They are no objects in a document, and have `name` and `text` 
 | Baseline | name, level, text, start_at, end_at, status, mstatus | `release`, `library` | `parentOf`, `childOf`; `assignedTo` a project; `consistOf` documents | same |
 | Artifact - a document | system, module_id, revision, name, level, stream, platform, module_path, module_prefix, status, mstatus | the kind of document | - | renamed - `prefix` to `module_prefix`, the same thing |
 | Component | name, level, stream, text, status, mstatus | `rproject`, `lproject`, `component`, `unit` | `assignedFrom` the requirements allocated to it; `parentOf`, `childOf` - the design tree | same |
+| DataSet - the data of one system for one baseline | revision, build, state, count_source, count_read, count_refused, count_stored, count_missing, count_unplaced, count_dropped | - | `assignedTo` a system and a baseline, a library or a release | new |
+
+A data set is the data of one system for one baseline - a library or a release, whichever the system
+is delivered by: GITHUB treporting/trace at the library P0511.0, GITHUB
+treporting/specs-and-deploy-product at the release P0511. One import builds it (ARC_74) and keeps
+its import record in it (ARCD_341): `revision` the state of the system the baseline names, e.g. the
+commit of its tag; `build` the build of the storage that imported it; the four counts - in the
+source system, read, refused, stored -, `count_source` empty where the source system has no count of
+its own, `count_stored` one per kind: requirements, hazards and measures, links, test cases, test
+procedures, test results, code; what was read and not stored - `count_missing` the ids that name
+nothing read, a link whose other end is missing, `count_unplaced` the test procedures and verdicts
+with nothing to hang on, `count_dropped` per prefix the objects of a level the head does not name;
+and `state`, complete, incomplete where the counts differ, or unverified where there is no count of
+the source system. A view over a release answers from several data sets, one per system and
+baseline, and names each.
 
 A system is file-based or attribute-based (see the system architecture); that follows from its
 category, by the configuration, and needs no attribute of its own.
@@ -533,6 +548,7 @@ Prototype: same - the type `Header`.
 | `cstatus` of a clause | new: computed where needed | the compliance state is computed, not kept |
 | `applies_to`, `not_realized` of a clause | new | the regulatory requirements of treporting itself |
 | an `m` attribute whose original the mapping has no entry for | changed: `""`, the original beside it, never a default | a default takes an unknown value as known (HAZ_2) |
+| DataSet | new | the data set, its revision, the build that imported it and its state on every view (SYS_18, SYS_26) |
 
 ## Open
 
@@ -563,3 +579,4 @@ Prototype: same - the type `Header`.
 | 18.1.1 | 2026-12-18 | Head: prefix one abbreviation or several | connector#56 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 19.1.1 | 2026-12-18 | Code: coverage, how far the tests cover a piece of code at its level | #241 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 20.1.1 | 2026-12-20 | Mapping: a value the mapping has no entry for leaves its mapped value empty, the original beside it | #125 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 21.1.1 | 2026-12-21 | DataSet: the data of one system for one baseline, with its import record | #272 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
