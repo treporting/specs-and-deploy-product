@@ -446,6 +446,6 @@ requirements:
   object_text: Finds a requirement by its key, without knowing its level.
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
