@@ -173,7 +173,7 @@ beyond the scope
 | GET /requirements/features | the trace from a feature | narrowing | yes |
 | GET /maturity/features | the maturity per feature | level, narrowing, process | yes |
 | GET /maturity/states | the counted states of a level over the libraries | level, narrowing, component, unit, process; no baseline | yes |
-| GET /maturity/components | the components and the state of their requirements or tests | level, process | yes |
+| GET /maturity/components | the components and the state of their requirements or tests | kind, process | yes |
 | GET /maturity/compliance | per clause of a standard what addresses it and its state | process | yes |
 | GET /maturity/compliance/states | per release how many clauses are open, addressed and verified | process; no release | yes |
 
@@ -644,3 +644,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 74.1.1 | 2026-12-20 | ARC_19: ARC_336 and ARC_337, connector-SYSTEM hands each item with its attributes unmapped and with its links; the links in the contract of ARC_19 | #231 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 75.1.1 | 2026-12-20 | ARC_296: 400 of JFrog and SVN in rest-api-connector.json as the json the reporter sends | #260 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 76.1.1 | 2026-12-20 | ARCR_1, ARCR_2 renamed to ARCR_338, ARCR_339 and ARCD_1 to ARCD_6 to ARCD_340 to ARCD_345: a number appears once in its document | #268 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 77.1.1 | 2026-12-21 | Table routes: GET /maturity/components takes kind, not level, as rest-api-trace.json says | #47 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

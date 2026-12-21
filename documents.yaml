@@ -27,8 +27,8 @@ documents:
 - name: architecture/system-architecture.md
   type: explanation
   level: r3
-  object_version: '76.1.1'
-  object_hash: 'd32058d'
+  object_version: '77.1.1'
+  object_hash: '6c01cd3'
   status: approved
   verification_method: [review]
 - name: architecture/attributes.md
