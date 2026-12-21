@@ -77,6 +77,17 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 | Used by | REG_FDADI_1, data attributable to whom it comes from; SYS_16, what changed between two baselines |
 | Prototype | new - REG_FDADI_1: data attributable to whom it comes from |
 
+### approved_at, approved_by
+
+| | |
+|---|---|
+| Meaning | when and by whom a work product was approved - a requirement, a test, a document, a piece of code; empty while it is not approved |
+| Value | a time with its zone; the name of a person as the source system gives it |
+| Comes from | the source system, where it records the approval; for a file in GITHUB the commit that set `status` to approved - its committer and its time |
+| Note | apart from `modified_at` and `modified_by`: a later change of a remark moves those, not the approval. A review came first where a completed result with verdict `passed` of the work product stands before `approved_at` |
+| Used by | SYS_74; UN_ANSWERS_22, who approved what, and whether a review came first |
+| Prototype | new |
+
 ### Mapping: a value the mapping has no entry for
 
 | | |
@@ -464,16 +475,18 @@ A clause of a standard or a law (n1). The module is the standard, the object the
 
 ## ReviewCriteria, ReviewResult
 
-The review of a requirement against criteria, kept like a test case and its result.
+The review of a work product - a requirement, a test, a document or a piece of code - against the
+criteria of its level, kept like a test case and its result.
 
 | | |
 |---|---|
-| ReviewCriteria (RC) | the criteria of a level - after ISO/IEC/IEEE 29148: necessary, unambiguous, complete, consistent, verifiable, feasible, traceable |
-| ReviewResult (RR) | one review: who, when, the revision of the requirement reviewed, per criterion passed or failed, the verdict |
-| Links | `reviewedBy` from a requirement to the criteria of its level; `resultOf` from the criteria to the results |
+| ReviewCriteria (RC) | the criteria of a level: `object_key`, `object_text`, `level` - after ISO/IEC/IEEE 29148 for a requirement: necessary, unambiguous, complete, consistent, verifiable, feasible, traceable; those of its level for a test, e.g. r3tc; those of the level `document` for a document |
+| ReviewResult (RR) | one review of one work product: `object_key`, `level`, `revision` the revision reviewed, per criterion `passed` or `failed`, `verdict`, `status` open or completed, `created_by` the reviewer, `created_at`, `completed_at` the decision, `criteria_revision` |
+| Links | `reviewOf` from a result to the work product it reviewed - a Requirement or a Test by its key and version, an Artifact by its path and revision, a Code by its key and revision; `resultOf` from the criteria to the results |
+| Change since the review before | computed by the reporter where needed: the change between the `revision` of a result and that of the result before it of the same work product |
 | Note | apart from the types of the tests, though of the same shape: easier to understand, and tests and reviews keep tables and indexes of their own |
+| Comes from | the reviews as they are kept - in one format or another, e.g. a YAML review result or a spreadsheet - read by an extractor |
 | Used by | SYS_74, SYS_75 |
-| Prototype | new - the prototype reads review results from spreadsheets and shows them, with no type of its own |
 
 ## Project, System, Baseline, Artifact, Component, DataSet
 
@@ -542,7 +555,8 @@ Prototype: same - the type `Header`.
 | `module_prefix` | changed: on every object in a document | an id is unique only within its document, and links name it |
 | `created_at`, `created_by`, `modified_at`, `modified_by` | new, on every type | REG_FDADI_1 |
 | `prefix` of a document | renamed to `module_prefix` | the same thing as on its objects |
-| ReviewCriteria, ReviewResult, the link `reviewedBy` | new | the review of every requirement before it is approved |
+| ReviewCriteria, ReviewResult, the link `reviewOf` | new | the review of every work product before it is approved |
+| `approved_at`, `approved_by` | new, on every work product | who approved what, apart from the last change (SYS_74) |
 | `component` of a test result | new, derived from the test case | the tests per component |
 | `coverage` of code | new, derived from the coverage reports | the code coverage levels measure each piece of code |
 | `cstatus` of a clause | new: computed where needed | the compliance state is computed, not kept |
@@ -580,3 +594,4 @@ Prototype: same - the type `Header`.
 | 19.1.1 | 2026-12-18 | Code: coverage, how far the tests cover a piece of code at its level | #241 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 20.1.1 | 2026-12-20 | Mapping: a value the mapping has no entry for leaves its mapped value empty, the original beside it | #125 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 21.1.1 | 2026-12-21 | DataSet: the data of one system for one baseline, with its import record | #272 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 22.1.1 | 2026-12-21 | ReviewCriteria, ReviewResult for every work product, one result per object, the link `reviewOf`; `approved_at`, `approved_by` | #273 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
