@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "description": "The contract of ARC_296: what viewer-connector asks reporter-connector of a source system before it is imported - what it holds, level by level, and its revisions - and the source systems it names, changes, removes and asks to be reached. A system and the list of systems go across as json encrypted with pgp, with the passphrase both sides are given.",
+    "description": "The contract of ARC_296: what viewer-connector asks reporter-connector of a source system before it is imported - what it holds, level by level, and its revisions - and the source systems it names, changes, removes and asks to be reached. A system and the list of systems go across as json encrypted with the passphrase both sides are given, as Encrypted says.",
     "title": "REST API of reporter-connector",
     "version": "1.0.0"
   },
@@ -560,11 +560,11 @@
         ],
         "requestBody": {
           "required": true,
+          "description": "the System as json, encrypted - see Encrypted",
           "content": {
-            "text/plain": {
+            "application/json": {
               "schema": {
-                "type": "string",
-                "description": "the System as json, encrypted with pgp"
+                "$ref": "#/components/schemas/Encrypted"
               }
             }
           }
@@ -1731,11 +1731,11 @@
         "summary": "The systems known, without their passwords.",
         "responses": {
           "200": {
-            "description": "the systems, a list of System as json, encrypted with pgp, as text",
+            "description": "the systems, a list of System as json, encrypted - see Encrypted",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "$ref": "#/components/schemas/Encrypted"
                 }
               }
             }
@@ -1761,11 +1761,11 @@
         ],
         "requestBody": {
           "required": true,
+          "description": "the System as json, encrypted - see Encrypted",
           "content": {
-            "text/plain": {
+            "application/json": {
               "schema": {
-                "type": "string",
-                "description": "the System as json, encrypted with pgp"
+                "$ref": "#/components/schemas/Encrypted"
               }
             }
           }
@@ -1821,11 +1821,11 @@
         "summary": "Add a system to the systems known, unless one with the same name and urls is there.",
         "requestBody": {
           "required": true,
+          "description": "the System as json, encrypted - see Encrypted",
           "content": {
-            "text/plain": {
+            "application/json": {
               "schema": {
-                "type": "string",
-                "description": "the System as json, encrypted with pgp"
+                "$ref": "#/components/schemas/Encrypted"
               }
             }
           }
@@ -1958,6 +1958,29 @@
           },
           "urlRoot": {
             "type": "string"
+          }
+        }
+      },
+      "Encrypted": {
+        "type": "object",
+        "description": "a message encrypted with the passphrase PGP_PASSPHRASE: AES-256-GCM, with a key derived from the passphrase by PBKDF2 with HMAC-SHA256, 600000 iterations and a salt of its own per message; written by the Web Crypto API of the browser and by the standard library of Go",
+        "required": [
+          "salt",
+          "iv",
+          "ciphertext"
+        ],
+        "properties": {
+          "salt": {
+            "type": "string",
+            "description": "the 16 bytes of salt of the key, base64"
+          },
+          "iv": {
+            "type": "string",
+            "description": "the 12 bytes of the initialization vector, base64"
+          },
+          "ciphertext": {
+            "type": "string",
+            "description": "the message encrypted, with the tag of GCM at its end, base64"
           }
         }
       }
