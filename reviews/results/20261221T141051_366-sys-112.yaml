@@ -13,7 +13,7 @@ criteria_revision: '0cf3315'
 results:
 - object_key: RR_1
   target_ids: [SYS_112]
-  revision: 'dd0ff09'
+  revision: '8e910ec'
   criteria:
     RC_1: passed
     RC_2: passed
