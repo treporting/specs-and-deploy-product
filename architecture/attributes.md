@@ -485,8 +485,8 @@ criteria of its level, kept like a test case and its result.
 | Links | `reviewOf` from a result to the work product it reviewed - a Requirement or a Test by its key and version, an Artifact by its path and revision, a Code by its key and revision; `resultOf` from the criteria to the results |
 | Change since the review before | computed by the reporter where needed: the change between the `revision` of a result and that of the result before it of the same work product |
 | Note | apart from the types of the tests, though of the same shape: easier to understand, and tests and reviews keep tables and indexes of their own |
+| Comes from | the reviews as they are kept - in one format or another, e.g. a YAML review result or a spreadsheet - read by an extractor |
 | Used by | SYS_74, SYS_75 |
-| Prototype | new - the prototype reads review results from spreadsheets and shows them, with no type of its own |
 
 ## Project, System, Baseline, Artifact, Component, DataSet
 
