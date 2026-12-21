@@ -11,10 +11,6 @@ requirements use it. The names are those of the gel schema of the model and of t
 It is written for whoever builds the converter, the storage or the reporter, and for whoever maps
 the data of a customer to the model.
 
-The prototype is the reference: what is not changed on purpose is taken over as it is. Every
-entry says how it stands to the prototype - `same`, `renamed`, `changed` or `new` - and why where
-it differs; the deviations are listed at the end.
-
 Where it comes from:
 
 - **author** - written in the source system, in our YAML by the author
@@ -45,17 +41,15 @@ document - Requirement, Test, Testresult, Code, Hazard, Normative - have `module
 | Where | on the objects in a document; on the document itself (Artifact) as well |
 | Comes from | context (the module) |
 | See | object_id and module_prefix under Requirement |
-| Prototype | changed - on every object in a document; in the prototype not on every one |
 
 ### category
 
 | | |
 |---|---|
 | Meaning | the kind of an object or a document; which values it takes depends on the type |
-| Comes from | author or context, as the prototype sets it |
-| Prototype | same - though it looks inconsistent, it is kept as it is |
+| Comes from | author or context |
 
-Overview per type, as the prototype sets it; the terms are those of definitions.md - Document, Tests, Hazard and measure, Normative, Project, Baseline:
+Overview per type; the terms are those of definitions.md - Document, Tests, Hazard and measure, Normative, Project, Baseline:
 
 | Type | category |
 |---|---|
@@ -75,7 +69,6 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 | Comes from | the source system, as it records it - DOORS, for instance, keeps *Created On*, *Created By*, *Last Modified On*, *Last Modified By*; for a file in GITHUB the commit gives them |
 | Note | not the time of the import: that is in the import record. The names are personal data, kept only for the purposes set (UN_QUALITIES_14, SYS_44) |
 | Used by | REG_FDADI_1, data attributable to whom it comes from; SYS_16, what changed between two baselines |
-| Prototype | new - REG_FDADI_1: data attributable to whom it comes from |
 
 ### approved_at, approved_by
 
@@ -86,7 +79,6 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 | Comes from | the source system, where it records the approval; for a file in GITHUB the commit that set `status` to approved - its committer and its time |
 | Note | apart from `modified_at` and `modified_by`: a later change of a remark moves those, not the approval. A review came first where a completed result with verdict `passed` of the work product stands before `approved_at` |
 | Used by | SYS_74; UN_ANSWERS_22, who approved what, and whether a review came first |
-| Prototype | new |
 
 ### Mapping: a value the mapping has no entry for
 
@@ -98,7 +90,6 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 | Where | `mstatus` of Requirement, Testresult, Hazard and measure, Normative; `mverification_method`, `mplatform_launch` of a Requirement; `mpriority` of a test case; `msafety`, `mfunction` of a Hazard |
 | Not | derived values, with no original to map: `mstatus` of Code, `mfeature`, `mfunction`, `msafety` of a test, `cstatus` |
 | Example | a test result `status = "blocked"` gives `mstatus = ""`, never `passed`, the only value that counts as reached (SYS_47) |
-| Prototype | changed - the prototype maps a state it has no entry for to a default, `open` |
 
 ## Requirement
 
@@ -112,7 +103,6 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 | Variants | `mplatform_launch` - mapped, or where the original is empty the union of the `mplatform_launch` of the parents |
 | Carried down | yes. A requirement with several parents carries the **union** of their platforms and launches - it holds wherever any of them holds (unlike the safety class, where the highest is carried) |
 | Used by | SYS_9 filter over the whole trace; SYS_11 carrying down. The selection of a release offers the launches that release has |
-| Prototype | same - the prototype writes the value taken from the parents into `mplatform_launch` |
 
 ### status
 
@@ -122,7 +112,6 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 | Example | `status = "status_platform-1 = in Review_Vendor` / `status_platform-2 = open"` |
 | Variants | `istatus` - the intermediate form: `platform-1 = in Review` / `platform-2 = open`; `mstatus` - mapped: `review` when the filter selects platform-1. Where `mstatus` is not stored, it is made for the filter set |
 | Note | the only attribute with an intermediate form |
-| Prototype | same |
 
 ### object_id and module_prefix
 
@@ -131,7 +120,6 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 | Meaning | `object_id` is the number of an object within its module - a document, kept as folder and name; it is unique only within that module. `module_prefix` is an abbreviation that makes the module unique within its RProject or LProject |
 | Example | the LProjects converter-trace, reporter-trace and viewer-trace each hold a document *SoftwareRequirements* with the prefix `SR`; its requirements are numbered within it. A link to one of them is written with the prefix: `target_ids = SR_12` |
 | Comes from | context (the module), the author (the number) |
-| Prototype | same |
 
 ### changes
 
@@ -140,7 +128,6 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 | Meaning | the names of the attributes that changed against the previous version of the object |
 | Use | to show the difference between two versions efficiently - SYS_16 |
 | Comes from | derived, by comparing with the previous version |
-| Prototype | same |
 
 ### verification_method
 
@@ -152,7 +139,6 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 | Used by | SYS_73, SYS_76 |
 | Comes from | author |
 | Variants | `mverification_method` mapped - the converter maps the values of a customer to those of 29148: *review* to `inspection`, *design* to `analysis`. A customer may keep it in an attribute called coverage, which is a different thing here: the converter has to take care |
-| Prototype | renamed - from `coverage`, which had two meanings; values after ISO/IEC/IEEE 29148 |
 
 ### coverage
 
@@ -161,7 +147,6 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 | Meaning | how far the code is covered by tests: the code coverage level, such as `function` or `statement` coverage |
 | Comes from | derived, from the coverage reports of the test runs - never written by an author |
 | Used by | the chain of maturity: one step per code coverage level of source and object code |
-| Prototype | changed - the code coverage level now; the prototype kept the verification method in it |
 
 ### signal_ids, parameter_ids, issue_ids
 
@@ -169,7 +154,6 @@ Overview per type, as the prototype sets it; the terms are those of definitions.
 |---|---|
 | Meaning | the original ends of links to signals, parameters and issues, as the source system writes them |
 | Note | for treporting itself, `issue_ids` would hold the link to the tickets - where it cannot be derived the other way round |
-| Prototype | same |
 
 ## Test: test case and test procedure
 
@@ -187,7 +171,6 @@ automated (traceability.md of specs-and-deploy-process, section Tests).
 | Meaning | the key of the level, of two parts: the requirement level it verifies and the kind - `tc` a test case, `tp` a test procedure: `r5tc`, `r5tp` |
 | Our test levels | MT `r7tc`, SwIT `r6tc`, SwVal `r5tc` and `r5tp`, SysIT `r3tc`, SysQT `r2tc`, Val `r1tc` |
 | Comes from | context - for a test in code, the place of its file |
-| Prototype | same |
 
 ### object_key
 
@@ -195,7 +178,6 @@ automated (traceability.md of specs-and-deploy-process, section Tests).
 |---|---|
 | Meaning | the id of the test case in its source system |
 | For a test in code | the package and the name of the test function - a test file is the test procedure, a test function with `@verifies` the test case |
-| Prototype | same |
 
 ### stream
 
@@ -204,7 +186,6 @@ automated (traceability.md of specs-and-deploy-process, section Tests).
 | Meaning | the variant the test is run in - a hardware, a mode of operation (see definitions.md) |
 | Comes from | author |
 | Used by | SYS_9, filter |
-| Prototype | same |
 
 ### mfeature, mfunction, msafety
 
@@ -212,7 +193,6 @@ automated (traceability.md of specs-and-deploy-process, section Tests).
 |---|---|
 | Meaning | the feature, function and safety class of the requirement the test case verifies |
 | Comes from | derived - always from the requirement; a test case has none of its own, so there is no original, and neither has a test result |
-| Prototype | same |
 
 ### priority
 
@@ -221,7 +201,6 @@ automated (traceability.md of specs-and-deploy-process, section Tests).
 | Meaning | the priority of a test case - a test manager may prioritize test cases of their own |
 | Comes from | author, often empty |
 | Variants | `mpriority` - the mapped own priority, or where it is empty the priority of the requirement it verifies |
-| Prototype | same |
 
 ### component
 
@@ -230,21 +209,18 @@ automated (traceability.md of specs-and-deploy-process, section Tests).
 | Meaning | the component a test case belongs to - for the tests per component: the unit tests and the integration tests of a component |
 | Comes from | derived - from the requirement the test case verifies; it also places the file of the test beside its unit or under its component. Empty for the tests of a subsystem and of the system |
 | Note | the name stays `component`, though derived |
-| Prototype | same |
 
 ### category, unit
 
 | | |
 |---|---|
 | Original | empty - a test case carries neither |
-| Prototype | same |
 
 ### status, source_ids, target_ids
 
 | | |
 |---|---|
 | Meaning | as for a requirement; the status of a test procedure is its change, as that of code (status under Code) |
-| Prototype | same; for the change of a test procedure as under Code |
 
 ### digest
 
@@ -253,14 +229,12 @@ automated (traceability.md of specs-and-deploy-process, section Tests).
 | Meaning | a hash of the text of a test procedure, for its change against the last revision; a test procedure is code |
 | Comes from | derived, by the import |
 | Note | empty for a test case, and where nothing compares |
-| Prototype | same |
 
 ### Links
 
 | | |
 |---|---|
 | Meaning | `testFor` from a test to the requirements it verifies, `testedBy` back; `implements` from a test procedure to the test cases it carries out, `implementedBy` back - only this link keeps which result belongs to which case, where one procedure carries several; `resultOf` to the results of a test; `assignedTo` to a component |
-| Prototype | same |
 
 ## Testresult
 
@@ -272,7 +246,6 @@ that carries test cases out: its verdict, in a stream.
 | | |
 |---|---|
 | Meaning | `level` the key `r<n>tr` - a result of a test case of level r<n>; `stream` the variant the run took place in; `category` empty |
-| Prototype | same |
 
 ### status
 
@@ -281,7 +254,6 @@ that carries test cases out: its verdict, in a stream.
 | Meaning | the verdict of the run |
 | Comes from | the source system as it writes it - for a test in Go, `pass`, `fail` or `skip` of `go test -json` |
 | Variants | `mstatus` - mapped: `passed`, `failed`, `skipped`; only `passed` counts as reached in the maturity (SYS_47) |
-| Prototype | same |
 
 ### mfeature, mfunction, msafety, mpriority
 
@@ -289,7 +261,6 @@ that carries test cases out: its verdict, in a stream.
 |---|---|
 | Meaning | the feature, function, safety class and priority of the test case the result came out of |
 | Comes from | derived - always from the test case; a result has none of its own, so there is no original |
-| Prototype | same |
 
 ### component
 
@@ -297,14 +268,12 @@ that carries test cases out: its verdict, in a stream.
 |---|---|
 | Meaning | the component of the test case the result came out of, for the tests per component |
 | Comes from | derived, from the test case |
-| Prototype | new - a test result has no component in the prototype |
 
 ### Links
 
 | | |
 |---|---|
 | Meaning | `resultFor` to the test the result came out of |
-| Prototype | same |
 
 ## Code
 
@@ -318,7 +287,6 @@ reviewed and approved the way a requirement is.
 |---|---|
 | Meaning | the key of the level: `sc1`, `sc2`, ... for source code, `oc1`, `oc2`, ... for object code, one per code coverage level (see coverage under Requirement) |
 | Comes from | context |
-| Prototype | same |
 
 ### object_key, object_text
 
@@ -326,7 +294,6 @@ reviewed and approved the way a requirement is.
 |---|---|
 | Meaning | `object_key` the function in its module, with the module prefix; `object_text` its name |
 | Comes from | context - the extractor reads them from the file |
-| Prototype | same |
 
 ### status
 
@@ -335,7 +302,6 @@ reviewed and approved the way a requirement is.
 | Original | empty - code has no status of its own |
 | Meaning | the change of a function, always against its last revision: `new` the first time it is in its file, or back in its file after it was deleted, as a new revision; `changed` where it differs from its last revision; `unchanged` where it equals it. Deleted is a function removed from its file |
 | Variants | `mstatus` - derived: `new`, `changed` or `unchanged` |
-| Prototype | same |
 
 ### digest
 
@@ -343,7 +309,6 @@ reviewed and approved the way a requirement is.
 |---|---|
 | Meaning | a hash of the text of the code, for its change against the last revision |
 | Comes from | derived, by the import |
-| Prototype | same |
 
 ### coverage
 
@@ -351,7 +316,6 @@ reviewed and approved the way a requirement is.
 |---|---|
 | Meaning | how far the tests cover this piece of code at its level: at a level of function coverage (`sc1`, `oc1`) `called` or `not called`, at a level of statement coverage (`oc2`) the statements the tests run of all, such as `7/15`. What a requirement reaches, its `coverage`, is read off the code that implements it |
 | Comes from | derived, from the coverage reports of the test runs, such as the object code report of a baseline |
-| Prototype | new - the prototype keeps no coverage of code |
 
 ### mfeature, mfunction, msafety, mpriority, mplatform_launch
 
@@ -359,7 +323,6 @@ reviewed and approved the way a requirement is.
 |---|---|
 | Meaning | what the requirements it implements carry, all of them together: feature and function added, priority and safety the higher one, launched wherever any of them is |
 | Comes from | derived - always from the requirements; code has none of its own, so the originals stay empty |
-| Prototype | same |
 
 ### component
 
@@ -367,14 +330,12 @@ reviewed and approved the way a requirement is.
 |---|---|
 | Meaning | the component of the requirements it implements |
 | Comes from | derived |
-| Prototype | same |
 
 ### Links
 
 | | |
 |---|---|
 | Meaning | `implements` from code to the requirements it implements, `implementedBy` back |
-| Prototype | same |
 
 ## Hazard
 
@@ -386,7 +347,6 @@ apart by their level. A threat and its control follow the same shape.
 | | |
 |---|---|
 | Meaning | `h1` a hazard, `h2` a measure that controls one |
-| Prototype | same |
 
 ### safety
 
@@ -396,7 +356,6 @@ apart by their level. A threat and its control follow the same shape.
 | h1 | the original - the result of the hazard analysis, set by its author; `msafety` mapped from it |
 | h2 | `msafety` only - always the class of its hazard; no original |
 | Note | the safety class starts here and is carried down to the requirements and tests |
-| Prototype | same |
 
 ### mfeature, mpriority, mplatform_launch
 
@@ -404,7 +363,6 @@ apart by their level. A threat and its control follow the same shape.
 |---|---|
 | Meaning | the feature, priority, platforms and launches a hazard or a measure answers for |
 | Comes from | derived, upwards: a measure from the requirements it controls, a hazard from its measures; no original |
-| Prototype | same |
 
 ### status
 
@@ -413,7 +371,6 @@ apart by their level. A threat and its control follow the same shape.
 | Meaning | the state of the hazard or measure in its log - open, controlled, closed |
 | Comes from | author - its own state, not derived from below |
 | Variants | `mstatus` - mapped from the original |
-| Prototype | same |
 
 ### function
 
@@ -422,14 +379,12 @@ apart by their level. A threat and its control follow the same shape.
 | Meaning | the function a hazard belongs to |
 | Comes from | author |
 | Variants | `mfunction` - mapped from it |
-| Prototype | same |
 
 ### Links
 
 | | |
 |---|---|
 | Meaning | `parentOf` from a hazard to its measures; `controls` from a measure to the system requirements (r2) it asks for |
-| Prototype | same |
 
 ## Normative
 
@@ -440,7 +395,6 @@ A clause of a standard or a law (n1). The module is the standard, the object the
 | | |
 |---|---|
 | Meaning | `level` is `n1`; `category` is `Normative` |
-| Prototype | same |
 
 ### module_id, object_key, object_text
 
@@ -448,7 +402,6 @@ A clause of a standard or a law (n1). The module is the standard, the object the
 |---|---|
 | Meaning | the standard the clause belongs to - shown as *standard*; the key of the clause; its text |
 | For our own data | one YAML file per standard, so that the module is the standard |
-| Prototype | same |
 
 ### status
 
@@ -457,21 +410,18 @@ A clause of a standard or a law (n1). The module is the standard, the object the
 | Meaning | the state of the clause in its source system - applicable, tailored |
 | Comes from | author - its own, not derived from the requirements that address it |
 | Variants | `mstatus` - mapped from the original; `cstatus` - computed by the reporter where needed: open, addressed or verified, from the requirements that address the clause and their results |
-| Prototype | same for the original and `mstatus`; `cstatus` new - the prototype does not compute it |
 
 ### applies_to, not_realized
 
 | | |
 |---|---|
 | Meaning | `applies_to` the domain a clause applies to; `not_realized` why treporting does not realize it, where it does not |
-| Prototype | new - for the regulatory requirements of treporting itself |
 
 ### Links
 
 | | |
 |---|---|
 | Meaning | `addressedBy` from a clause to the requirements of any level that address it |
-| Prototype | same |
 
 ## ReviewCriteria, ReviewResult
 
@@ -494,14 +444,14 @@ The types of the structure: projects, the systems they keep their work in, basel
 the architecture and the data sets. They are no objects in a document, and have `name` and `text` instead of
 `object_key` and `object_text`.
 
-| Type | Attributes | category | Links | Prototype |
-|---|---|---|---|---|
-| Project | name, text, status, mstatus | `rproject`, `lproject` | `parentOf`, `childOf` - the project tree; `storedAt` a system; `consistOf` baselines | same |
-| System | name, text, status, mstatus | `DOORS`, `GITHUB`, `SVN`, `DMS`, `JFROG`, ... | `assignedTo` a project; `consistOf` documents | same |
-| Baseline | name, level, text, start_at, end_at, status, mstatus | `release`, `library` | `parentOf`, `childOf`; `assignedTo` a project; `consistOf` documents | same |
-| Artifact - a document | system, module_id, revision, name, level, stream, platform, module_path, module_prefix, status, mstatus | the kind of document | - | renamed - `prefix` to `module_prefix`, the same thing |
-| Component | name, level, stream, text, status, mstatus | `rproject`, `lproject`, `component`, `unit` | `assignedFrom` the requirements allocated to it; `parentOf`, `childOf` - the design tree | same |
-| DataSet - the data of one system for one baseline | revision, build, state, count_source, count_read, count_refused, count_stored, count_missing, count_unplaced, count_dropped | - | `assignedTo` a system and a baseline, a library or a release | new |
+| Type | Attributes | category | Links |
+|---|---|---|---|
+| Project | name, text, status, mstatus | `rproject`, `lproject` | `parentOf`, `childOf` - the project tree; `storedAt` a system; `consistOf` baselines |
+| System | name, text, status, mstatus | `DOORS`, `GITHUB`, `SVN`, `DMS`, `JFROG`, ... | `assignedTo` a project; `consistOf` documents |
+| Baseline | name, level, text, start_at, end_at, status, mstatus | `release`, `library` | `parentOf`, `childOf`; `assignedTo` a project; `consistOf` documents |
+| Artifact - a document | system, module_id, revision, name, level, stream, platform, module_path, module_prefix, status, mstatus | the kind of document | - |
+| Component | name, level, stream, text, status, mstatus | `rproject`, `lproject`, `component`, `unit` | `assignedFrom` the requirements allocated to it; `parentOf`, `childOf` - the design tree |
+| DataSet - the data of one system for one baseline | revision, build, state, count_source, count_read, count_refused, count_stored, count_missing, count_unplaced, count_dropped | - | `assignedTo` a system and a baseline, a library or a release |
 
 A data set is the data of one system for one baseline - a library or a release, whichever the system
 is delivered by: GITHUB treporting/trace at the library P0511.0, GITHUB
@@ -544,26 +494,6 @@ of the four attributes of creation and modification.
 | kind | what the column holds: `requirement`, `implementation`, `testcase`, `testprocedure`, `testresult`, `hazard` or `normative` | derived from the key, never stored |
 | verifies | the requirement column a test column verifies: `r3tc` verifies `r3` | derived from the key, never stored |
 
-Prototype: same - the type `Header`.
-
-## Deviations from the prototype
-
-| What | How | Why |
-|---|---|---|
-| `verification_method` | renamed from `coverage` | `coverage` had two meanings; ISO/IEC/IEEE 29148 |
-| `coverage` | changed: the code coverage level | as above |
-| `module_prefix` | changed: on every object in a document | an id is unique only within its document, and links name it |
-| `created_at`, `created_by`, `modified_at`, `modified_by` | new, on every type | REG_FDADI_1 |
-| `prefix` of a document | renamed to `module_prefix` | the same thing as on its objects |
-| ReviewCriteria, ReviewResult, the link `reviewOf` | new | the review of every work product before it is approved |
-| `approved_at`, `approved_by` | new, on every work product | who approved what, apart from the last change (SYS_74) |
-| `component` of a test result | new, derived from the test case | the tests per component |
-| `coverage` of code | new, derived from the coverage reports | the code coverage levels measure each piece of code |
-| `cstatus` of a clause | new: computed where needed | the compliance state is computed, not kept |
-| `applies_to`, `not_realized` of a clause | new | the regulatory requirements of treporting itself |
-| an `m` attribute whose original the mapping has no entry for | changed: `""`, the original beside it, never a default | a default takes an unknown value as known (HAZ_2) |
-| DataSet | new | the data set, its revision, the build that imported it and its state on every view (SYS_18, SYS_26) |
-
 ## Open
 
 - `treporting = 1_demo` - **The value `all` of platform_launch**: not set yet. The converter
@@ -595,3 +525,4 @@ Prototype: same - the type `Header`.
 | 20.1.1 | 2026-12-20 | Mapping: a value the mapping has no entry for leaves its mapped value empty, the original beside it | #125 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 21.1.1 | 2026-12-21 | DataSet: the data of one system for one baseline, with its import record | #272 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 22.1.1 | 2026-12-21 | ReviewCriteria, ReviewResult for every work product, one result per object, the link `reviewOf`; `approved_at`, `approved_by` | #273 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 23.1.1 | 2026-12-21 | The references to the prototype removed: the introduction, the rows and the column Prototype, the section Deviations from the prototype | #276 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
