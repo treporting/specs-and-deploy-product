@@ -13,8 +13,8 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 
 | Baseline of | Tag |
 |---|---|
-| tools | T051.0 |
-| the repo above | T051 |
+| tools | T052.0 |
+| the repo above | T052 |
 
 ## Packages
 
@@ -22,7 +22,7 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 
 | PURL | Name | Version | Licence |
 |---|---|---|---|
-| pkg:github/treporting/specs-and-deploy-product@P0511 | specs-and-deploy-product | P0511 | Apache-2.0 |
+| pkg:github/treporting/specs-and-deploy-product@P052 | specs-and-deploy-product | P052 | Apache-2.0 |
 
 ## Open
 
@@ -37,3 +37,4 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 | 3.1.1 | 2026-12-10 | P050 | #170 | sbom d2d4851 |
 | 4.1.1 | 2026-12-15 | P051 | #207 | sbom 15d840d |
 | 5.1.1 | 2026-12-19 | P0511 | #251 | sbom 15d840d |
+| 6.1.1 | 2026-12-21 | P052 | #284 | sbom f7d0f1c |
