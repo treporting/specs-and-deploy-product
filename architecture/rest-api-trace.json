@@ -2117,10 +2117,17 @@
             }
           },
           {
-            "description": "the key of a column as /configuration names it - r1 a requirement, r5tp a test procedure, r5tc a test case, r5tr a test result, h1 a hazard, h2 a measure that controls one",
+            "description": "the key of a column as /configuration names it - r1 a requirement, r5tp a test procedure, r5tc a test case, r5tr a test result, h1 a hazard, h2 a measure that controls one; left out where key is named, the level that holds the key in the baseline",
             "in": "query",
             "name": "level",
-            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the key of one requirement, e.g. ARC_346 - only its row is answered; without level at the level that holds it in the baseline",
+            "in": "query",
+            "name": "key",
             "schema": {
               "type": "string"
             }
@@ -2241,6 +2248,16 @@
               }
             },
             "description": "the trace table, rows and summary"
+          },
+          "404": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "key named and level left out: the baseline holds no requirement of that key, e.g. the baseline holds no requirement ARC_999"
           },
           "422": {
             "content": {
@@ -3865,6 +3882,10 @@
       },
       "TraceTable": {
         "properties": {
+          "level": {
+            "description": "/maturity/requirements only: the key of the column the rows stand at, the level found where key was named without level",
+            "type": "string"
+          },
           "header": {
             "items": {
               "type": "string"
