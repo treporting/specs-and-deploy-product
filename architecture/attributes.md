@@ -1,11 +1,12 @@
 # Attributes of the model
 
 This is the contract of the information model, ARC_21: the common language of converter, storage
-and reporter over the interfaces ARC_12, ARC_13 and ARC_18.
+and reporter over the interfaces ARC_12, ARC_13 and ARC_18, and of what goes in and out over the
+REST API of the reporter, ARC_11.
 
 Every attribute of the model, type by type: what it means, where it comes from, whether it has an
-intermediate (`I`) or a mapped (`M`) value, how it is carried down the trace, and which system
-requirements use it. The names are those of the gel schema of the model and of the YAML
+intermediate (`I`) or a mapped (`M`) value, how it is carried down the trace, which system
+requirements use it, and whether it is stored and goes in and out over ARC_11. The names are those of the gel schema of the model and of the YAML
 ([formats.md](https://github.com/treporting/specs-and-deploy-process/blob/main/formats.md)). The terms are those of
 [definitions.md](https://github.com/treporting/specs-and-deploy-process/blob/main/definitions.md).
 It is written for whoever builds the converter, the storage or the reporter, and for whoever maps
@@ -20,17 +21,64 @@ Where it comes from:
 The prefixes:
 
 - no prefix - the **original**, as the source system writes it; never changed
-- `M` - the **mapped** value: unified, translated or adapted to the model by the configuration of
-  the customer. Where the original is empty, it is the mapped value of the parent - priority,
+- `M` - the **mapped** value. The configuration of the customer maps the original to the model:
+  unified, translated or adapted. An empty original takes the mapped value of its parent. Priority,
   safety, platform and launch are often set on a parent only
 - `I` - an **intermediate** form, only where the original cannot be processed as it is and has to
-  be transformed first. Only the status has one
+  be transformed first
 - `C` - a **computed** value, made by the reporter from other objects, where one is needed: the
   compliance state of a clause, `cstatus`
 
+## Stored, in and out
+
+A table says per attribute where it goes - one for each of Requirement, Test, Testresult, Code,
+Hazard and Normative, one for the types of the structure; Head and ReviewCriteria, ReviewResult
+say it in their sections:
+
+- **stored** - `yes` where the storage keeps the attribute; `derived, never stored` where it is
+  made from others when it is needed
+- **in** - the parameter of the REST API ARC_11 ([rest-api-trace.json](rest-api-trace.json)) that
+  narrows an answer to a value of the attribute; `-` where none does
+- **out** - how the attribute goes out over ARC_11: `yes` under its own name, the name it goes
+  out as where that differs, `-` where it does not go out. Not every attribute goes out
+
+**Table parameters** - every input parameter of ARC_11 that names data, and what it names
+
+| Parameter | Names |
+|---|---|
+| organization | `organization` |
+| rproject, lproject | `project`: a Project of category `rproject` or `lproject` |
+| release, library, libraries | `release`, `library`: a Baseline of category `release` or `library` |
+| level, testcase_level | `level`; `testcase_level` the level of a test |
+| platform, launch | `mplatform_launch`: a platform, and a launch of it |
+| stream | `stream` |
+| function, feature, priority, safety | `mfunction`, `mfeature`, `mpriority`, `msafety` |
+| component, unit | on the code only: `component` of the code, `unit` of the requirements it implements |
+| status | `mstatus` |
+| coverage | `coverage` |
+| header | the Head |
+
+`*` in place of a value names every one. Three input parameters name no data: they set the form of
+the answer, not the objects it holds.
+
+| Parameter | Values | Sets |
+|---|---|---|
+| format | `json`, `csv` | the form of the answer (ARC_36) |
+| above | `true`, `false` | whether the levels above each row come along, up to the roots: the same rows, more columns (ARC_34) |
+| keys | `true`, `false` | whether a cell holds the keys of its objects with their states, or their count per state: the same objects (ARC_35) |
+
+Two input parameters name data the model has no attribute for, `kind` and `process` (see Open).
+
+What the reporter computes goes out with no attribute of its own: the trace table - per row its
+`id`, `mode` and `object_title`, per column of the head a cell, the keys of its objects with their
+`mstatus` or their count per state -, the states per library, the maturity per feature and per
+component, the compliance of a clause, the counts of objects (`total`, `artifacts`, `baselines`,
+`levels`); and the state of the reporter itself, GET /version: `service`, `revision`, `built`,
+`data`, `counts`.
+
 ## All types
 
-Every type but Head has the four attributes of creation and modification. The objects in a
+Every type but Head has the six attributes of creation, modification and approval. The objects in a
 document - Requirement, Test, Testresult, Code, Hazard, Normative - have `module_prefix` as well.
 
 ### module_prefix
@@ -66,7 +114,7 @@ Overview per type; the terms are those of definitions.md - Document, Tests, Haza
 |---|---|
 | Meaning | when and by whom an object was created in its source system, and when and by whom it was last modified there |
 | Value | a time with its zone; the name of a person as the source system gives it |
-| Comes from | the source system, as it records it - DOORS, for instance, keeps *Created On*, *Created By*, *Last Modified On*, *Last Modified By*; for a file in GITHUB the commit gives them |
+| Comes from | the source system, as it records it - which record that is depends on the customer, e.g. DOORS keeps *Created On*, *Created By*, *Last Modified On*, *Last Modified By*, for a file in GITHUB the commit gives them |
 | Note | not the time of the import: that is in the import record. The names are personal data, kept only for the purposes set (UN_QUALITIES_14, SYS_44) |
 | Used by | REG_FDADI_1, data attributable to whom it comes from; SYS_16, what changed between two baselines |
 
@@ -74,11 +122,20 @@ Overview per type; the terms are those of definitions.md - Document, Tests, Haza
 
 | | |
 |---|---|
-| Meaning | when and by whom a work product was approved - a requirement, a test, a document, a piece of code; empty while it is not approved |
+| Meaning | when and by whom an object was approved; empty while it is not approved |
 | Value | a time with its zone; the name of a person as the source system gives it |
-| Comes from | the source system, where it records the approval; for a file in GITHUB the commit that set `status` to approved - its committer and its time |
+| Comes from | the source system, where it records the approval - which record that is depends on the customer, e.g. for a file in GITHUB the commit that set `status` to approved, its committer and its time |
 | Note | apart from `modified_at` and `modified_by`: a later change of a remark moves those, not the approval. A review came first where a completed result with verdict `passed` of the work product stands before `approved_at` |
 | Used by | SYS_74; UN_ANSWERS_22, who approved what, and whether a review came first |
+
+### object_title
+
+| | |
+|---|---|
+| Meaning | the title of an object: its own, or the beginning of its text where its source system holds none |
+| Where | Requirement, Test, Testresult |
+| Comes from | context - the extractor writes it |
+| Out | the title of a row of the trace table |
 
 ### Mapping: a value the mapping has no entry for
 
@@ -92,6 +149,41 @@ Overview per type; the terms are those of definitions.md - Document, Tests, Haza
 | Example | a test result `status = "blocked"` gives `mstatus = ""`, never `passed`, the only value that counts as reached (SYS_47) |
 
 ## Requirement
+
+A requirement goes out whole over GET /requirements/features, and in the trace table as its key
+with its `mstatus` in a cell.
+
+**Table Requirement** - stored, in and out
+
+| Attribute | stored | in | out |
+|---|---|---|---|
+| organization | yes | organization | yes |
+| project | yes | rproject, lproject | yes |
+| release, library | yes | release, library | yes |
+| system, revision, module_prefix, version | yes | - | yes |
+| module_id | yes | - | `module` |
+| object_id | yes | - | `object` |
+| object_key | yes | - | yes; in a cell of the trace |
+| object_text, object_hid, object_heading | yes | - | yes |
+| object_title | yes | - | the title of a row of the trace |
+| level | yes | level | yes |
+| category | yes | - | yes |
+| function, feature, priority, safety | yes | - | yes |
+| mfunction, mfeature, mpriority, msafety | yes | function, feature, priority, safety | yes |
+| ipriority | yes | - | yes |
+| platform_launch | yes | - | yes |
+| mplatform_launch | yes | platform, launch | yes |
+| status, istatus | yes | - | yes |
+| mstatus | yes | status | yes; in a cell of the trace |
+| verification_method | yes | - | yes |
+| mverification_method | yes | - | - |
+| component | yes | - | yes |
+| unit | yes | unit, on the code that implements it | yes |
+| coverage | yes | coverage | yes |
+| changes | yes | - | yes |
+| source_ids, target_ids, test_ids, signal_ids, parameter_ids, issue_ids | yes | - | yes |
+| created_at, created_by, modified_at, modified_by, approved_at, approved_by | yes | - | - |
+| parentOf, childOf, testedBy, implementedBy, assignedTo | yes | - | yes |
 
 ### platform_launch
 
@@ -111,7 +203,14 @@ Overview per type; the terms are those of definitions.md - Document, Tests, Haza
 | Meaning | the state of an object in its source system - in review, released, open |
 | Example | `status = "status_platform-1 = in Review_Vendor` / `status_platform-2 = open"` |
 | Variants | `istatus` - the intermediate form: `platform-1 = in Review` / `platform-2 = open`; `mstatus` - mapped: `review` when the filter selects platform-1. Where `mstatus` is not stored, it is made for the filter set |
-| Note | the only attribute with an intermediate form |
+
+### priority
+
+| | |
+|---|---|
+| Meaning | the priority of a requirement, as the source system writes it |
+| Comes from | author |
+| Variants | `ipriority` - the intermediate form, where the original has to be transformed before it is mapped; `mpriority` - mapped, or where the original is empty the `mpriority` of the parent |
 
 ### object_id and module_prefix
 
@@ -120,6 +219,14 @@ Overview per type; the terms are those of definitions.md - Document, Tests, Haza
 | Meaning | `object_id` is the number of an object within its module - a document, kept as folder and name; it is unique only within that module. `module_prefix` is an abbreviation that makes the module unique within its RProject or LProject |
 | Example | the LProjects converter-trace, reporter-trace and viewer-trace each hold a document *SoftwareRequirements* with the prefix `SR`; its requirements are numbered within it. A link to one of them is written with the prefix: `target_ids = SR_12` |
 | Comes from | context (the module), the author (the number) |
+
+### object_hid, object_heading
+
+| | |
+|---|---|
+| Meaning | the object as its source system numbers and names it in its document: `object_hid` the hierarchical id from the numbers of its headings, `object_heading` its heading |
+| Example | DOORS: `object_hid = 3.2.1`, `object_heading = Startup` |
+| Comes from | context - the extractor reads them from the document |
 
 ### changes
 
@@ -148,11 +255,11 @@ Overview per type; the terms are those of definitions.md - Document, Tests, Haza
 | Comes from | derived, from the coverage reports of the test runs - never written by an author |
 | Used by | the chain of maturity: one step per code coverage level of source and object code |
 
-### signal_ids, parameter_ids, issue_ids
+### test_ids, signal_ids, parameter_ids, issue_ids
 
 | | |
 |---|---|
-| Meaning | the original ends of links to signals, parameters and issues, as the source system writes them |
+| Meaning | the original ends of links to tests, signals, parameters and issues, as the source system writes them |
 | Note | for treporting itself, `issue_ids` would hold the link to the tickets - where it cannot be derived the other way round |
 
 ## Test: test case and test procedure
@@ -163,6 +270,30 @@ same: `tc` a `Testcase`, `tp` a `Testprocedure`. A test case is the unit a verdi
 test procedure carries test cases out, a script being an automated one. A result reaches its test
 case directly where a person carries the case out, through its test procedure where it runs
 automated (traceability.md of specs-and-deploy-process, section Tests).
+
+A test goes out over ARC_11 only in the trace table: as its key with its `mstatus` in a cell of the
+column of its level.
+
+**Table Test** - stored, in and out
+
+| Attribute | stored | in | out |
+|---|---|---|---|
+| organization | yes | organization | - |
+| project | yes | rproject, lproject | - |
+| release, library | yes | release, library | - |
+| system, module_id, revision, module_prefix, object_id, version, object_text, category, digest, design_technique | yes | - | - |
+| object_key | yes | - | in a cell of the trace |
+| object_title | yes | - | the title of a row of the trace |
+| level | yes | level, testcase_level | the column of the trace |
+| stream | yes | stream | - |
+| component, unit | yes | - | - |
+| function, feature, priority, safety | yes | - | - |
+| mfunction, mfeature, mpriority, msafety | yes | function, feature, priority, safety | - |
+| status | yes | - | - |
+| mstatus | yes | status | in a cell of the trace |
+| source_ids, target_ids | yes | - | - |
+| created_at, created_by, modified_at, modified_by, approved_at, approved_by | yes | - | - |
+| testFor, testedBy, implements, implementedBy, resultOf, assignedTo | yes | - | the trace: a test in the row of what it verifies |
 
 ### level
 
@@ -230,6 +361,13 @@ automated (traceability.md of specs-and-deploy-process, section Tests).
 | Comes from | derived, by the import |
 | Note | empty for a test case, and where nothing compares |
 
+### design_technique
+
+| | |
+|---|---|
+| Meaning | how a test case was designed, e.g. equivalence partitioning, boundary values |
+| Comes from | author, as the source system names it; empty for a test procedure and where it names none |
+
 ### Links
 
 | | |
@@ -239,7 +377,29 @@ automated (traceability.md of specs-and-deploy-process, section Tests).
 ## Testresult
 
 A test result is one run of a test - of a test case carried out by hand, or of a test procedure
-that carries test cases out: its verdict, in a stream.
+that carries test cases out: its verdict, in a stream. It goes out over ARC_11 only in the trace
+table, as a test does.
+
+**Table Testresult** - stored, in and out
+
+| Attribute | stored | in | out |
+|---|---|---|---|
+| organization | yes | organization | - |
+| project | yes | rproject, lproject | - |
+| release, library | yes | release, library | - |
+| system, module_id, revision, module_prefix, object_id, version, object_text, category | yes | - | - |
+| object_key | yes | - | in a cell of the trace |
+| object_title | yes | - | the title of a row of the trace |
+| level | yes | level | the column of the trace |
+| stream | yes | stream | - |
+| component | yes | - | - |
+| function, feature, priority, safety | yes | - | - |
+| mfunction, mfeature, mpriority, msafety | yes | function, feature, priority, safety | - |
+| status | yes | - | - |
+| mstatus | yes | status | in a cell of the trace |
+| source_ids, target_ids | yes | - | - |
+| created_at, created_by, modified_at, modified_by, approved_at, approved_by | yes | - | - |
+| resultFor | yes | - | the trace: a result in the row of its test |
 
 ### level, stream, category
 
@@ -278,8 +438,28 @@ that carries test cases out: its verdict, in a stream.
 ## Code
 
 Source code and object code, one type told apart by the level. One function of a source file is
-one object, the file is its module. Code is not a requirement: it implements one, and it is not
-reviewed and approved the way a requirement is.
+one object, the file is its module. Code is not a requirement: it implements one. It goes out over ARC_11 only in the trace table,
+as a test does.
+
+**Table Code** - stored, in and out
+
+| Attribute | stored | in | out |
+|---|---|---|---|
+| organization | yes | organization | - |
+| project | yes | rproject, lproject | - |
+| release, library | yes | release, library | - |
+| system, module_id, revision, module_prefix, object_id, version, object_text, category, digest | yes | - | - |
+| object_key | yes | - | in a cell of the trace |
+| level | yes | level | the column of the trace |
+| component | yes | component | - |
+| coverage | yes | - | - |
+| function, feature, priority, safety, platform_launch | yes | - | - |
+| mfunction, mfeature, mpriority, msafety | yes | function, feature, priority, safety | - |
+| mplatform_launch | yes | platform, launch | - |
+| status | yes | - | - |
+| mstatus | yes | status | in a cell of the trace |
+| created_at, created_by, modified_at, modified_by, approved_at, approved_by | yes | - | - |
+| implements, implementedBy | yes | - | the trace: code in the row of what it implements |
 
 ### level
 
@@ -340,7 +520,26 @@ reviewed and approved the way a requirement is.
 ## Hazard
 
 A hazard (h1) and the measure that controls it (h2) are objects of the same type, `Hazard`, told
-apart by their level. A threat and its control follow the same shape.
+apart by their level. A threat and its control follow the same shape. It goes out over ARC_11 only
+in the trace table, as a test does.
+
+**Table Hazard** - stored, in and out
+
+| Attribute | stored | in | out |
+|---|---|---|---|
+| organization | yes | organization | - |
+| project | yes | rproject, lproject | - |
+| release, library | yes | release, library | - |
+| system, module_id, revision, module_prefix, object_id, version, object_text, category | yes | - | - |
+| object_key | yes | - | in a cell of the trace |
+| level | yes | level | the column of the trace |
+| function, feature, priority, safety, platform_launch | yes | - | - |
+| mfunction, mfeature, mpriority, msafety | yes | function, feature, priority, safety | - |
+| mplatform_launch | yes | platform, launch | - |
+| status | yes | - | - |
+| mstatus | yes | status | in a cell of the trace |
+| created_at, created_by, modified_at, modified_by, approved_at, approved_by | yes | - | - |
+| parentOf, controls | yes | - | the trace: a measure in the row of its hazard, a requirement in the row of its measure |
 
 ### level
 
@@ -388,7 +587,28 @@ apart by their level. A threat and its control follow the same shape.
 
 ## Normative
 
-A clause of a standard or a law (n1). The module is the standard, the object the clause.
+A clause of a standard or a law (n1). The module is the standard, the object the clause. It goes
+out over ARC_11 in the trace table, as a test does, and with its `cstatus` over GET
+/maturity/compliance.
+
+**Table Normative** - stored, in and out
+
+| Attribute | stored | in | out |
+|---|---|---|---|
+| organization | yes | organization | - |
+| project | yes | rproject, lproject | - |
+| release, library | yes | release, library | - |
+| system, revision, module_prefix, object_id, version, category | yes | - | - |
+| module_id | yes | - | `standard` of the compliance |
+| object_key | yes | - | in a cell of the trace; `clause` of the compliance |
+| object_text | yes | - | `text` of the compliance |
+| level | yes | level | the column of the trace |
+| status | yes | - | - |
+| mstatus | yes | status | in a cell of the trace |
+| cstatus | derived, never stored | - | `status` of the compliance |
+| applies_to, not_realized | yes | - | - |
+| created_at, created_by, modified_at, modified_by, approved_at, approved_by | yes | - | - |
+| addressedBy | yes | - | the trace; `requirements` of the compliance |
 
 ### level, category
 
@@ -437,6 +657,7 @@ criteria of its level, kept like a test case and its result.
 | Note | apart from the types of the tests, though of the same shape: easier to understand, and tests and reviews keep tables and indexes of their own |
 | Comes from | the reviews as they are kept - in one format or another, e.g. a YAML review result or a spreadsheet - read by an extractor |
 | Used by | SYS_74, SYS_75 |
+| Stored, in and out | every attribute and link stored; no parameter of ARC_11 names them, and none goes out over it |
 
 ## Project, System, Baseline, Artifact, Component, DataSet
 
@@ -446,9 +667,9 @@ the architecture and the data sets. They are no objects in a document, and have 
 
 | Type | Attributes | category | Links |
 |---|---|---|---|
-| Project | name, text, status, mstatus | `rproject`, `lproject` | `parentOf`, `childOf` - the project tree; `storedAt` a system; `consistOf` baselines |
+| Project | name, text, status, mstatus, priorities, safeties | `rproject`, `lproject` | `parentOf`, `childOf` - the project tree; `storedAt` a system; `consistOf` baselines |
 | System | name, text, status, mstatus | `DOORS`, `GITHUB`, `SVN`, `DMS`, `JFROG`, ... | `assignedTo` a project; `consistOf` documents |
-| Baseline | name, level, text, start_at, end_at, status, mstatus | `release`, `library` | `parentOf`, `childOf`; `assignedTo` a project; `consistOf` documents |
+| Baseline | name, level, text, start_at, end_at, status, mstatus, platforms, safeties, streams | `release`, `library` | `parentOf`, `childOf`; `assignedTo` a project; `consistOf` documents |
 | Artifact - a document | system, module_id, revision, name, level, stream, platform, module_path, module_prefix, status, mstatus | the kind of document | - |
 | Component | name, level, stream, text, status, mstatus | `rproject`, `lproject`, `component`, `unit` | `assignedFrom` the requirements allocated to it; `parentOf`, `childOf` - the design tree |
 | DataSet - the data of one system for one baseline | revision, build, state, count_source, count_read, count_refused, count_stored, count_missing, count_unplaced, count_dropped | - | `assignedTo` a system and a baseline, a library or a release |
@@ -467,6 +688,21 @@ and `state`, complete, incomplete where the counts differ, or unverified where t
 the source system. A view over a release answers from several data sets, one per system and
 baseline, and names each.
 
+**Table structure** - stored, in and out; every attribute and link is stored
+
+| Type | in | out | not out |
+|---|---|---|---|
+| Project | `name` as rproject, lproject | GET /configuration/projects: name, category, childOf, storedAt; the names as `rprojects`, `lprojects` of PUT /configuration | text, status, mstatus, priorities, safeties, parentOf, consistOf |
+| System | - | GET /configuration/systems: name, text, category | status, mstatus, assignedTo, consistOf |
+| Baseline | `name` as release, library, libraries | GET /configuration/baselines: name, category, childOf, assignedTo; start_at as `startAt`, end_at as `endAt`; platforms, safeties, streams; the names as `releases`, `libraries` of PUT /configuration | level, text, status, mstatus, parentOf, consistOf |
+| Artifact | - | GET /configuration/artefacts: system, revision, name, level, stream, platform, module_path, status, mstatus; module_id as `module`, module_prefix as `prefix`; the baseline whose `consistOf` holds it as `baseline` | - |
+| Component | `name` as component, unit | GET /maturity/components: name, text, category, level, stream, status, mstatus; childOf as `parent` | parentOf, assignedFrom |
+| DataSet | - | `state` as `data` of GET /version | revision, build, the counts, assignedTo |
+
+`priorities` and `safeties` of a Project are its priorities and safety classes, from the lowest to
+the highest, as the configuration gives them; `platforms`, `safeties` and `streams` of a Baseline
+what its objects hold, for the filter to offer.
+
 A system is file-based or attribute-based (see the system architecture); that follows from its
 category, by the configuration, and needs no attribute of its own.
 
@@ -480,7 +716,7 @@ The columns of the trace of one rproject, in their order: the head of
 [user-needs.md](../requirements/user-needs.md), section Terms. The head is the same for every release of the rproject, so two
 releases can be compared. It is set with the configuration ([configuration.schema.json](schemas/configuration.schema.json)), not read from the repositories, and
 the reporter hands it with the configuration. It is no object of a source system, so it has none
-of the four attributes of creation and modification.
+of the six attributes of creation, modification and approval.
 
 | Attribute | Meaning | Comes from |
 |---|---|---|
@@ -494,10 +730,17 @@ of the four attributes of creation and modification.
 | kind | what the column holds: `requirement`, `implementation`, `testcase`, `testprocedure`, `testresult`, `hazard` or `normative` | derived from the key, never stored |
 | verifies | the requirement column a test column verifies: `r3tc` verifies `r3` | derived from the key, never stored |
 
+The head goes in as `header` of the filter of PUT /configuration, and out whole as `headerColumns`
+of its answer; the keys of its columns are the `header` of the trace table.
+
 ## Open
 
 - `treporting = 1_demo` - **The value `all` of platform_launch**: not set yet. The converter
   would resolve it into the platforms, by the configuration of the customer.
+- **`kind` of GET /maturity/components**: what is counted, `R`, `SC`, `TP`, `TC` or `TR` - no
+  values of the model; `kind` of the Head holds `requirement`, `implementation`, `testcase`, ...
+- **`process`**: the process reference model generated data is read as (ARC_30) - no attribute of
+  the model.
 
 ## Change history
 
@@ -526,3 +769,4 @@ of the four attributes of creation and modification.
 | 21.1.1 | 2026-12-21 | DataSet: the data of one system for one baseline, with its import record | #272 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 22.1.1 | 2026-12-21 | ReviewCriteria, ReviewResult for every work product, one result per object, the link `reviewOf`; `approved_at`, `approved_by` | #273 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 23.1.1 | 2026-12-21 | The references to the prototype removed: the introduction, the rows and the column Prototype, the section Deviations from the prototype | #276 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 24.1.1 | 2026-12-21 | Stored, in and out: per type what is stored and what goes in and out over ARC_11; the parameters of ARC_11; object_title, object_hid, object_heading, test_ids, design_technique; priorities, safeties of a Project, platforms, safeties, streams of a Baseline; ipriority beside priority; the intermediate form not of the status only; GITHUB and DOORS as examples of where the source system records them; approved_at, approved_by on every type but Head; Open: kind, process | #47 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
