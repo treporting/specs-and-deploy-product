@@ -274,7 +274,7 @@ extractor-trace hands the storage, over ARC_13, what it read from the files: the
 the links, and each of them whose end is missing, with the id and the status of its source and of
 its target (ARC_66), the files as work products (ARC_67), and per work product its reviews and the
 findings of the customer (ARC_68), and the object code the object code report of a baseline
-gives, each function at the levels of object code with the key of its function of the source code
+gives, each function at the level of object code, built from its function of the source code
 (ARC_334). Every value goes across as the file
 holds it, and beside it its mapped and intermediate value, which may be empty (ARC_69). What it
 could not read is named with the reason (ARC_70); what it read and refused is counted per kind, per
@@ -646,3 +646,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 76.1.1 | 2026-12-20 | ARCR_1, ARCR_2 renamed to ARCR_338, ARCR_339 and ARCD_1 to ARCD_6 to ARCD_340 to ARCD_345: a number appears once in its document | #268 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 77.1.1 | 2026-12-21 | Table routes: GET /maturity/components takes kind, not level, as rest-api-trace.json says | #47 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 78.1.1 | 2026-12-22 | sc1 a level of the source code, not a code coverage level | #288 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 79.1.1 | 2026-12-22 | ARC_16: object code at the level of object code, built from its function of the source code | trace#388 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
