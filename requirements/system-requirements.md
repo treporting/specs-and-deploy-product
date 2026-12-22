@@ -71,10 +71,10 @@ is shown by level C only.
 
 The maturity of a requirement is how far it has got along the head, from its own level down: the
 share of the steps of the chain it has reached. The number of steps is not fixed: each process
-reference model has its own chain. Source code and object code have one step each, sc1 and oc1: a
-level stands for a kind of code, and the kinds of coverage measured on it, such as function and
-statement coverage, are no levels of their own. The table shows, as an example, the chain of ASPICE;
-it has 27 steps of the V, so each step is about 3.7 %, and 29 with the two of risk, HARA and safety
+reference model has its own chain. Source code and object code have one step each, sc1 and oc1. A
+level stands for a kind of code. Function and statement coverage are kinds of coverage measured on
+that level, not levels of their own. The table shows, as an example, the chain of ASPICE; it has 27
+steps of the V, so each step is about 3.7 %, and 29 with the two of risk, HARA and safety
 goal. A step whose level is empty is skipped and the others count more, so that 100 % can always be
 reached.
 
