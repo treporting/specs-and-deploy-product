@@ -522,11 +522,11 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_49
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   feature: Maturity
-  object_text: take the longest chain from the process reference model in use, with the code
-    coverage levels coded for source code and object code - ASPICE with one level each, 27 steps of
-    the V and 29 with the two of risk, when none is chosen
+  object_text: take the longest chain from the process reference model in use, with one step for
+    source code and one for object code - ASPICE with 27 steps of the V and 29 with the two of risk,
+    when none is chosen
   source_ids: [UN_ANSWERS_1@1.1.2]
   priority: 'medium'
   safety: ''

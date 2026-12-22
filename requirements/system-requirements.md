@@ -71,10 +71,10 @@ is shown by level C only.
 
 The maturity of a requirement is how far it has got along the head, from its own level down: the
 share of the steps of the chain it has reached. The number of steps is not fixed: each process
-reference model has its own chain, and source code and object code have a step for each code
-coverage level coded, such as sc1 function and sc2 statement coverage, or oc1 object and oc2 assembler
-coverage. The table shows, as an example, the chain of ASPICE; with one code coverage level each it
-has 27 steps of the V, so each step is about 3.7 %, and 29 with the two of risk, HARA and safety
+reference model has its own chain. Source code and object code have one step each, sc1 and oc1. A
+level stands for a kind of code. Function and statement coverage are kinds of coverage measured on
+that level, not levels of their own. The table shows, as an example, the chain of ASPICE; it has 27
+steps of the V, so each step is about 3.7 %, and 29 with the two of risk, HARA and safety
 goal. A step whose level is empty is skipped and the others count more, so that 100 % can always be
 reached.
 
@@ -87,8 +87,8 @@ reached.
 | 5 | software requirement | SWE.1 | RG-SW-R |
 | 6 | software architecture | SWE.2 | RG-SW-R |
 | 7 | detailed design | SWE.3 | RG-SW-R |
-| 8 | source code, one step per code coverage level (sc1, sc2, ...) | SWE.3 | RG-SC |
-| 9 | object code, one step per code coverage level (oc1, oc2, ...) | build | RG-OC |
+| 8 | source code (sc1) | SWE.3 | RG-SC |
+| 9 | object code (oc1) | build | RG-OC |
 | 10 | test procedure, test case, test result of the unit test | SWE.4 | RG-SW-TC, RG-SW-TR |
 | 11 | test procedure, test case, test result of the software integration test | SWE.5 | RG-SW-TC, RG-SW-TR |
 | 12 | test procedure, test case, test result of the software qualification test | SWE.6 | RG-SW-TC, RG-SW-TR |
@@ -154,3 +154,4 @@ against criteria; the verification method says how its realization is shown to m
 | 12.1.1 | 2026-12-05 | Features: Content, what a source system holds | #135 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 13.1.1 | 2026-12-07 | Features: Verification, the design technique of a test case | #158 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 14.1.1 | 2026-12-13 | Maturity: the chain of ASPICE has 27 steps of the V, 29 with risk | #194 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 15.1.1 | 2026-12-22 | Maturity: one step for source code and one for object code, not one per kind of coverage | #288 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
