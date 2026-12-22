@@ -251,9 +251,9 @@ with its `mstatus` in a cell.
 
 | | |
 |---|---|
-| Meaning | how far the code is covered by tests: the code coverage level, such as `function` or `statement` coverage |
-| Comes from | derived, from the coverage reports of the test runs - never written by an author |
-| Used by | the chain of maturity: one step per code coverage level of source and object code |
+| Meaning | how far the code that implements it is covered by tests: the kinds of coverage it reaches, such as `function` or `statement` coverage |
+| Comes from | derived, from the coverage of the code that implements it - never written by an author |
+| Used by | the chain of maturity: the step of source code and the step of object code |
 
 ### test_ids, signal_ids, parameter_ids, issue_ids
 
@@ -438,7 +438,8 @@ table, as a test does.
 ## Code
 
 Source code and object code, one type told apart by the level. One function of a source file is
-one object, the file is its module. Code is not a requirement: it implements one. It goes out over ARC_11 only in the trace table,
+one object, the file is its module. Code is not a requirement: source code implements one, and
+object code is built from source code. It goes out over ARC_11 only in the trace table,
 as a test does.
 
 **Table Code** - stored, in and out
@@ -459,13 +460,14 @@ as a test does.
 | status | yes | - | - |
 | mstatus | yes | status | in a cell of the trace |
 | created_at, created_by, modified_at, modified_by, approved_at, approved_by | yes | - | - |
-| implements, implementedBy | yes | - | the trace: code in the row of what it implements |
+| implements, implementedBy | yes | - | the trace: source code in the row of what it implements |
+| builtFrom, builtInto | yes | - | the trace: object code in the row of what its source code implements |
 
 ### level
 
 | | |
 |---|---|
-| Meaning | the key of the level: `sc1`, `sc2`, ... for source code, `oc1`, `oc2`, ... for object code, one per code coverage level (see coverage under Requirement) |
+| Meaning | the key of the level: `sc1` for source code, `oc1` for object code. A level stands for a kind of code; the kinds of coverage measured on it are no levels of their own (see coverage) |
 | Comes from | context |
 
 ### object_key, object_text
@@ -494,8 +496,8 @@ as a test does.
 
 | | |
 |---|---|
-| Meaning | how far the tests cover this piece of code at its level: at a level of function coverage (`sc1`, `oc1`) `called` or `not called`, at a level of statement coverage (`oc2`) the statements the tests run of all, such as `7/15`. What a requirement reaches, its `coverage`, is read off the code that implements it |
-| Comes from | derived, from the coverage reports of the test runs, such as the object code report of a baseline |
+| Meaning | how far the tests cover this piece of code: whether they call it, and the statements they run of all, in one text, e.g. `called; 12/15`. What a requirement reaches, its `coverage`, is read off the code that implements it |
+| Comes from | the coverage report the customer delivers for a test run. How it was measured depends on the customer's tools, e.g. counters written into the source code. The level it was measured at holds it: source code coverage in `sc1`, object code coverage in `oc1` |
 
 ### mfeature, mfunction, msafety, mpriority, mplatform_launch
 
@@ -515,7 +517,7 @@ as a test does.
 
 | | |
 |---|---|
-| Meaning | `implements` from code to the requirements it implements, `implementedBy` back |
+| Meaning | `implements` from source code to the requirements it implements, `implementedBy` back. `builtFrom` from object code to the source code it is built from, `builtInto` back: one piece of source code to one piece of object code per binary it is in. There is no object code without its source code; which requirement object code belongs to follows through its source code |
 
 ## Hazard
 
@@ -770,3 +772,4 @@ of its answer; the keys of its columns are the `header` of the trace table.
 | 22.1.1 | 2026-12-21 | ReviewCriteria, ReviewResult for every work product, one result per object, the link `reviewOf`; `approved_at`, `approved_by` | #273 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 23.1.1 | 2026-12-21 | The references to the prototype removed: the introduction, the rows and the column Prototype, the section Deviations from the prototype | #276 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 24.1.1 | 2026-12-21 | Stored, in and out: per type what is stored and what goes in and out over ARC_11; the parameters of ARC_11; object_title, object_hid, object_heading, test_ids, design_technique; priorities, safeties of a Project, platforms, safeties, streams of a Baseline; ipriority beside priority; the intermediate form not of the status only; GITHUB and DOORS as examples of where the source system records them; approved_at, approved_by on every type but Head; Open: kind, process | #47 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 25.1.1 | 2026-12-22 | Code: one level for source code and one for object code; coverage holds both kinds in one text, at the level it was measured at; object code linked to its source code by builtFrom | #288 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

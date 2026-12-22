@@ -27,16 +27,16 @@ documents:
 - name: architecture/system-architecture.md
   type: explanation
   level: r3
-  object_version: '77.1.1'
-  object_hash: '6c01cd3'
-  status: approved
+  object_version: '78.1.1'
+  object_hash: 'b43811a'
+  status: draft
   verification_method: [review]
 - name: architecture/attributes.md
   type: explanation
   level: r3
-  object_version: '24.1.1'
-  object_hash: '5b4830c'
-  status: approved
+  object_version: '25.1.1'
+  object_hash: '99dfc23'
+  status: draft
   verification_method: [review]
 - name: safety/hazard-and-risk-analysis.md
   type: explanation
