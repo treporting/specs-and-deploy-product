@@ -1150,7 +1150,7 @@
     "/import/links/{kind}": {
       "parameters": [
         {
-          "description": "the kind of link, the kind of each end",
+          "description": "the kind of link, the kind of each end; objectcode-sourcecode links object code to the source code it is built from (builtFrom, attributes.md)",
           "in": "path",
           "name": "kind",
           "required": true,
@@ -1168,6 +1168,7 @@
               "testprocedure-testcase",
               "testcase-testresult",
               "requirement-code",
+              "objectcode-sourcecode",
               "hazard-hazard",
               "hazard-requirement"
             ],
