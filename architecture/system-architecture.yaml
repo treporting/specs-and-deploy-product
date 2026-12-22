@@ -3479,7 +3479,7 @@ elements:
   contract: architecture/rest-api-trace.json
   priority: 'medium'
   safety: ''
-  status: draft
+  status: review
   verification_method: [analysis]
 - object_key: ARC_21
   object_version: '1.6.1'
