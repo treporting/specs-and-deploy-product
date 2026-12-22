@@ -283,7 +283,7 @@ requirements:
   source_ids: [SYS_14@1.1.1, SYS_49@3.1.1]
   priority: 'medium'
   safety: ''
-  status: review
+  status: approved
   verification_method: [test]
 - object_key: ARC_318
   object_version: '1.1.1'
@@ -2008,7 +2008,7 @@ requirements:
   source_ids: [SYS_49@3.1.1]
   priority: 'medium'
   safety: ''
-  status: review
+  status: approved
   verification_method: [test]
 - object_key: ARC_194
   object_version: '2.1.1'
