@@ -210,7 +210,7 @@ and hands them to the reporter, the same for every mode.
 | the work products with baseline, revision, level, kind and store, and the stores with their work products (ARC_47) | the work products of a baseline | SYS_15 |
 | with every answer the data set, its revision and the build of the storage (ARC_125) | the data set on every view | SYS_18 |
 | per baseline the version of code and test procedures, and what changed between two baselines (ARC_124) | the changes of a baseline | SYS_16 |
-| the code coverage level sc1, as a level | the chain of maturity | SYS_49 |
+| the level sc1 of the source code, as a level | the chain of maturity | SYS_49 |
 | the value as handed and its derived value beside it, of every attribute (ARC_147) | the mapped value, and the value as read beside it | SYS_68 |
 | a value that is unknown, as unknown and apart from zero, empty or passed (ARC_130) | an unknown value shown as unknown | SYS_28 |
 | the trace of a scope from any level chosen, up and down to the test results (ARC_285) | the trace, with the objects above each object | SYS_1 |
@@ -645,3 +645,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 75.1.1 | 2026-12-20 | ARC_296: 400 of JFrog and SVN in rest-api-connector.json as the json the reporter sends | #260 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 76.1.1 | 2026-12-20 | ARCR_1, ARCR_2 renamed to ARCR_338, ARCR_339 and ARCD_1 to ARCD_6 to ARCD_340 to ARCD_345: a number appears once in its document | #268 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 77.1.1 | 2026-12-21 | Table routes: GET /maturity/components takes kind, not level, as rest-api-trace.json says | #47 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 78.1.1 | 2026-12-22 | sc1 a level of the source code, not a code coverage level | #288 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

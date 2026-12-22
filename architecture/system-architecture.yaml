@@ -276,11 +276,11 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_46
-  object_version: '4.1.1'
+  object_version: '4.2.1'
   component: trace/storage
   interface: StorageSource storage-trace - reporter-trace
   object_text: 'head: hand per rproject its head - the levels in order, with key, name and views'
-  source_ids: [SYS_14@1.1.1, SYS_49@2.1.1]
+  source_ids: [SYS_14@1.1.1, SYS_49@3.1.1]
   priority: 'medium'
   safety: ''
   status: approved
@@ -2000,12 +2000,12 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_193
-  object_version: '3.1.1'
+  object_version: '3.2.1'
   component: trace/reporter
   interface: REST API reporter-trace - viewer-trace, mcp-trace
   object_text: 'chain: answer from the longest chain of the process reference model in use - ASPICE
     with 27 steps of the V and 29 with the two of risk where none is chosen'
-  source_ids: [SYS_49@2.1.1]
+  source_ids: [SYS_49@3.1.1]
   priority: 'medium'
   safety: ''
   status: approved

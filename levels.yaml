@@ -55,9 +55,9 @@ levels:
   reference: ISO12207, clause 6.4.5 - design definition
 - key: sc1
   part: [product]
-  name: source code, function coverage
+  name: source code
   abbreviation: SC
-  description: the source code, measured by the share of its functions the tests call
+  description: the source code, with the coverage the tests reach on it, e.g. function and statement coverage
   reference: ISO29119-4, clause 5.3 - structure-based test design
 - key: document
   part: [product]
