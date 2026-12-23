@@ -49,7 +49,7 @@ documents:
   type: document
   object_version: '10.1.1'
   object_hash: 'd6c29bf'
-  status: review
+  status: approved
   verification_method: [review]
 - name: sbom/sbom.md
   type: document
