@@ -285,6 +285,78 @@ The first answers the revision, the time of the build, the source of the data an
 objects of each kind; the second the number in the bundle, `v551.` for a viewer built at the 551st
 commit.
 
+## The tests against each store
+
+The tests of trace run against the store they are written for: memory, sqlite or gel. The CI runs
+the tests against memory and sqlite on every push, with the tag `unit` of build.yml. No run sets the
+tag `roundtrip`, so the tests against gel run by hand only.
+
+### storage=mem
+
+The tests that generate their data, e.g. `tiny` or `small`, and read it in memory: in generator,
+storage, reporter/model, reporter/routers and reporter/cmd/reporter-trace. From trace:
+
+    go test -race -tags unit ./...
+
+### storage=sqlite
+
+The tests that write a sqlite file of their own into the temporary folder of the test and read it
+back: in storage, storage/sqlstore, storage/rest, extractor/cmd/extractyaml and reporter/routers.
+The call of storage=mem runs them too; nothing has to exist beforehand.
+
+### storage=gel
+
+Behind the tags `integration` and `roundtrip`, in storage, extractor/cmd/extractyaml and
+reporter/routers. They need the gel instance, the docker container `gel`, with a branch of their
+own. Without `-gel-options` and `-gel-branch` they skip themselves. From trace, e.g. with the
+branch `test`:
+
+1. The branch is created empty, and the schema of `storage/default.gel` is applied to it:
+
+        docker exec gel mkdir -p /tmp/test/dbschema
+        docker cp storage/default.gel gel:/tmp/test/dbschema/default.gel
+        docker exec gel sh -c 'printf "[instance]\nserver-version = \"7\"\n" > /tmp/test/gel.toml'
+        docker exec -w /tmp/test gel gel --tls-security insecure -H localhost -P 5656 --user admin \
+            branch create --empty test
+        docker exec -w /tmp/test gel gel --tls-security insecure -H localhost -P 5656 --user admin \
+            -b test migration create --non-interactive
+        docker exec -w /tmp/test gel gel --tls-security insecure -H localhost -P 5656 --user admin \
+            -b test migrate
+
+2. The options file names the instance as the host reaches it, without a password, e.g.
+   `<dir>/gel-test.json`:
+
+        {"host":"localhost","port":5657,"user":"admin","branch":"test"}
+
+3. The tests run one package after another, with `-p 1`. Each package empties the branch and
+   writes it, and `go test` runs packages at the same time: without `-p 1` two of them write the
+   one branch at once and fail, e.g. with `gel.NoDataError: zero results` or `503 the storage
+   cannot be written`. A branch of its own for each package, one call each, works as well.
+
+        go test -p 1 -count=1 -tags integration,roundtrip \
+            ./storage ./extractor/cmd/extractyaml ./reporter/routers \
+            -skip 'Test_ReadHierarchy_|Test_ReadRoots_|Test_BranchRoots_|Test_ReadScopeLibrary_|Test_TestresultsCarry' \
+            -args -gel-options <dir>/gel-test.json -gel-branch test
+
+4. Every test empties what it writes first, except five of storage that only read: on an empty
+   branch they fail, e.g. with `the branch holds no hierarchy`, which is why step 3 skips them.
+   Four of them pass on the data `Test_RoundTrip` leaves on the branch:
+
+        go test -count=1 -tags integration,roundtrip ./storage -run 'Test_RoundTrip$' \
+            -args -gel-options <dir>/gel-test.json -gel-branch test
+        go test -count=1 -tags integration,roundtrip ./storage \
+            -run 'Test_ReadHierarchy_|Test_ReadRoots_|Test_BranchRoots_|Test_ReadScopeLibrary_' \
+            -args -gel-options <dir>/gel-test.json -gel-branch test
+
+   The fifth, `Test_TestresultsCarryTheirTestproceduresFields`, asks for the testresults reached
+   through a test procedure; the data of `Test_RoundTrip` holds none, so it fails there as well.
+
+5. The branch is dropped:
+
+        docker exec gel gel --tls-security insecure -H localhost -P 5656 --user admin \
+            branch drop test --non-interactive
+        docker exec gel rm -rf /tmp/test
+
 ## Change history
 
 | Version | Date | Change | Reason | By |
@@ -298,3 +370,4 @@ commit.
 | 7.1.1 | 2026-12-18 | The demo on render: the image of trace, the four steps of a deploy with their commands | #226 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 8.1.1 | 2026-12-18 | The source systems: reporter-connector and viewer-connector as the stack connector | connector#92 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 9.1.1 | 2026-12-20 | After a baseline: its import by hand, as long as the store is local | #262 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 10.1.1 | 2026-12-23 | The tests against each store: memory, sqlite, gel, and gel one package after another | #295, #297 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
