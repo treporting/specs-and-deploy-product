@@ -611,14 +611,14 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_334
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/extractor
   interface: information storage-trace - extractor-trace
   object_text: 'object code: hand the object code the object code report of a baseline gives - per
     function of a build output one piece of code at the level of object code, with the key of its
     function of the source code and the hash of its code there -, built from that function of the
-    source code; and hand the coverage by the tests the report gives at the level it was measured
-    at'
+    source code; and hand the coverage by the tests the object code report and the coverage report
+    of the baseline give, each at the level it was measured at'
   source_ids: [SYS_77@1.2.1]
   priority: 'medium'
   safety: ''
