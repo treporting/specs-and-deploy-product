@@ -47,8 +47,8 @@ documents:
   verification_method: [review]
 - name: deploy/devops.md
   type: document
-  object_version: '10.1.1'
-  object_hash: 'd6c29bf'
+  object_version: '11.1.1'
+  object_hash: '66ffb80'
   status: approved
   verification_method: [review]
 - name: sbom/sbom.md
