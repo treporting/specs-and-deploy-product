@@ -340,16 +340,13 @@ branch `test`:
 
 4. Every test empties what it writes first, except five of storage that only read: on an empty
    branch they fail, e.g. with `the branch holds no hierarchy`, which is why step 3 skips them.
-   Four of them pass on the data `Test_RoundTrip` leaves on the branch:
+   They pass on the data `Test_RoundTrip` leaves on the branch:
 
         go test -count=1 -tags integration,roundtrip ./storage -run 'Test_RoundTrip$' \
             -args -gel-options <dir>/gel-test.json -gel-branch test
         go test -count=1 -tags integration,roundtrip ./storage \
-            -run 'Test_ReadHierarchy_|Test_ReadRoots_|Test_BranchRoots_|Test_ReadScopeLibrary_' \
+            -run 'Test_ReadHierarchy_|Test_ReadRoots_|Test_BranchRoots_|Test_ReadScopeLibrary_|Test_TestresultsCarry' \
             -args -gel-options <dir>/gel-test.json -gel-branch test
-
-   The fifth, `Test_TestresultsCarryTheirTestproceduresFields`, asks for the testresults reached
-   through a test procedure; the data of `Test_RoundTrip` holds none, so it fails there as well.
 
 5. The branch is dropped:
 
@@ -371,3 +368,4 @@ branch `test`:
 | 8.1.1 | 2026-12-18 | The source systems: reporter-connector and viewer-connector as the stack connector | connector#92 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 9.1.1 | 2026-12-20 | After a baseline: its import by hand, as long as the store is local | #262 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 10.1.1 | 2026-12-23 | The tests against each store: memory, sqlite, gel, and gel one package after another | #295, #297 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 11.1.1 | 2026-12-23 | The tests against each store: all five tests that only read pass on the data of Test_RoundTrip | trace#407 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
