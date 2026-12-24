@@ -286,8 +286,8 @@ The storage takes the information of every system the same way, into the model o
 and stores every value as it is handed, derives none (ARC_3). It builds from the same information
 the same data set on every import (ARC_74). After the import it counts what it stored, apart from
 the counts handed in (ARC_75); until the import is done the data set is marked as being filled
-(ARC_76). A data set of size large is imported, with the checks of Integrity, within the time given
-(ARC_77). What extractor-trace hands over it stands in its requirements with `interface: information` and
+(ARC_76). A data set of each size is imported, with the checks of Integrity, within the time given for
+its size (ARC_77). What extractor-trace hands over it stands in its requirements with `interface: information` and
 `interface: import`; what converter-trace hands extractor-trace, in its requirements with
 `interface: files`.
 
@@ -647,3 +647,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 77.1.1 | 2026-12-21 | Table routes: GET /maturity/components takes kind, not level, as rest-api-trace.json says | #47 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 78.1.1 | 2026-12-22 | sc1 a level of the source code, not a code coverage level | #288 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 79.1.1 | 2026-12-22 | ARC_16: object code at the level of object code, built from its function of the source code | trace#388 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 80.1.1 | 2026-12-24 | ARC_77: a data set of each size, within the time given for its size | #300 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
