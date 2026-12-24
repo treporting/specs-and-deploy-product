@@ -28,26 +28,26 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_25
-  object_version: '4.1.1'
+  object_version: '4.2.1'
   component: trace/storage
   interface: StorageSource storage-trace - reporter-trace
   object_text: 'mode file: read a data file, e.g. yaml or json, into the memory of the reporter
     when it starts, and answer from there, where no database server can be reached'
-  source_ids: [SYS_21@1.2.1, SYS_55@1.2.1]
+  source_ids: [SYS_21@1.2.1, SYS_55@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_26
-  object_version: '3.1.1'
+  object_version: '3.2.1'
   component: trace/storage
   interface: StorageSource storage-trace - reporter-trace
   object_text: 'mode memory: answer from generated data in the memory of the reporter, for the demo
     and the tests'
-  source_ids: [SYS_20@1.1.1, SYS_55@1.1.1]
+  source_ids: [SYS_20@1.1.1, SYS_55@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_27
   object_version: '3.1.1'
@@ -135,15 +135,15 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_34
-  object_version: '3.1.1'
+  object_version: '3.2.1'
   component: trace/reporter
   interface: REST API reporter-trace - viewer-trace, mcp-trace
   object_text: 'above: send the levels above each row, up to the roots, only where the request asks
     for them'
-  source_ids: [SYS_1@1.1.1, SYS_52@1.1.1]
+  source_ids: [SYS_1@1.1.1, SYS_52@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_35
   object_version: '4.1.1'
@@ -667,15 +667,15 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_77
-  object_version: '4.1.1'
+  object_version: '5.1.1'
   component: trace/storage
   interface: import storage-trace - extractor-trace
-  object_text: 'time: import a data set of size large, with the checks of Integrity, within the time
-    given'
-  source_ids: [SYS_53@1.1.1]
+  object_text: 'time: import a data set of each size, e.g. small, medium, large, with the checks of
+    Integrity, within the time given for its size'
+  source_ids: [SYS_53@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_321
   object_version: '2.1.1'
@@ -747,14 +747,14 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_84
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: connector/system
-  object_text: 'size large: list and fetch a data set of size large within its share of the time
-    given'
-  source_ids: [SYS_53@1.1.1]
+  object_text: 'size: list and fetch a data set of each size, e.g. small, medium, large, within its
+    share of the time given for its size'
+  source_ids: [SYS_53@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_85
   object_version: '4.1.1'
@@ -889,13 +889,14 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_91
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/extractor
-  object_text: 'size large: read a data set of size large within its share of the time given'
-  source_ids: [SYS_53@1.1.1]
+  object_text: 'size: read a data set of each size, e.g. small, medium, large, within its share of the
+    time given for its size'
+  source_ids: [SYS_53@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_92
   object_version: '4.1.1'
@@ -1098,13 +1099,14 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_111
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/converter
-  object_text: 'size large: map a data set of size large within its share of the time given'
-  source_ids: [SYS_53@1.1.1]
+  object_text: 'size: map a data set of each size, e.g. small, medium, large, within its share of the
+    time given for its size'
+  source_ids: [SYS_53@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_336
   object_version: '1.1.1'
@@ -1487,25 +1489,25 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_144
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/storage
   interface: StorageSource storage-trace - reporter-trace
-  object_text: 'size large: hold a data set of size large and answer from it'
-  source_ids: [SYS_51@1.1.1]
+  object_text: 'size: hold a data set of each size, e.g. small, medium, large, and answer from it'
+  source_ids: [SYS_51@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_145
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/storage
   interface: StorageSource storage-trace - reporter-trace
-  object_text: 'time: hand the data of a view of a data set of size large within its share of the
-    time given'
-  source_ids: [SYS_52@1.1.1]
+  object_text: 'time: hand the data of a view of a data set of each size, e.g. small, medium, large,
+    within its share of the time given for its size'
+  source_ids: [SYS_52@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_146
   object_version: '1.1.1'
@@ -2022,14 +2024,14 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_195
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace/reporter
   interface: REST API reporter-trace - viewer-trace, mcp-trace
-  object_text: 'size large: answer from a data set of size large'
-  source_ids: [SYS_51@1.1.1]
+  object_text: 'size: answer from a data set of each size, e.g. small, medium, large'
+  source_ids: [SYS_51@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_196
   object_version: '1.1.1'
@@ -2041,14 +2043,14 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_197
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/reporter
-  object_text: 'resources: run within the memory and the processor time given, where it answers from
-    a data file or from data in memory'
-  source_ids: [SYS_55@1.1.1]
+  object_text: 'resources: run within the memory and the processor time given for the size of its data
+    set, where it answers from a data file or from data in memory'
+  source_ids: [SYS_55@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_198
   object_version: '2.1.1'
@@ -2628,13 +2630,14 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_254
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/viewer
-  object_text: 'time: show a view of a data set of size large within its share of the time given'
-  source_ids: [SYS_52@1.1.1]
+  object_text: 'time: show a view of a data set of each size, e.g. small, medium, large, within its
+    share of the time given for its size'
+  source_ids: [SYS_52@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_255
   object_version: '1.1.1'
@@ -3152,14 +3155,14 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_332
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: trace/generator
   object_text: 'sizes: generate a data set in the size named, the same size giving the same data, and
     hand the sizes along with it'
-  source_ids: [SYS_27@2.1.1, SYS_51@1.1.1]
+  source_ids: [SYS_27@2.1.1, SYS_51@2.1.1]
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method: [test]
 - object_key: ARC_333
   object_version: '1.1.1'
