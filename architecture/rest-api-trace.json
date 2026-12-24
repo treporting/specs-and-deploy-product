@@ -3866,8 +3866,12 @@
         "additionalProperties": {
           "type": "string"
         },
-        "description": "one row of the trace table, flat: id, mode and object_title, and per column of the head its cell, keyed by the key of the column; an empty cell is left out",
+        "description": "one row of the trace table, flat: id, mode, object_title and coverage, and per column of the head its cell, keyed by the key of the column; an empty cell is left out",
         "properties": {
+          "coverage": {
+            "description": "the coverage of the function of the row, as the extractor wrote it; left out where the row is no code or none is measured on it",
+            "type": "string"
+          },
           "id": {
             "type": "integer"
           },

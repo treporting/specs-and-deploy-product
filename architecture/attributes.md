@@ -453,7 +453,7 @@ as a test does.
 | object_key | yes | - | in a cell of the trace |
 | level | yes | level | the column of the trace |
 | component | yes | component | - |
-| coverage | yes | - | - |
+| coverage | yes | - | in the row of the trace from the code |
 | function, feature, priority, safety, platform_launch | yes | - | - |
 | mfunction, mfeature, mpriority, msafety | yes | function, feature, priority, safety | - |
 | mplatform_launch | yes | platform, launch | - |
@@ -773,3 +773,4 @@ of its answer; the keys of its columns are the `header` of the trace table.
 | 23.1.1 | 2026-12-21 | The references to the prototype removed: the introduction, the rows and the column Prototype, the section Deviations from the prototype | #276 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 24.1.1 | 2026-12-21 | Stored, in and out: per type what is stored and what goes in and out over ARC_11; the parameters of ARC_11; object_title, object_hid, object_heading, test_ids, design_technique; priorities, safeties of a Project, platforms, safeties, streams of a Baseline; ipriority beside priority; the intermediate form not of the status only; GITHUB and DOORS as examples of where the source system records them; approved_at, approved_by on every type but Head; Open: kind, process | #47 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 25.1.1 | 2026-12-22 | Code: one level for source code and one for object code; coverage holds both kinds in one text, at the level it was measured at; object code linked to its source code by builtFrom | #288 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 26.1.1 | 2026-12-24 | Code: coverage goes out in the row of the trace from the code | trace#416 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

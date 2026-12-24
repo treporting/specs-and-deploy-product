@@ -34,8 +34,8 @@ documents:
 - name: architecture/attributes.md
   type: explanation
   level: r3
-  object_version: '25.1.1'
-  object_hash: '99dfc23'
+  object_version: '26.1.1'
+  object_hash: '96babc2'
   status: approved
   verification_method: [review]
 - name: safety/hazard-and-risk-analysis.md
