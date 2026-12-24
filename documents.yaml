@@ -22,7 +22,7 @@ documents:
   level: r2
   object_version: '16.1.1'
   object_hash: 'b5bb645'
-  status: draft
+  status: review
   verification_method: [review]
 - name: architecture/system-architecture.md
   type: explanation
