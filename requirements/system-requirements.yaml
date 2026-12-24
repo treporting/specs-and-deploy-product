@@ -545,9 +545,9 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_51
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   feature: Performance
-  object_text: answer from a data set of size large
+  object_text: answer from a data set of each size, e.g. small, medium, large
   measured: open
   target: open
   rationale: derived from the view of the system - the data of a project grows with its sources and
@@ -558,9 +558,10 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_52
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   feature: Performance
-  object_text: show a view of a data set of size large within the time given
+  object_text: show a view of a data set of each size, e.g. small, medium, large, within the time given
+    for its size
   measured: open
   target: open
   rationale: derived from the view of the system - every view keeps its user waiting until it is
@@ -571,9 +572,10 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_53
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   feature: Performance
-  object_text: import a data set of size large, with the checks of Integrity, within the time given
+  object_text: import a data set of each size, e.g. small, medium, large, with the checks of Integrity,
+    within the time given for its size
   measured: open
   target: open
   rationale: derived from the view of the system - the data of a project grows with its sources and
@@ -597,10 +599,10 @@ requirements:
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
 - object_key: SYS_55
-  object_version: '1.2.2'
+  object_version: '2.1.1'
   feature: Performance
-  object_text: run within the memory and the processor time given, where it answers from a data file
-    or from data in memory
+  object_text: run within the memory and the processor time given for the size of its data set, e.g.
+    small, medium, large, where it answers from a data file or from data in memory
   measured: open
   target: open
   source_ids: [UN_QUALITIES_15@1.1.2]

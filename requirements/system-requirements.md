@@ -109,13 +109,14 @@ The non-functional requirements. Their figures are measured first on the prototy
 data, then set as targets; until then they read *open*. A requirement of another feature that
 depends on a figure refers to the requirement here.
 
-The sizes of a data set:
+The sizes of a data set - small and medium as the generator's presets of the same name give them, large
+as the target, about twice medium:
 
 | Size | Requirements | Links | Test results | Baselines |
 |---|---|---|---|---|
-| small | open | open | open | open |
-| medium | open | open | open | open |
-| large | open | open | open | open |
+| small | 23,212 | 312,203 | 85,051 | 25 |
+| medium | 195,841 | 2,829,594 | 756,835 | 130 |
+| large | 400,000 | 5,700,000 | 1,500,000 | 260 |
 
 ## Licensing
 
@@ -155,3 +156,4 @@ against criteria; the verification method says how its realization is shown to m
 | 13.1.1 | 2026-12-07 | Features: Verification, the design technique of a test case | #158 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 14.1.1 | 2026-12-13 | Maturity: the chain of ASPICE has 27 steps of the V, 29 with risk | #194 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 15.1.1 | 2026-12-22 | Maturity: one step for source code and one for object code, not one per kind of coverage | #288 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 16.1.1 | 2026-12-24 | Performance: the figures of the sizes small, medium and large | #300 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
