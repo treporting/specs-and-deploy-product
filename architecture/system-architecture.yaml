@@ -3536,3 +3536,37 @@ decisions:
   object_version: '1.1.1'
   object_text: Sources of the configuration
   status: approved
+- object_key: ARC_349
+  object_version: '1.1.1'
+  component: trace/storage
+  interface: StorageSource storage-trace - reporter-trace
+  object_text: 'coverage: hand with the trace of each function its coverage, and count per release
+    and library the functions whose coverage is measured, those the tests call, and the statements
+    and those they run - source code and object code apart'
+  source_ids: [SYS_113@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+- object_key: ARC_350
+  object_version: '1.1.1'
+  component: trace/reporter
+  interface: REST API reporter-trace - viewer-trace, mcp-trace
+  object_text: 'coverage: answer with the trace of each function its coverage, and per release and
+    library the counts of the coverage of the code - source code and object code apart'
+  source_ids: [SYS_113@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
+- object_key: ARC_351
+  object_version: '1.1.1'
+  component: trace/viewer
+  object_text: 'coverage: show the coverage of each function in the table of the code, and per
+    release and library the share of functions the tests call and of statements they run - source
+    code and object code apart'
+  source_ids: [SYS_113@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
