@@ -453,7 +453,8 @@ as a test does.
 | object_key | yes | - | in a cell of the trace |
 | level | yes | level | the column of the trace |
 | component | yes | component | - |
-| coverage | yes | - | in the row of the trace from the code; counted per library in the states of the code |
+| coverage | yes | - | in the row of the trace from the code |
+| called, statements, run | yes | - | counted per library in the states of the code |
 | function, feature, priority, safety, platform_launch | yes | - | - |
 | mfunction, mfeature, mpriority, msafety | yes | function, feature, priority, safety | - |
 | mplatform_launch | yes | platform, launch | - |
@@ -498,6 +499,13 @@ as a test does.
 |---|---|
 | Meaning | how far the tests cover this piece of code: whether they call it, and the statements they run of all, in one text, e.g. `called; 12/15`. What a requirement reaches, its `coverage`, is read off the code that implements it |
 | Comes from | the coverage report the customer delivers for a test run. How it was measured depends on the customer's tools, e.g. counters written into the source code. The level it was measured at holds it: source code coverage in `sc1`, object code coverage in `oc1` |
+
+### called, statements, run
+
+| | |
+|---|---|
+| Meaning | the coverage as numbers, so that it can be counted per library: `called` whether the tests call the function, `statements` how many statements it has, `run` how many of them the tests run. Empty where none is measured; `coverage` says the same as text, the way it is shown |
+| Comes from | the same coverage report as `coverage`, beside it |
 
 ### mfeature, mfunction, msafety, mpriority, mplatform_launch
 
@@ -775,3 +783,4 @@ of its answer; the keys of its columns are the `header` of the trace table.
 | 25.1.1 | 2026-12-22 | Code: one level for source code and one for object code; coverage holds both kinds in one text, at the level it was measured at; object code linked to its source code by builtFrom | #288 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 26.1.1 | 2026-12-24 | Code: coverage goes out in the row of the trace from the code | trace#416 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 27.1.1 | 2026-12-24 | Code: coverage counted per library in the states of the code | trace#424 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 28.1.1 | 2026-12-24 | Code: called, statements and run, the coverage as numbers, counted per library in the states of the code; coverage stays the text in the row | trace#424 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
