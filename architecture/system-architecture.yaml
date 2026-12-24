@@ -3206,12 +3206,13 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_349
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/storage
   interface: StorageSource storage-trace - reporter-trace
-  object_text: 'coverage: hand with the trace of each function its coverage, and count per release
-    and library the functions whose coverage is measured, those the tests call, and the statements
-    and those they run - source code and object code apart'
+  object_text: 'coverage: keep with each function its coverage, as text and as numbers - whether the
+    tests call it, its statements and those they run -; hand it with the trace of each function, and
+    count per release and library the functions whose coverage is measured, those the tests call, and
+    the statements and those they run - source code and object code apart'
   source_ids: [SYS_113@1.1.1]
   priority: 'medium'
   safety: ''
@@ -3234,6 +3235,18 @@ requirements:
   object_text: 'coverage: show the coverage of each function in the table of the code, and per
     release and library the share of functions the tests call and of statements they run - source
     code and object code apart'
+  source_ids: [SYS_113@1.1.1]
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method: [test]
+- object_key: ARC_352
+  object_version: '1.1.1'
+  component: trace/extractor
+  interface: information storage-trace - extractor-trace
+  object_text: 'coverage: hand with each function the coverage the reports of a baseline give, as text
+    and as numbers - whether the tests call it, its statements and those they run -, at the level it
+    was measured at'
   source_ids: [SYS_113@1.1.1]
   priority: 'medium'
   safety: ''
