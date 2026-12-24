@@ -457,6 +457,6 @@ requirements:
     baseline to the next (for instance, function and statement coverage).
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
   platform_launch: treporting = 2_selfhosted, 1_demo
