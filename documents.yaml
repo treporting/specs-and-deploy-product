@@ -36,7 +36,7 @@ documents:
   level: r3
   object_version: '29.1.1'
   object_hash: 'd179158'
-  status: review
+  status: approved
   verification_method: [review]
 - name: safety/hazard-and-risk-analysis.md
   type: explanation
