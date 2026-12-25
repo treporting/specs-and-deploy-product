@@ -149,8 +149,8 @@ The viewer and the MCP server ask the reporter over a REST API. The technical fo
 this section says what goes across it. Every request names its scope (ARC_29) and may name the
 process reference model (ARC_30); PUT /configuration with release `*` answers with the newest
 release, and library `*` names the newest library each lproject delivered in it (ARC_56). The routes on the trace and the states narrow the rows (ARC_31),
-by level (ARC_32) and, on the code, by component and unit (ARC_33). Every answer comes as JSON or
-CSV (ARC_36); a request that cannot be answered is refused with the reason (ARC_37).
+by level (ARC_32) and, on the code, by component and unit (ARC_33). Every answer comes as JSON
+(ARC_36); a request that cannot be answered is refused with the reason (ARC_37).
 
 **Table routes** - the routes of the reporter, what each answers, and what a request carries
 beyond the scope
@@ -648,3 +648,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 78.1.1 | 2026-12-22 | sc1 a level of the source code, not a code coverage level | #288 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 79.1.1 | 2026-12-22 | ARC_16: object code at the level of object code, built from its function of the source code | trace#388 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 80.1.1 | 2026-12-24 | ARC_77: a data set of each size, within the time given for its size | #300 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 81.1.1 | 2026-12-25 | ARC_11: every answer comes as JSON, no longer as CSV (ARC_36) | trace#480 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
