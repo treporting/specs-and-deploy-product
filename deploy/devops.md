@@ -279,7 +279,7 @@ The foot of the viewer, bottom left, reads `v<count>.<revision>`: the number of 
 was built from, and the revision reporter-trace answers. Both can be read without a browser:
 
     curl -s http://localhost:8087/api/v1/version
-    curl -s http://localhost:8087/maturity.js --compressed | grep -oE '.{6}v[0-9]+.{6}'
+    curl -s http://localhost:8087/trace.js --compressed | grep -oE '.{6}v[0-9]+.{6}'
 
 The first answers the revision, the time of the build, the source of the data and the number of
 objects of each kind; the second the number in the bundle, `v551.` for a viewer built at the 551st
@@ -369,3 +369,4 @@ branch `test`:
 | 9.1.1 | 2026-12-20 | After a baseline: its import by hand, as long as the store is local | #262 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 10.1.1 | 2026-12-23 | The tests against each store: memory, sqlite, gel, and gel one package after another | #295, #297 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 11.1.1 | 2026-12-23 | The tests against each store: all five tests that only read pass on the data of Test_RoundTrip | trace#407 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 12.1.1 | 2026-12-25 | Which build is running: the bundle of the viewer is trace.js | #314 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
