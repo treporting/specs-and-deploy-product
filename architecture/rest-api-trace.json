@@ -3885,7 +3885,7 @@
         "additionalProperties": {
           "type": "string"
         },
-        "description": "one row of the trace table, flat: id, mode, object_title and coverage, and per column of the head its cell, keyed by the key of the column; an empty cell is left out",
+        "description": "one row of the trace table, flat: id, object_key and object_title, feature, row and coverage, and per column of the head its cell, keyed by the key of the column; an empty cell is left out",
         "properties": {
           "coverage": {
             "description": "the coverage of the function of the row, as the extractor wrote it; left out where the row is no code or none is measured on it",
@@ -3894,12 +3894,21 @@
           "id": {
             "type": "integer"
           },
-          "mode": {
+          "feature": {
+            "description": "the name of the feature of a row of a feature, the features table only",
+            "type": "string"
+          },
+          "object_key": {
+            "description": "the object_key of the object of the row, as the extractor wrote it; left out where the row is no object, such as a feature, the summary or a row below an object",
             "type": "string"
           },
           "object_title": {
             "description": "the object_title of the object of the row, as the extractor wrote it; left out where the row is no object, such as a feature",
             "type": "string"
+          },
+          "row": {
+            "description": "the summary only: the number of rows of the table",
+            "type": "integer"
           }
         },
         "type": "object"
