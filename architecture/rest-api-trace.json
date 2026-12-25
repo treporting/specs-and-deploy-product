@@ -87,7 +87,7 @@
         "operationId": "getArtifacts",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -141,12 +141,6 @@
                   },
                   "type": "array"
                 }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
-                }
               }
             },
             "description": "one entry per artifact"
@@ -193,7 +187,7 @@
         "operationId": "getBaselines",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -239,12 +233,6 @@
                   },
                   "type": "array"
                 }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
-                }
               }
             },
             "description": "one entry per baseline"
@@ -284,7 +272,7 @@
         "operationId": "getComponents",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -339,12 +327,6 @@
                   },
                   "type": "array"
                 }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
-                }
               }
             },
             "description": "the components of the detailed design, sorted by name, each with its units"
@@ -391,7 +373,7 @@
         "operationId": "getFeatures",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -470,12 +452,6 @@
                     "type": "string"
                   },
                   "type": "array"
-                }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
                 }
               }
             },
@@ -523,7 +499,7 @@
         "operationId": "getFunctions",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -603,12 +579,6 @@
                   },
                   "type": "array"
                 }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
-                }
               }
             },
             "description": "the function names, sorted"
@@ -655,7 +625,7 @@
         "operationId": "getPriorities",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -735,12 +705,6 @@
                   },
                   "type": "array"
                 }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
-                }
               }
             },
             "description": "the priorities the objects carry, in the order of the project, lowest first"
@@ -787,7 +751,7 @@
         "operationId": "getProjects",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -814,12 +778,6 @@
                     "$ref": "#/components/schemas/ProjectState"
                   },
                   "type": "array"
-                }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
                 }
               }
             },
@@ -860,7 +818,7 @@
         "operationId": "getSafety",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -924,12 +882,6 @@
                   },
                   "type": "array"
                 }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
-                }
               }
             },
             "description": "the safety classes the hazards carry, in the order they first appear, EMPTY first where a root carries none"
@@ -976,7 +928,7 @@
         "operationId": "getSystems",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -1011,12 +963,6 @@
                     "$ref": "#/components/schemas/SystemState"
                   },
                   "type": "array"
-                }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
                 }
               }
             },
@@ -1519,7 +1465,7 @@
         "operationId": "getCompliance",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -1590,12 +1536,6 @@
                     "$ref": "#/components/schemas/ComplianceRow"
                   },
                   "type": "array"
-                }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
                 }
               }
             },
@@ -1752,7 +1692,7 @@
         "operationId": "getComponentStates",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -1833,12 +1773,6 @@
                   },
                   "type": "array"
                 }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
-                }
               }
             },
             "description": "one entry per component"
@@ -1878,7 +1812,7 @@
         "operationId": "getMaturity",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -2015,12 +1949,6 @@
                 "schema": {
                   "$ref": "#/components/schemas/TraceTable"
                 }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
-                }
               }
             },
             "description": "the trace table, rows and summary"
@@ -2067,7 +1995,7 @@
         "operationId": "getRequirements",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -2242,12 +2170,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TraceTable"
-                }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
                 }
               }
             },
@@ -2479,7 +2401,7 @@
         "operationId": "getRequirementsForFeature",
         "parameters": [
           {
-            "description": "format = json|csv",
+            "description": "format = json",
             "in": "query",
             "name": "format",
             "required": true,
@@ -2598,12 +2520,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Requirement"
-                }
-              },
-              "text/csv": {
-                "schema": {
-                  "description": "format=csv: the columns of the table, in their order",
-                  "type": "string"
                 }
               }
             },

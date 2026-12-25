@@ -63,7 +63,7 @@ the answer, not the objects it holds.
 
 | Parameter | Values | Sets |
 |---|---|---|
-| format | `json`, `csv` | the form of the answer (ARC_36) |
+| format | `json` | the form of the answer (ARC_36) |
 | above | `true`, `false` | whether the levels above each row come along, up to the roots: the same rows, more columns (ARC_34) |
 | keys | `true`, `false` | whether a cell holds the keys of its objects with their states, or their count per state: the same objects (ARC_35) |
 
@@ -786,3 +786,4 @@ of its answer; the keys of its columns are the `header` of the trace table.
 | 27.1.1 | 2026-12-24 | Code: coverage counted per library in the states of the code | trace#424 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 28.1.1 | 2026-12-24 | Code: called, statements and run, the coverage as numbers, counted per library in the states of the code; coverage stays the text in the row | trace#424 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 29.1.1 | 2026-12-25 | The row of the trace: `object_key`, `feature` and `row` in place of `mode`; object_key goes out as the key of a row | trace#387 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 30.1.1 | 2026-12-25 | The parameter format: `json` only, `csv` gone | trace#480 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

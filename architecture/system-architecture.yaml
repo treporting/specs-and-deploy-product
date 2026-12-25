@@ -157,10 +157,10 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_36
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/reporter
   interface: REST API reporter-trace - viewer-trace, mcp-trace
-  object_text: 'format: answer as JSON or as CSV, as the request asks'
+  object_text: 'format: answer as JSON'
   source_ids: [SYS_31@1.1.1]
   priority: 'medium'
   safety: ''
