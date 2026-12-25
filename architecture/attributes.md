@@ -70,11 +70,12 @@ the answer, not the objects it holds.
 Two input parameters name data the model has no attribute for, `kind` and `process` (see Open).
 
 What the reporter computes goes out with no attribute of its own: the trace table - per row its
-`id`, `mode` and `object_title`, per column of the head a cell, the keys of its objects with their
-`mstatus` or their count per state -, the states per library, the maturity per feature and per
-component, the compliance of a clause, the counts of objects (`total`, `artifacts`, `baselines`,
-`levels`); and the state of the reporter itself, GET /version: `service`, `revision`, `built`,
-`data`, `counts`.
+`id`, the `object_key` and `object_title` of its object, or in a row of a feature `feature`, the
+`mfeature` it stands for, and in the summary `row`, the number of rows; per column of the head a
+cell, the keys of its objects with their `mstatus` or their count per state -, the states per
+library, the maturity per feature and per component, the compliance of a clause, the counts of
+objects (`total`, `artifacts`, `baselines`, `levels`); and the state of the reporter itself, GET
+/version: `service`, `revision`, `built`, `data`, `counts`.
 
 ## All types
 
@@ -163,7 +164,7 @@ with its `mstatus` in a cell.
 | system, revision, module_prefix, version | yes | - | yes |
 | module_id | yes | - | `module` |
 | object_id | yes | - | `object` |
-| object_key | yes | - | yes; in a cell of the trace |
+| object_key | yes | - | yes; in a cell and as the key of a row of the trace |
 | object_text, object_hid, object_heading | yes | - | yes |
 | object_title | yes | - | the title of a row of the trace |
 | level | yes | level | yes |
@@ -282,7 +283,7 @@ column of its level.
 | project | yes | rproject, lproject | - |
 | release, library | yes | release, library | - |
 | system, module_id, revision, module_prefix, object_id, version, object_text, category, digest, design_technique | yes | - | - |
-| object_key | yes | - | in a cell of the trace |
+| object_key | yes | - | in a cell and as the key of a row of the trace |
 | object_title | yes | - | the title of a row of the trace |
 | level | yes | level, testcase_level | the column of the trace |
 | stream | yes | stream | - |
@@ -388,7 +389,7 @@ table, as a test does.
 | project | yes | rproject, lproject | - |
 | release, library | yes | release, library | - |
 | system, module_id, revision, module_prefix, object_id, version, object_text, category | yes | - | - |
-| object_key | yes | - | in a cell of the trace |
+| object_key | yes | - | in a cell and as the key of a row of the trace |
 | object_title | yes | - | the title of a row of the trace |
 | level | yes | level | the column of the trace |
 | stream | yes | stream | - |
@@ -450,7 +451,7 @@ as a test does.
 | project | yes | rproject, lproject | - |
 | release, library | yes | release, library | - |
 | system, module_id, revision, module_prefix, object_id, version, object_text, category, digest | yes | - | - |
-| object_key | yes | - | in a cell of the trace |
+| object_key | yes | - | in a cell and as the key of a row of the trace |
 | level | yes | level | the column of the trace |
 | component | yes | component | - |
 | coverage | yes | - | in the row of the trace from the code |
@@ -541,7 +542,7 @@ in the trace table, as a test does.
 | project | yes | rproject, lproject | - |
 | release, library | yes | release, library | - |
 | system, module_id, revision, module_prefix, object_id, version, object_text, category | yes | - | - |
-| object_key | yes | - | in a cell of the trace |
+| object_key | yes | - | in a cell and as the key of a row of the trace |
 | level | yes | level | the column of the trace |
 | function, feature, priority, safety, platform_launch | yes | - | - |
 | mfunction, mfeature, mpriority, msafety | yes | function, feature, priority, safety | - |
@@ -784,3 +785,4 @@ of its answer; the keys of its columns are the `header` of the trace table.
 | 26.1.1 | 2026-12-24 | Code: coverage goes out in the row of the trace from the code | trace#416 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 27.1.1 | 2026-12-24 | Code: coverage counted per library in the states of the code | trace#424 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 28.1.1 | 2026-12-24 | Code: called, statements and run, the coverage as numbers, counted per library in the states of the code; coverage stays the text in the row | trace#424 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 29.1.1 | 2026-12-25 | The row of the trace: `object_key`, `feature` and `row` in place of `mode`; object_key goes out as the key of a row | trace#387 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
