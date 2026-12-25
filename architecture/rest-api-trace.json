@@ -1150,7 +1150,7 @@
     "/import/links/{kind}": {
       "parameters": [
         {
-          "description": "the kind of link, the kind of each end; objectcode-sourcecode links object code to the source code it is built from (builtFrom, attributes.md)",
+          "description": "the kind of link, the kind of each end; objectcode-sourcecode links object code to the source code it is built from (builtFrom, attributes.md), normative-requirement a clause to a requirement that addresses it (addressedBy), component-requirement a component to a requirement allocated to it (assignedFrom)",
           "in": "path",
           "name": "kind",
           "required": true,
@@ -1161,6 +1161,7 @@
               "baseline-project",
               "baseline-baseline",
               "component-component",
+              "component-requirement",
               "artifact-baseline",
               "artifact-system",
               "requirement-requirement",
@@ -1170,7 +1171,8 @@
               "requirement-code",
               "objectcode-sourcecode",
               "hazard-hazard",
-              "hazard-requirement"
+              "hazard-requirement",
+              "normative-requirement"
             ],
             "type": "string"
           }
@@ -1258,6 +1260,7 @@
               "testprocedures",
               "testresults",
               "hazards",
+              "normatives",
               "code",
               "head"
             ],
