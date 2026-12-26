@@ -27,7 +27,7 @@ source. Each stack is named after its source, and its containers are `reporter-<
 |---|---|---|---|---|
 | data generated at startup, as many as `TRACE_FORMAT` names: `tiny`, `small`, `medium`, `large`, `big` | `-synthetic` | `docker-compose.yml`, `small` by default | `trace-mem-small` | `mem=small` |
 | the json file such data were written to | `-fd` | `docker-compose.file.yml`, `DATA_FILE` | `trace-mem-file` | `file=/data/data.json` |
-| a sqlite file, read per request | `-sqlite` | `docker-compose.sqlite.yml`, `SQLITE_FILE` | `trace-live-sqlite` | `sqlite:/data/store.db` |
+| a sqlite file, read per request | `-sqlite` | `docker-compose.sqlite.yml`, `SQLITE_FILE` | `trace-live-sqlite`, or `trace-mem-sqlite` with `TRACE_DATA=mem` | `sqlite:/data/store.db` |
 | a branch of a gel instance, read per request | `-fo`, `-branch` | `docker-compose.live.yml`, `GEL_OPTIONS` and `GEL_BRANCH` in `.env` | `trace-live-gel` | `gel:testdata` |
 
 A name of a container holds for the whole of docker, so two stacks running at once need names of
@@ -51,16 +51,56 @@ the viewer was built from, which its foot shows. Without them both answer `unkno
 `TRACE_API_PORT` and `TRACE_VIEWER_PORT` move the two ports.
 
 Another source runs as a second stack beside the first, under its own name and ports of its own,
-e.g. a sqlite file, with the same three variables:
+e.g. the sqlite file writesynthetic wrote the data of `large` into (see "Generated data in a
+store"), with the same three variables:
 
     REVISION=$(sh cmd/reporter-trace/revision.sh) \
     BUILT=$(date -u +%Y-%m-%dT%H:%MZ) \
     VIEWER_BUILD=$(git rev-list --count HEAD) \
-    SQLITE_FILE=/path/to/medium.db TRACE_API_PORT=8286 TRACE_VIEWER_PORT=8287 \
+    TRACE_DATA=mem SQLITE_FILE=<dir>/large.db TRACE_API_PORT=8186 TRACE_VIEWER_PORT=8187 \
     docker compose -f docker-compose.yml -f docker-compose.sqlite.yml up -d --build
 
-The overlay names the stack and its containers itself, `trace-live-sqlite` here. The ports go on
-the command line, because a list in an overlay is added to and not replaced.
+`http://localhost:8187/app-trace.html` shows it. The overlay names the stack and its containers
+after the data the file holds: `trace-mem-sqlite` with `TRACE_DATA=mem`, for generated data, and
+`trace-live-sqlite` without it, for the import of our own repositories below. The ports go on the
+command line, because a list in an overlay is added to and not replaced.
+
+## Generated data in a store
+
+The demo generates its data at every start. writesynthetic writes the same data once into a store,
+for a stack to read from there, e.g. `large` for a measurement of performance. It is built from
+the root of a checkout of trace and given the size and exactly one store:
+
+    go build -o <dir>/writesynthetic ./storage/cmd/writesynthetic
+    <dir>/writesynthetic -format large -sqlite <dir>/large.db
+    <dir>/writesynthetic -format large -fo <dir>/gel-large.json -branch large
+    <dir>/writesynthetic -format large -rest http://localhost:5005
+
+- `-sqlite` writes the file, which it creates where there is none.
+- `-fo` and `-branch` write a branch of gel, created empty and migrated first as in
+  "storage=gel" below. The options file names the instance without a password, e.g.
+  `{"host":"localhost","port":5657,"user":"admin","branch":"large"}`.
+- `-rest` hands the data to the import of a running reporter-trace that answers from a store it can
+  write, e.g. from a sqlite file of its own. The file has to exist, and the reporter listens on
+  localhost:5005 by default:
+
+        touch <dir>/large.db
+        go run ./reporter/cmd/reporter-trace -sqlite <dir>/large.db
+
+writesynthetic refuses a store that holds data already. Into a sqlite file, measured on 2026-12-25
+and 2026-12-26 with trace f1ca05e and 92cfbb9, on a machine with 64 GB of memory:
+
+| Size | Rows | Requirements | Tests | Time | Memory at most |
+|---|---|---|---|---|---|
+| `tiny` | 19295 | 1627 | 2880 | 1 s | 0.1 GB |
+| `small` | 684866 | 23212 | 113354 | 16 s | 1.7 GB |
+| `medium` | 6120834 | 195841 | 1028515 | 3 min | 14.4 GB |
+| `large` | 17062107 | 716232 | 2848230 | 22 min | 27.1 GB |
+
+Into a branch of gel, `large` took 6 h 42 min and 11.7 GB of memory. Over the REST API into a
+reporter-trace on a sqlite file, the perf test `Test_HandsEachSizeToARunningReporter` of
+writesynthetic, which reads everything back and compares it with the data in memory, took 4 min for
+`small`, 30 min for `medium` and 1 h 13 min for `large`.
 
 ## An import with extractor-trace
 
@@ -370,3 +410,4 @@ branch `test`:
 | 10.1.1 | 2026-12-23 | The tests against each store: memory, sqlite, gel, and gel one package after another | #295, #297 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 11.1.1 | 2026-12-23 | The tests against each store: all five tests that only read pass on the data of Test_RoundTrip | trace#407 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 12.1.1 | 2026-12-25 | Which build is running: the bundle of the viewer is trace.js | #314 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 13.1.1 | 2026-12-26 | Generated data in a store: writesynthetic, the time of each size; the stack trace-mem-sqlite | trace#451 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
