@@ -70,7 +70,7 @@ the answer, not the objects it holds.
 Two input parameters name data the model has no attribute for, `kind` and `process` (see Open).
 
 What the reporter computes goes out with no attribute of its own: the trace table - per row its
-`id`, the `object_key`, `object_title` and `lproject` of its object, or in a row of a feature `feature`, the
+`id`, the `object_key`, `object_title` and `lproject` of its object and, for object code, its `module_id` as `output`, or in a row of a feature `feature`, the
 `mfeature` it stands for, and in the summary `row`, the number of rows; per column of the head a
 cell, the keys of its objects with their `mstatus` or their count per state -, the states per
 library, the maturity per feature and per component, the compliance of a clause, the counts of
@@ -450,7 +450,8 @@ as a test does.
 | organization | yes | organization | - |
 | project | yes | rproject, lproject | the lproject of a row of the trace |
 | release, library | yes | release, library | - |
-| system, module_id, revision, module_prefix, object_id, version, object_text, category, digest | yes | - | - |
+| system, revision, module_prefix, object_id, version, object_text, category, digest | yes | - | - |
+| module_id | yes | - | for object code: the output of a row of the trace, its build output |
 | object_key | yes | - | in a cell and as the key of a row of the trace |
 | level | yes | level | the column of the trace |
 | component | yes | component | - |
@@ -788,3 +789,4 @@ of its answer; the keys of its columns are the `header` of the trace table.
 | 29.1.1 | 2026-12-25 | The row of the trace: `object_key`, `feature` and `row` in place of `mode`; object_key goes out as the key of a row | trace#387 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 30.1.1 | 2026-12-25 | The parameter format: `json` only, `csv` gone | trace#480 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 31.1.1 | 2026-12-26 | The row of the trace carries the lproject of its object | trace#472 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 32.1.1 | 2026-12-26 | The row of the trace from the object code carries its build output | trace#506 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
