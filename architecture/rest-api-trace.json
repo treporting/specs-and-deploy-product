@@ -3801,7 +3801,7 @@
         "additionalProperties": {
           "type": "string"
         },
-        "description": "one row of the trace table, flat: id, object_key and object_title, feature, row and coverage, and per column of the head its cell, keyed by the key of the column; an empty cell is left out",
+        "description": "one row of the trace table, flat: id, object_key, object_title and lproject, feature, row and coverage, and per column of the head its cell, keyed by the key of the column; an empty cell is left out",
         "properties": {
           "coverage": {
             "description": "the coverage of the function of the row, as the extractor wrote it; left out where the row is no code or none is measured on it",
@@ -3816,6 +3816,10 @@
           },
           "object_key": {
             "description": "the object_key of the object of the row, as the extractor wrote it; left out where the row is no object, such as a feature, the summary or a row below an object",
+            "type": "string"
+          },
+          "lproject": {
+            "description": "the lproject of the object of the row, as the extractor wrote it; left out where the object is the rproject's or the row is no object",
             "type": "string"
           },
           "object_title": {
