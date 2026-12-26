@@ -70,7 +70,7 @@ the answer, not the objects it holds.
 Two input parameters name data the model has no attribute for, `kind` and `process` (see Open).
 
 What the reporter computes goes out with no attribute of its own: the trace table - per row its
-`id`, the `object_key` and `object_title` of its object, or in a row of a feature `feature`, the
+`id`, the `object_key`, `object_title` and `lproject` of its object, or in a row of a feature `feature`, the
 `mfeature` it stands for, and in the summary `row`, the number of rows; per column of the head a
 cell, the keys of its objects with their `mstatus` or their count per state -, the states per
 library, the maturity per feature and per component, the compliance of a clause, the counts of
@@ -280,7 +280,7 @@ column of its level.
 | Attribute | stored | in | out |
 |---|---|---|---|
 | organization | yes | organization | - |
-| project | yes | rproject, lproject | - |
+| project | yes | rproject, lproject | the lproject of a row of the trace |
 | release, library | yes | release, library | - |
 | system, module_id, revision, module_prefix, object_id, version, object_text, category, digest, design_technique | yes | - | - |
 | object_key | yes | - | in a cell and as the key of a row of the trace |
@@ -386,7 +386,7 @@ table, as a test does.
 | Attribute | stored | in | out |
 |---|---|---|---|
 | organization | yes | organization | - |
-| project | yes | rproject, lproject | - |
+| project | yes | rproject, lproject | the lproject of a row of the trace |
 | release, library | yes | release, library | - |
 | system, module_id, revision, module_prefix, object_id, version, object_text, category | yes | - | - |
 | object_key | yes | - | in a cell and as the key of a row of the trace |
@@ -448,7 +448,7 @@ as a test does.
 | Attribute | stored | in | out |
 |---|---|---|---|
 | organization | yes | organization | - |
-| project | yes | rproject, lproject | - |
+| project | yes | rproject, lproject | the lproject of a row of the trace |
 | release, library | yes | release, library | - |
 | system, module_id, revision, module_prefix, object_id, version, object_text, category, digest | yes | - | - |
 | object_key | yes | - | in a cell and as the key of a row of the trace |
@@ -539,7 +539,7 @@ in the trace table, as a test does.
 | Attribute | stored | in | out |
 |---|---|---|---|
 | organization | yes | organization | - |
-| project | yes | rproject, lproject | - |
+| project | yes | rproject, lproject | the lproject of a row of the trace |
 | release, library | yes | release, library | - |
 | system, module_id, revision, module_prefix, object_id, version, object_text, category | yes | - | - |
 | object_key | yes | - | in a cell and as the key of a row of the trace |
@@ -787,3 +787,4 @@ of its answer; the keys of its columns are the `header` of the trace table.
 | 28.1.1 | 2026-12-24 | Code: called, statements and run, the coverage as numbers, counted per library in the states of the code; coverage stays the text in the row | trace#424 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 29.1.1 | 2026-12-25 | The row of the trace: `object_key`, `feature` and `row` in place of `mode`; object_key goes out as the key of a row | trace#387 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 30.1.1 | 2026-12-25 | The parameter format: `json` only, `csv` gone | trace#480 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 31.1.1 | 2026-12-26 | The row of the trace carries the lproject of its object | trace#472 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
