@@ -162,8 +162,8 @@ with its `mstatus` in a cell.
 | project | yes | rproject, lproject | yes |
 | release, library | yes | release, library | yes |
 | system, revision, module_prefix, version | yes | - | yes |
-| module_id | yes | - | `module` |
-| object_id | yes | - | `object` |
+| module_id | yes | - | yes |
+| object_id | yes | - | yes |
 | object_key | yes | - | yes; in a cell and as the key of a row of the trace |
 | object_text, object_hid, object_heading | yes | - | yes |
 | object_title | yes | - | the title of a row of the trace |
@@ -709,8 +709,8 @@ baseline, and names each.
 |---|---|---|---|
 | Project | `name` as rproject, lproject | GET /configuration/projects: name, category, childOf, storedAt; the names as `rprojects`, `lprojects` of PUT /configuration | text, status, mstatus, priorities, safeties, parentOf, consistOf |
 | System | - | GET /configuration/systems: name, text, category | status, mstatus, assignedTo, consistOf |
-| Baseline | `name` as release, library, libraries | GET /configuration/baselines: name, category, childOf, assignedTo; start_at as `startAt`, end_at as `endAt`; platforms, safeties, streams; the names as `releases`, `libraries` of PUT /configuration | level, text, status, mstatus, parentOf, consistOf |
-| Artifact | - | GET /configuration/artefacts: system, revision, name, level, stream, platform, module_path, status, mstatus; module_id as `module`, module_prefix as `prefix`; the baseline whose `consistOf` holds it as `baseline` | text |
+| Baseline | `name` as release, library, libraries | GET /configuration/baselines: name, category, childOf, assignedTo; start_at, end_at; platforms, safeties, streams; the names as `releases`, `libraries` of PUT /configuration | level, text, status, mstatus, parentOf, consistOf |
+| Artifact | - | GET /configuration/artefacts: system, revision, name, level, stream, platform, module_path, status, mstatus, module_id, module_prefix; the baseline whose `consistOf` holds it as `baseline` | text |
 | Component | `name` as component, unit | GET /maturity/components: name, text, category, level, stream, status, mstatus; childOf as `parent` | parentOf, assignedFrom |
 | DataSet | - | `state` as `data` of GET /version | revision, build, the counts, assignedTo |
 
@@ -795,3 +795,4 @@ of its answer; the keys of its columns are the `header` of the trace table.
 | 32.1.1 | 2026-12-26 | The row of the trace from the object code carries its build output | trace#506 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 33.1.1 | 2026-12-27 | Code: coverage_called, coverage_statements and coverage_statements_run in place of called, statements and run; in the states of the code coverage_functions and coverage_functions_called in place of measured and called | trace#466 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 34.1.1 | 2026-12-27 | object_title on Code, Hazard, Normative, ReviewCriteria and ReviewResult; object_id on ReviewCriteria and ReviewResult; object_text on ReviewResult; text on Artifact | #289 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 35.1.1 | 2026-12-27 | Out under the names of the model: module_id, object_id, start_at, end_at and module_prefix in place of module, object, startAt, endAt and prefix | trace#377 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

@@ -2597,10 +2597,13 @@
           "level": {
             "type": "string"
           },
-          "module": {
+          "module_id": {
             "type": "string"
           },
           "module_path": {
+            "type": "string"
+          },
+          "module_prefix": {
             "type": "string"
           },
           "mstatus": {
@@ -2613,9 +2616,6 @@
             "type": "string"
           },
           "platform": {
-            "type": "string"
-          },
-          "prefix": {
             "type": "string"
           },
           "project": {
@@ -2653,7 +2653,7 @@
           "childOf": {
             "type": "string"
           },
-          "endAt": {
+          "end_at": {
             "type": "string"
           },
           "name": {
@@ -2671,7 +2671,7 @@
           "safeties": {
             "type": "string"
           },
-          "startAt": {
+          "start_at": {
             "type": "string"
           },
           "streams": {
@@ -2683,13 +2683,13 @@
           "assignedTo",
           "category",
           "childOf",
-          "endAt",
+          "end_at",
           "name",
           "organization",
           "platforms",
           "project",
           "safeties",
-          "startAt",
+          "start_at",
           "streams"
         ],
         "type": "object"
@@ -2746,7 +2746,7 @@
           "mfunction": {
             "type": "string"
           },
-          "module": {
+          "module_id": {
             "type": "string"
           },
           "module_prefix": {
@@ -2764,7 +2764,7 @@
           "mstatus": {
             "type": "string"
           },
-          "object": {
+          "object_id": {
             "type": "integer"
           },
           "object_key": {
@@ -3397,7 +3397,7 @@
           "mfunction": {
             "type": "string"
           },
-          "module": {
+          "module_id": {
             "type": "string"
           },
           "module_prefix": {
@@ -3415,14 +3415,14 @@
           "mstatus": {
             "type": "string"
           },
-          "object": {
-            "type": "integer"
-          },
           "object_heading": {
             "type": "string"
           },
           "object_hid": {
             "type": "string"
+          },
+          "object_id": {
+            "type": "integer"
           },
           "object_key": {
             "type": "string"
@@ -3523,7 +3523,7 @@
           "draft": {
             "type": "integer"
           },
-          "endAt": {
+          "end_at": {
             "type": "string"
           },
           "failed": {
@@ -3553,7 +3553,7 @@
           "review": {
             "type": "integer"
           },
-          "startAt": {
+          "start_at": {
             "type": "string"
           },
           "total": {
@@ -3567,7 +3567,7 @@
           "approved",
           "changed",
           "draft",
-          "endAt",
+          "end_at",
           "failed",
           "kind",
           "library",
@@ -3577,7 +3577,7 @@
           "passed",
           "release",
           "review",
-          "startAt",
+          "start_at",
           "total",
           "unchanged"
         ],
@@ -3639,7 +3639,7 @@
           "mfunction": {
             "type": "string"
           },
-          "module": {
+          "module_id": {
             "type": "string"
           },
           "mpriority": {
@@ -3651,7 +3651,7 @@
           "mstatus": {
             "type": "string"
           },
-          "object": {
+          "object_id": {
             "type": "integer"
           },
           "object_key": {
@@ -3731,7 +3731,7 @@
           "mfunction": {
             "type": "string"
           },
-          "module": {
+          "module_id": {
             "type": "string"
           },
           "mpriority": {
@@ -3743,7 +3743,7 @@
           "mstatus": {
             "type": "string"
           },
-          "object": {
+          "object_id": {
             "type": "integer"
           },
           "object_key": {
