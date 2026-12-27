@@ -133,8 +133,8 @@ Overview per type; the terms are those of definitions.md - Document, Tests, Haza
 
 | | |
 |---|---|
-| Meaning | the title of an object: its own, or the beginning of its text where its source system holds none |
-| Where | Requirement, Test, Testresult |
+| Meaning | the title of an object: its own, or the beginning of its text where its source system holds none, e.g. for code the comment above the function |
+| Where | Requirement, Test, Testresult, Code, Hazard, Normative, ReviewCriteria, ReviewResult |
 | Comes from | context - the extractor writes it |
 | Out | the title of a row of the trace table |
 
@@ -453,6 +453,7 @@ as a test does.
 | system, revision, module_prefix, object_id, version, object_text, category, digest | yes | - | - |
 | module_id | yes | - | for object code: the output of a row of the trace, its build output |
 | object_key | yes | - | in a cell and as the key of a row of the trace |
+| object_title | yes | - | the title of a row of the trace |
 | level | yes | level | the column of the trace |
 | component | yes | component | - |
 | coverage | yes | - | in the row of the trace from the code |
@@ -544,6 +545,7 @@ in the trace table, as a test does.
 | release, library | yes | release, library | - |
 | system, module_id, revision, module_prefix, object_id, version, object_text, category | yes | - | - |
 | object_key | yes | - | in a cell and as the key of a row of the trace |
+| object_title | yes | - | the title of a row of the trace |
 | level | yes | level | the column of the trace |
 | function, feature, priority, safety, platform_launch | yes | - | - |
 | mfunction, mfeature, mpriority, msafety | yes | function, feature, priority, safety | - |
@@ -614,6 +616,7 @@ out over ARC_11 in the trace table, as a test does, and with its `cstatus` over 
 | module_id | yes | - | `standard` of the compliance |
 | object_key | yes | - | in a cell of the trace; `clause` of the compliance |
 | object_text | yes | - | `text` of the compliance |
+| object_title | yes | - | - |
 | level | yes | level | the column of the trace |
 | status | yes | - | - |
 | mstatus | yes | status | in a cell of the trace |
@@ -662,8 +665,8 @@ criteria of its level, kept like a test case and its result.
 
 | | |
 |---|---|
-| ReviewCriteria (RC) | the criteria of a level: `object_key`, `object_text`, `level` - after ISO/IEC/IEEE 29148 for a requirement: necessary, unambiguous, complete, consistent, verifiable, feasible, traceable; those of its level for a test, e.g. r3tc; those of the level `document` for a document |
-| ReviewResult (RR) | one review of one work product: `object_key`, `level`, `revision` the revision reviewed, per criterion `passed` or `failed`, `verdict`, `status` open or completed, `created_by` the reviewer, `created_at`, `completed_at` the decision, `criteria_revision` |
+| ReviewCriteria (RC) | the criteria of a level: `object_id`, `object_key`, `object_text`, `object_title`, `level` - after ISO/IEC/IEEE 29148 for a requirement: necessary, unambiguous, complete, consistent, verifiable, feasible, traceable; those of its level for a test, e.g. r3tc; those of the level `document` for a document |
+| ReviewResult (RR) | one review of one work product: `object_id`, `object_key`, `object_text`, `object_title`, `level`, `revision` the revision reviewed, per criterion `passed` or `failed`, `verdict`, `status` open or completed, `created_by` the reviewer, `created_at`, `completed_at` the decision, `criteria_revision` |
 | Links | `reviewOf` from a result to the work product it reviewed - a Requirement or a Test by its key and version, an Artifact by its path and revision, a Code by its key and revision; `resultOf` from the criteria to the results |
 | Change since the review before | computed by the reporter where needed: the change between the `revision` of a result and that of the result before it of the same work product |
 | Note | apart from the types of the tests, though of the same shape: easier to understand, and tests and reviews keep tables and indexes of their own |
@@ -682,7 +685,7 @@ the architecture and the data sets. They are no objects in a document, and have 
 | Project | name, text, status, mstatus, priorities, safeties | `rproject`, `lproject` | `parentOf`, `childOf` - the project tree; `storedAt` a system; `consistOf` baselines |
 | System | name, text, status, mstatus | `DOORS`, `GITHUB`, `SVN`, `DMS`, `JFROG`, ... | `assignedTo` a project; `consistOf` documents |
 | Baseline | name, level, text, start_at, end_at, status, mstatus, platforms, safeties, streams | `release`, `library` | `parentOf`, `childOf`; `assignedTo` a project; `consistOf` documents |
-| Artifact - a document | system, module_id, revision, name, level, stream, platform, module_path, module_prefix, status, mstatus | the kind of document | - |
+| Artifact - a document | system, module_id, revision, name, text, level, stream, platform, module_path, module_prefix, status, mstatus | the kind of document | - |
 | Component | name, level, stream, text, status, mstatus | `rproject`, `lproject`, `component`, `unit` | `assignedFrom` the requirements allocated to it; `parentOf`, `childOf` - the design tree |
 | DataSet - the data of one system for one baseline | revision, build, state, count_source, count_read, count_refused, count_stored, count_missing, count_unplaced, count_dropped | - | `assignedTo` a system and a baseline, a library or a release |
 
@@ -707,7 +710,7 @@ baseline, and names each.
 | Project | `name` as rproject, lproject | GET /configuration/projects: name, category, childOf, storedAt; the names as `rprojects`, `lprojects` of PUT /configuration | text, status, mstatus, priorities, safeties, parentOf, consistOf |
 | System | - | GET /configuration/systems: name, text, category | status, mstatus, assignedTo, consistOf |
 | Baseline | `name` as release, library, libraries | GET /configuration/baselines: name, category, childOf, assignedTo; start_at as `startAt`, end_at as `endAt`; platforms, safeties, streams; the names as `releases`, `libraries` of PUT /configuration | level, text, status, mstatus, parentOf, consistOf |
-| Artifact | - | GET /configuration/artefacts: system, revision, name, level, stream, platform, module_path, status, mstatus; module_id as `module`, module_prefix as `prefix`; the baseline whose `consistOf` holds it as `baseline` | - |
+| Artifact | - | GET /configuration/artefacts: system, revision, name, level, stream, platform, module_path, status, mstatus; module_id as `module`, module_prefix as `prefix`; the baseline whose `consistOf` holds it as `baseline` | text |
 | Component | `name` as component, unit | GET /maturity/components: name, text, category, level, stream, status, mstatus; childOf as `parent` | parentOf, assignedFrom |
 | DataSet | - | `state` as `data` of GET /version | revision, build, the counts, assignedTo |
 
@@ -791,3 +794,4 @@ of its answer; the keys of its columns are the `header` of the trace table.
 | 31.1.1 | 2026-12-26 | The row of the trace carries the lproject of its object | trace#472 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 32.1.1 | 2026-12-26 | The row of the trace from the object code carries its build output | trace#506 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 33.1.1 | 2026-12-27 | Code: coverage_called, coverage_statements and coverage_statements_run in place of called, statements and run; in the states of the code coverage_functions and coverage_functions_called in place of measured and called | trace#466 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 34.1.1 | 2026-12-27 | object_title on Code, Hazard, Normative, ReviewCriteria and ReviewResult; object_id on ReviewCriteria and ReviewResult; object_text on ReviewResult; text on Artifact | #289 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
