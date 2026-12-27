@@ -3501,11 +3501,23 @@
           "approved": {
             "type": "integer"
           },
-          "called": {
-            "description": "code only: of the functions counted in measured, those the tests call",
+          "changed": {
             "type": "integer"
           },
-          "changed": {
+          "coverage_functions": {
+            "description": "code only: the functions of the library whose coverage is measured; left out with the other three where none is",
+            "type": "integer"
+          },
+          "coverage_functions_called": {
+            "description": "code only: of the functions counted in coverage_functions, those the tests call",
+            "type": "integer"
+          },
+          "coverage_statements": {
+            "description": "code only: the statements of the functions counted in coverage_functions",
+            "type": "integer"
+          },
+          "coverage_statements_run": {
+            "description": "code only: of the statements counted in coverage_statements, those the tests run",
             "type": "integer"
           },
           "draft": {
@@ -3522,10 +3534,6 @@
           },
           "library": {
             "type": "string"
-          },
-          "measured": {
-            "description": "code only: the functions of the library whose coverage is measured; left out with the other three where none is",
-            "type": "integer"
           },
           "name": {
             "type": "string"
@@ -3545,16 +3553,8 @@
           "review": {
             "type": "integer"
           },
-          "run": {
-            "description": "code only: of the statements counted in statements, those the tests run",
-            "type": "integer"
-          },
           "startAt": {
             "type": "string"
-          },
-          "statements": {
-            "description": "code only: the statements of the functions counted in measured",
-            "type": "integer"
           },
           "total": {
             "type": "integer"

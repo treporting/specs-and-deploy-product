@@ -34,8 +34,8 @@ documents:
 - name: architecture/attributes.md
   type: explanation
   level: r3
-  object_version: '32.1.1'
-  object_hash: 'daaeded'
+  object_version: '33.1.1'
+  object_hash: '41da27e'
   status: approved
   verification_method: [review]
 - name: safety/hazard-and-risk-analysis.md
