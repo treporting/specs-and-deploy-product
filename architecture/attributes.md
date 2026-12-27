@@ -456,7 +456,7 @@ as a test does.
 | level | yes | level | the column of the trace |
 | component | yes | component | - |
 | coverage | yes | - | in the row of the trace from the code |
-| called, statements, run | yes | - | counted per library in the states of the code |
+| coverage_called, coverage_statements, coverage_statements_run | yes | - | counted per library in the states of the code: coverage_functions the functions measured, coverage_functions_called those called, coverage_statements their statements, coverage_statements_run those run |
 | function, feature, priority, safety, platform_launch | yes | - | - |
 | mfunction, mfeature, mpriority, msafety | yes | function, feature, priority, safety | - |
 | mplatform_launch | yes | platform, launch | - |
@@ -502,11 +502,11 @@ as a test does.
 | Meaning | how far the tests cover this piece of code: whether they call it, and the statements they run of all, in one text, e.g. `called; 12/15`. What a requirement reaches, its `coverage`, is read off the code that implements it |
 | Comes from | the coverage report the customer delivers for a test run. How it was measured depends on the customer's tools, e.g. counters written into the source code. The level it was measured at holds it: source code coverage in `sc1`, object code coverage in `oc1` |
 
-### called, statements, run
+### coverage_called, coverage_statements, coverage_statements_run
 
 | | |
 |---|---|
-| Meaning | the coverage as numbers, so that it can be counted per library: `called` whether the tests call the function, `statements` how many statements it has, `run` how many of them the tests run. Empty where none is measured; `coverage` says the same as text, the way it is shown |
+| Meaning | the coverage as numbers, so that it can be counted per library: `coverage_called` whether the tests call the function, `coverage_statements` how many statements it has, `coverage_statements_run` how many of them the tests run. Empty where none is measured; `coverage` says the same as text, the way it is shown |
 | Comes from | the same coverage report as `coverage`, beside it |
 
 ### mfeature, mfunction, msafety, mpriority, mplatform_launch
@@ -790,3 +790,4 @@ of its answer; the keys of its columns are the `header` of the trace table.
 | 30.1.1 | 2026-12-25 | The parameter format: `json` only, `csv` gone | trace#480 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 31.1.1 | 2026-12-26 | The row of the trace carries the lproject of its object | trace#472 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 32.1.1 | 2026-12-26 | The row of the trace from the object code carries its build output | trace#506 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 33.1.1 | 2026-12-27 | Code: coverage_called, coverage_statements and coverage_statements_run in place of called, statements and run; in the states of the code coverage_functions and coverage_functions_called in place of measured and called | trace#466 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
