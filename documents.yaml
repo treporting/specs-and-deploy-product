@@ -34,9 +34,9 @@ documents:
 - name: architecture/attributes.md
   type: explanation
   level: r3
-  object_version: '36.1.1'
-  object_hash: 'ac562c6'
-  status: approved
+  object_version: '37.1.1'
+  object_hash: '3f6d29b'
+  status: draft
   verification_method: [review]
 - name: safety/hazard-and-risk-analysis.md
   type: explanation
