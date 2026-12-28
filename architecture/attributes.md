@@ -183,6 +183,7 @@ with its `mstatus` in a cell.
 | changes | yes | - | yes |
 | source_ids, target_ids, test_ids, signal_ids, parameter_ids, issue_ids | yes | - | yes |
 | created_at, created_by, modified_at, modified_by, approved_at, approved_by | yes | - | - |
+| is_root | yes | - | - |
 | parentOf, childOf, testedBy, implementedBy, assignedTo | yes | - | yes |
 
 ### platform_launch
@@ -253,6 +254,14 @@ with its `mstatus` in a cell.
 | Meaning | how far the code that implements it is covered by tests: the kinds of coverage it reaches, such as `function` or `statement` coverage |
 | Comes from | derived, from the coverage of the code that implements it - never written by an author |
 | Used by | the chain of maturity: the step of source code and the step of object code |
+
+### is_root
+
+| | |
+|---|---|
+| Meaning | whether no requirement has it in its `parentOf`: a root of the tree of the requirements |
+| Comes from | derived, from `parentOf` when the requirements are written - never written by an author |
+| Note | stored though derived: the trace starts from the roots, and a read can filter on a stored attribute through an index, not on a link |
 
 ### test_ids, signal_ids, parameter_ids, issue_ids
 
@@ -795,3 +804,4 @@ of its answer; the keys of its columns are the `header` of the trace table.
 | 34.1.1 | 2026-12-27 | object_title on Code, Hazard, Normative, ReviewCriteria and ReviewResult; object_id on ReviewCriteria and ReviewResult; object_text on ReviewResult; text on Artifact | #289 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 35.1.1 | 2026-12-27 | Out under the names of the model: module_id, object_id, start_at, end_at and module_prefix in place of module, object, startAt, endAt and prefix | trace#377 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 36.1.1 | 2026-12-28 | Requirement: mverification_method gone - the model names no values for it | trace#377 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 37.1.1 | 2026-12-28 | Requirement: is_root, stored and derived from parentOf | #327 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
