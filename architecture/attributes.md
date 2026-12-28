@@ -145,7 +145,7 @@ Overview per type; the terms are those of definitions.md - Document, Tests, Haza
 | Meaning | an `m` attribute holds its original mapped to the values of treporting, by the configuration of the customer |
 | Rule | an original the mapping has no entry for leaves the `m` attribute `""`, the original kept beside it - never a default, never the value of a parent; a parent's value only where the original is empty (`mplatform_launch`, `mpriority`) |
 | Reading | original set and `m` empty: it could not be mapped; both empty: the value is empty |
-| Where | `mstatus` of Requirement, Testresult, Hazard and measure, Normative; `mverification_method`, `mplatform_launch` of a Requirement; `mpriority` of a test case; `msafety`, `mfunction` of a Hazard |
+| Where | `mstatus` of Requirement, Testresult, Hazard and measure, Normative; `mplatform_launch` of a Requirement; `mpriority` of a test case; `msafety`, `mfunction` of a Hazard |
 | Not | derived values, with no original to map: `mstatus` of Code, `mfeature`, `mfunction`, `msafety` of a test, `cstatus` |
 | Example | a test result `status = "blocked"` gives `mstatus = ""`, never `passed`, the only value that counts as reached (SYS_47) |
 
@@ -177,7 +177,6 @@ with its `mstatus` in a cell.
 | status, istatus | yes | - | yes |
 | mstatus | yes | status | yes; in a cell of the trace |
 | verification_method | yes | - | yes |
-| mverification_method | yes | - | - |
 | component | yes | - | yes |
 | unit | yes | unit, on the code that implements it | yes |
 | coverage | yes | coverage | yes |
@@ -246,7 +245,6 @@ with its `mstatus` in a cell.
 | Where | on every requirement, on every level |
 | Used by | SYS_73, SYS_76 |
 | Comes from | author |
-| Variants | `mverification_method` mapped - the converter maps the values of a customer to those of 29148: *review* to `inspection`, *design* to `analysis`. A customer may keep it in an attribute called coverage, which is a different thing here: the converter has to take care |
 
 ### coverage
 
@@ -796,3 +794,4 @@ of its answer; the keys of its columns are the `header` of the trace table.
 | 33.1.1 | 2026-12-27 | Code: coverage_called, coverage_statements and coverage_statements_run in place of called, statements and run; in the states of the code coverage_functions and coverage_functions_called in place of measured and called | trace#466 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 34.1.1 | 2026-12-27 | object_title on Code, Hazard, Normative, ReviewCriteria and ReviewResult; object_id on ReviewCriteria and ReviewResult; object_text on ReviewResult; text on Artifact | #289 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 35.1.1 | 2026-12-27 | Out under the names of the model: module_id, object_id, start_at, end_at and module_prefix in place of module, object, startAt, endAt and prefix | trace#377 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 36.1.1 | 2026-12-28 | Requirement: mverification_method gone - the model names no values for it | trace#377 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
