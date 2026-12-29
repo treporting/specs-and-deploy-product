@@ -359,7 +359,8 @@ ARC_13 (ARC_324). The contract is the routes under /import in [rest-api-trace.js
 kind of object it writes, finds and deletes, and it links the objects in pairs, as the extractor
 does in the storage. At the end of a run it has the reporter work out the filter values of the
 baselines of a release, out of what the release holds there, so the extractor reads nothing over
-the API. ARC_11 stays the API the viewer and the mcp read over.
+the API. It sets the unit of requirements written already, once their code is linked: the unit
+is the files of that code. ARC_11 stays the API the viewer and the mcp read over.
 
 ## Rationale
 
@@ -651,3 +652,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 80.1.1 | 2026-12-24 | ARC_77: a data set of each size, within the time given for its size | #300 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 81.1.1 | 2026-12-25 | ARC_11: every answer comes as JSON, no longer as CSV (ARC_36) | trace#480 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 82.1.1 | 2026-12-29 | ARC_20: each level of the head names the paths of its files, in configuration.schema.json (ARC_353) | connector#169 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 83.1.1 | 2026-12-29 | ARC_323: PUT /import/requirements/unit, the unit of requirements written already, once their code is linked | #334 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

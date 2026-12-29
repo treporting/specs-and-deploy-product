@@ -1187,6 +1187,71 @@
         ]
       }
     },
+    "/import/requirements/unit": {
+      "put": {
+        "operationId": "putImportRequirementUnit",
+        "summary": "Set the unit of requirements written already, as an extractor sets it in the storage once their code is linked.",
+        "description": "The unit of a requirement is the files of the code that implements it (attributes.md), known only once that code is linked. Each object names a requirement by its id, and only its unit is set.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/ImportObject"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportCount"
+                }
+              }
+            },
+            "description": "how many requirements got their unit"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "an id the storage holds no requirement of, or information it cannot take, with the reason"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data are still being prepared, the storage cannot be written, or the reporter keeps its data in memory or in a file (ARC_25, ARC_26)"
+          }
+        },
+        "tags": [
+          "import"
+        ]
+      }
+    },
     "/import/{kind}": {
       "parameters": [
         {
