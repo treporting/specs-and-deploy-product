@@ -221,6 +221,16 @@
             "minLength": 1,
             "description": "what the files call the level, where it is another than the key, e.g. rules for r1"
           },
+          "paths": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "the files of the level, each a pattern of the path from the folder of the lproject, e.g. testcases/software.yaml, *_test.go or *!(_test).go: a pattern without / matches the name of a file in any folder, !(...) anything but what it holds; left out where the level holds no files (ARC_353)"
+          },
           "verification_method": {
             "type": "boolean",
             "default": true,
