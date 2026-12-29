@@ -3263,7 +3263,7 @@ requirements:
   source_ids: [SYS_15@1.2.1]
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method: [test]
 elements:
 - object_key: ARC_1
