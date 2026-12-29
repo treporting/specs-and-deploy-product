@@ -301,7 +301,8 @@ too: that our own YAML matches the model is chance. The configuration is taken f
 the command line and from an environment variable (ARC_283, ARCD_345), it names per release the
 libraries it delivers (ARC_79), and it is checked against the data of its system before it is used
 (ARC_85). An lproject names the folder of its repository it is in and, where its runs read more,
-the files of the repository outside that folder.
+the files of the repository outside that folder. Each level of its head names the paths of its files.
+A file is of the level whose path matches it (ARC_353).
 
 **Figure ways** - the ways of the data of every system, file-based or attribute-based: to
 reporter-connector, and into the storage, with converter-trace where they are converted
@@ -649,3 +650,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 79.1.1 | 2026-12-22 | ARC_16: object code at the level of object code, built from its function of the source code | trace#388 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 80.1.1 | 2026-12-24 | ARC_77: a data set of each size, within the time given for its size | #300 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 81.1.1 | 2026-12-25 | ARC_11: every answer comes as JSON, no longer as CSV (ARC_36) | trace#480 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 82.1.1 | 2026-12-29 | ARC_20: each level of the head names the paths of its files, in configuration.schema.json (ARC_353) | connector#169 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
