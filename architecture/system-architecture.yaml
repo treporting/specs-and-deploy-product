@@ -69,12 +69,11 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_29
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/reporter
   interface: REST API reporter-trace - viewer-trace, mcp-trace
-  object_text: 'scope: name in every request the organization, the project, one subsystem and the
-    baseline, and answer it from that scope alone; refuse a request that names every subsystem (`*`),
-    with the reason'
+  object_text: 'scope: name in every request the organization, the project, one subsystem or every
+    one (`*`), and the baseline, and answer it from that scope alone'
   source_ids: [SYS_9@2.1.1, SYS_20@1.1.1]
   priority: 'medium'
   safety: ''
