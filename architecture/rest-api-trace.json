@@ -2868,6 +2868,13 @@
       },
       "Code": {
         "properties": {
+          "builtInto": {
+            "description": "the object code built from this source code, in the tree of a feature (/requirements/features); left out elsewhere, and where none is built from it",
+            "items": {
+              "$ref": "#/components/schemas/Code"
+            },
+            "type": "array"
+          },
           "category": {
             "type": "string"
           },
