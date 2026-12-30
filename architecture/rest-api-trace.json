@@ -1093,6 +1093,71 @@
         ]
       }
     },
+    "/import/code/coverage": {
+      "put": {
+        "operationId": "putImportCodeCoverage",
+        "summary": "Set the coverage of code written already, as an extractor sets it in the storage once the coverage report is read.",
+        "description": "The coverage of a piece of code comes from the coverage reports (attributes.md), which an extractor may read after the code is written. Each object names a piece of code by its id, and only its coverage is set: coverage, coverage_called, coverage_statements and coverage_statements_run.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/ImportObject"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportCount"
+                }
+              }
+            },
+            "description": "how many pieces of code got their coverage"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "an id the storage holds no piece of code of, or information it cannot take, with the reason"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "internal server error"
+          },
+          "503": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the data are still being prepared, the storage cannot be written, or the reporter keeps its data in memory or in a file (ARC_25, ARC_26)"
+          }
+        },
+        "tags": [
+          "import"
+        ]
+      }
+    },
     "/import/links/{kind}": {
       "parameters": [
         {
