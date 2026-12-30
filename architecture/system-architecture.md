@@ -302,7 +302,9 @@ the command line and from an environment variable (ARC_283, ARCD_345), it names 
 libraries it delivers (ARC_79), and it is checked against the data of its system before it is used
 (ARC_85). An lproject names the folder of its repository it is in and, where its runs read more,
 the files of the repository outside that folder. Each level of its head names the paths of its files.
-A file is of the level whose path matches it (ARC_353).
+Each file is a work product on the level d1, e.g. a README.md as well as the yaml of the software
+requirements; what a file holds is of the level whose path matches it, e.g. the requirements of that
+yaml (ARC_353).
 
 **Figure ways** - the ways of the data of every system, file-based or attribute-based: to
 reporter-connector, and into the storage, with converter-trace where they are converted
@@ -656,3 +658,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 83.1.1 | 2026-12-29 | ARC_323: PUT /import/requirements/unit, the unit of requirements written already, once their code is linked | #334 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 84.1.1 | 2026-12-30 | ARC_11: below on /maturity/requirements and /maturity/features, the filter on the objects below the rows as well | trace#582 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 85.1.1 | 2026-12-30 | ARC_323: PUT /import/code/coverage, the coverage of code written already, once the coverage report is read | #337 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 86.1.1 | 2026-12-30 | ARC_353: each file a work product on the level d1, what it holds on the level of its paths | #341 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
