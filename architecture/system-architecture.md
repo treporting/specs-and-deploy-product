@@ -169,9 +169,9 @@ beyond the scope
 | GET /configuration/priorities | the priorities of a scope, in the order of the project | level, process | yes |
 | GET /configuration/safety | the safety classes of a scope | - | yes |
 | GET /configuration/components | the components of the code and their units; release `*` names every release | - (no library) | yes |
-| GET /maturity/requirements | the trace from a level, one row per object | level, narrowing, component, unit, process, above, keys | yes |
+| GET /maturity/requirements | the trace from a level, one row per object | level, narrowing, component, unit, process, above, below, keys | yes |
 | GET /requirements/features | the trace from a feature | narrowing | yes |
-| GET /maturity/features | the maturity per feature | level, narrowing, process | yes |
+| GET /maturity/features | the maturity per feature | level, narrowing, process, below | yes |
 | GET /maturity/states | the counted states of a level over the libraries | level, narrowing, component, unit, process; no baseline | yes |
 | GET /maturity/components | the components and the state of their requirements or tests | kind, process | yes |
 | GET /maturity/compliance | per clause of a standard what addresses it and its state | process | yes |
@@ -653,3 +653,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 81.1.1 | 2026-12-25 | ARC_11: every answer comes as JSON, no longer as CSV (ARC_36) | trace#480 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 82.1.1 | 2026-12-29 | ARC_20: each level of the head names the paths of its files, in configuration.schema.json (ARC_353) | connector#169 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 83.1.1 | 2026-12-29 | ARC_323: PUT /import/requirements/unit, the unit of requirements written already, once their code is linked | #334 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 84.1.1 | 2026-12-30 | ARC_11: below on /maturity/requirements and /maturity/features, the filter on the objects below the rows as well | trace#582 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

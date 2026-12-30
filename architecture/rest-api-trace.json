@@ -2005,6 +2005,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "true narrows the objects linked below the rows by the filter as well; false or none narrows the rows alone",
+            "in": "query",
+            "name": "below",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2216,6 +2224,14 @@
             "description": "true writes the requirements above each row's own, up to the roots, with their tests; false or none does not",
             "in": "query",
             "name": "above",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "true narrows the objects linked below the rows by the filter as well; false or none narrows the rows alone",
+            "in": "query",
+            "name": "below",
             "schema": {
               "type": "string"
             }
