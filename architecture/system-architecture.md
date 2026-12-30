@@ -360,7 +360,8 @@ kind of object it writes, finds and deletes, and it links the objects in pairs, 
 does in the storage. At the end of a run it has the reporter work out the filter values of the
 baselines of a release, out of what the release holds there, so the extractor reads nothing over
 the API. It sets the unit of requirements written already, once their code is linked: the unit
-is the files of that code. ARC_11 stays the API the viewer and the mcp read over.
+is the files of that code. It sets the coverage of code written already, once the coverage
+report is read. ARC_11 stays the API the viewer and the mcp read over.
 
 ## Rationale
 
@@ -654,3 +655,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 82.1.1 | 2026-12-29 | ARC_20: each level of the head names the paths of its files, in configuration.schema.json (ARC_353) | connector#169 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 83.1.1 | 2026-12-29 | ARC_323: PUT /import/requirements/unit, the unit of requirements written already, once their code is linked | #334 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 84.1.1 | 2026-12-30 | ARC_11: below on /maturity/requirements and /maturity/features, the filter on the objects below the rows as well | trace#582 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 85.1.1 | 2026-12-30 | ARC_323: PUT /import/code/coverage, the coverage of code written already, once the coverage report is read | #337 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
