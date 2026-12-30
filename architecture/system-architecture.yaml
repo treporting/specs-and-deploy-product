@@ -3255,11 +3255,12 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_353
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace/extractor
   interface: configuration customer - extractor-trace
-  object_text: 'level of a file: take the level of each file from the configuration, by the paths each
-    level of the head names; write no file whose path no level names, and say it'
+  object_text: 'level of a file: write each file as a work product on the level d1 of the head, and
+    take the level of what it holds from the configuration, by the paths each level of the head names;
+    write no file whose path no level names, and say it'
   source_ids: [SYS_15@1.2.1]
   priority: 'medium'
   safety: ''
