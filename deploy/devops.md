@@ -105,11 +105,15 @@ writesynthetic, which reads everything back and compares it with the data in mem
 ## An import with extractor-trace
 
 The demo shows generated data. What the repositories of the product hold gets into a sqlite file
-by extractor-trace, with the package extractyaml, and the stack `trace-live-sqlite` shows that
-file. Both programs are built from the root of a checkout of trace:
+by extractor-trace, with the packages extractyaml, extractcode and extractmd, and the stack
+`trace-live-sqlite` shows that file. extractyaml reads the yaml files, extractcode the code and its
+tests, extractmd the md files; each finds in the storage what an earlier one wrote, so they are
+named in this order. The four programs are built from the root of a checkout of trace:
 
     go build -o <dir>/extractor-trace ./extractor/cmd/extractor-trace
     go build -o <dir>/extractyaml ./extractor/cmd/extractyaml
+    go build -o <dir>/extractcode ./extractor/cmd/extractcode
+    go build -o <dir>/extractmd ./extractor/cmd/extractmd
 
 The configuration of the import is `extractor/cmd/extractor-trace/configurations/product.yaml` of
 trace. It names the repositories, the subsystems and the libraries each release delivers, but no
@@ -127,9 +131,9 @@ specs-and-deploy-product comes first, because it writes the releases the librari
 connector are delivered into. The head of `product.yaml` lists the runs; from `<dir>`:
 
     ./extractor-trace -config product.yaml -repo specs-and-deploy-product -t '*' \
-        -plugin "$PWD/extractyaml"
+        -plugin "$PWD/extractyaml" -plugin "$PWD/extractcode" -plugin "$PWD/extractmd"
     ./extractor-trace -config product.yaml -repo trace -lproject trace/reporter -t P050.0 \
-        -plugin "$PWD/extractyaml"
+        -plugin "$PWD/extractyaml" -plugin "$PWD/extractcode" -plugin "$PWD/extractmd"
     # and so on for each subsystem and library the head of product.yaml names
 
 A run goes on past a library that fails, and ends with exit 1 after the last one where any did.
@@ -167,7 +171,7 @@ above:
    `tools: [T051.0]`. Both lie in `extractor/cmd/extractor-trace/configurations/` of trace. A
    release of specs-and-deploy-product or specs-and-deploy-process needs no line: its run reads
    every tag.
-2. Both programs are built again from main of trace, and the configuration is written again with
+2. The four programs are built again from main of trace, and the configuration is written again with
    the line of the storage, naming the file the stack reads.
 3. The headers of a real request say that enough requests are left: a run of
    specs-and-deploy-process alone takes most of the 5000 requests GitHub allows per hour.
@@ -175,11 +179,11 @@ above:
    releases the libraries are delivered into. From `<dir>`, e.g.:
 
         ./extractor-trace -config product.yaml -repo specs-and-deploy-product -t '*' \
-            -plugin "$PWD/extractyaml"
+            -plugin "$PWD/extractyaml" -plugin "$PWD/extractcode" -plugin "$PWD/extractmd"
         ./extractor-trace -config product.yaml -repo trace -lproject trace/reporter -t P052.0 \
-            -plugin "$PWD/extractyaml"
+            -plugin "$PWD/extractyaml" -plugin "$PWD/extractcode" -plugin "$PWD/extractmd"
         ./extractor-trace -config process-and-tools.yaml -repo tools -t T052.0 \
-            -plugin "$PWD/extractyaml"
+            -plugin "$PWD/extractyaml" -plugin "$PWD/extractcode" -plugin "$PWD/extractmd"
 
 5. The stack reads the file per request, so it is not started again: the tab baselines of
    `http://localhost:8287/index.html` shows the new baseline, and `/api/v1/version` the counts.
@@ -341,12 +345,12 @@ storage, reporter/model, reporter/routers and reporter/cmd/reporter-trace. From 
 ### storage=sqlite
 
 The tests that write a sqlite file of their own into the temporary folder of the test and read it
-back: in storage, storage/sqlstore, storage/rest, extractor/cmd/extractyaml and reporter/routers.
+back: in storage, storage/sqlstore, storage/rest, extractor/extract and reporter/routers.
 The call of storage=mem runs them too; nothing has to exist beforehand.
 
 ### storage=gel
 
-Behind the tags `integration` and `roundtrip`, in storage, extractor/cmd/extractyaml and
+Behind the tags `integration` and `roundtrip`, in storage, extractor/extract and
 reporter/routers. They need the gel instance, the docker container `gel`, with a branch of their
 own. Without `-gel-options` and `-gel-branch` they skip themselves. From trace, e.g. with the
 branch `test`:
@@ -374,7 +378,7 @@ branch `test`:
    cannot be written`. A branch of its own for each package, one call each, works as well.
 
         go test -p 1 -count=1 -tags integration,roundtrip \
-            ./storage ./extractor/cmd/extractyaml ./reporter/routers \
+            ./storage ./extractor/extract ./reporter/routers \
             -skip 'Test_ReadHierarchy_|Test_ReadRoots_|Test_BranchRoots_|Test_ReadScopeLibrary_|Test_TestresultsCarry' \
             -args -gel-options <dir>/gel-test.json -gel-branch test
 
@@ -411,3 +415,4 @@ branch `test`:
 | 11.1.1 | 2026-12-23 | The tests against each store: all five tests that only read pass on the data of Test_RoundTrip | trace#407 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 12.1.1 | 2026-12-25 | Which build is running: the bundle of the viewer is trace.js | #314 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 13.1.1 | 2026-12-26 | Generated data in a store: writesynthetic, the time of each size; the stack trace-mem-sqlite | trace#451 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 14.1.1 | 2026-12-30 | An import with extractor-trace, After a baseline, the tests against each store: the three programs extractyaml, extractcode and extractmd | #339 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
