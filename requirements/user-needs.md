@@ -24,36 +24,36 @@ differ from organization to organization as well.
 Two kinds of class: what treporting answers about the data of a customer, and what treporting
 itself has to be - the qualities of the product, after ISO/IEC 25010. The kind is the field
 `function` of a need, the class its field `feature`. The classes are examples; a need may name a class of
-its own, e.g. CONTENT (UN_ANSWERS_41).
+its own, e.g. Content (UN_ANSWERS_41).
 
 **Table classes** - each kind and examples of its classes, and the question their needs answer
 
 | Function | Feature | Question |
 |---|---|---|
-| ANSWERS - what treporting answers | STATUS | How far has it got, what is open? |
-| | TRACE | What is linked to what? |
-| | COMPLIANCE | Was it done as the standard and the process demand? |
-| | CONFIG | What belongs to which baseline, what changed? |
-| | SCOPE | How are the data narrowed? |
-| | SHARE | How does a result reach others? |
-| QUALITIES - what treporting has to be | EVIDENCE | Where does a figure come from, and can it be repeated? |
-| | SAFETY | Does what is shown never mislead? |
-| | SECURITY | Are the data and the access protected? |
-| | OPERATE | Does treporting run, can it be maintained, and does it fit the systems of a customer? |
-| | USE | Is it understood without being told? |
+| ANSWERS - what treporting answers | Status | How far has it got, what is open? |
+| | Trace | What is linked to what? |
+| | Compliance | Was it done as the standard and the process demand? |
+| | Config | What belongs to which baseline, what changed? |
+| | Scope | How are the data narrowed? |
+| | Share | How does a result reach others? |
+| QUALITIES - what treporting has to be | Evidence | Where does a figure come from, and can it be repeated? |
+| | Safety | Does what is shown never mislead? |
+| | Security | Are the data and the access protected? |
+| | Operate | Does treporting run, can it be maintained, and does it fit the systems of a customer? |
+| | Use | Is it understood without being told? |
 
-OPERATE holds the needs of the class SETUP of version 10.1.1 of this document.
+Operate holds the needs of the class SETUP of version 10.1.1 of this document.
 
 Each user need is in one class. A need names no role: it says what is needed, not who needs it.
 
-## SAFETY and SECURITY
+## Safety and Security
 
-**SAFETY** - what is relied on when deciding on what treporting shows. treporting controls
+**Safety** - what is relied on when deciding on what treporting shows. treporting controls
 nothing, but a gap it hides can lead to a wrong release. The hazards behind these needs are in
 `safety/hazard-and-risk-analysis.md`. If treporting gets a tool qualification, its analysis of the
 tool's failures traces to these needs.
 
-**SECURITY** - the protection of the data and of the access to them. If treporting gets a threat
+**Security** - the protection of the data and of the access to them. If treporting gets a threat
 analysis, its threats share level h1 with the hazards (`safety/hazard-and-risk-analysis.md`).
 
 ## Terms
@@ -163,3 +163,4 @@ branch below the requirement reaches it. The rule is fixed; no user can choose a
 | 12.1.1 | 2026-12-03 | Terms: head, level below, last requirement level; gap and maturity by them | #108 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 13.1.1 | 2026-12-05 | The classes are examples; a need may name a class of its own | #133 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 14.1.1 | 2026-12-14 | Terms: the head names the rproject | #196 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 15.1.1 | 2026-12-31 | Classes: each feature with a capital and then small letters, Trace and not TRACE | #333 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
