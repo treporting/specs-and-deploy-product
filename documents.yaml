@@ -13,9 +13,9 @@ documents:
 - name: requirements/user-needs.md
   type: explanation
   level: r1
-  object_version: '14.1.1'
-  object_hash: '8ad4b69'
-  status: approved
+  object_version: '15.1.1'
+  object_hash: '9b8b88e'
+  status: draft
   verification_method: [review]
 - name: requirements/system-requirements.md
   type: explanation
