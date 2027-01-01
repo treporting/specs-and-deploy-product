@@ -662,3 +662,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 86.1.1 | 2026-12-30 | ARC_353: each file a work product on the level d1, what it holds on the level of its paths | #341 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 87.1.1 | 2027-01-01 | ARC_353: each file a work product on the level of its paths, of the kind of that level, on d1 where no other level names it | trace#632 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 88.1.1 | 2027-01-01 | ARC_353: a file on d1 of the category its own type names, else the one the configuration names for its path, else Document | trace#638 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 89.1.1 | 2027-01-01 | ARC_20: d1 names categories by the paths of its files, in configuration.schema.json (ARC_353) | trace#638 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
