@@ -3255,11 +3255,13 @@ requirements:
   status: approved
   verification_method: [test]
 - object_key: ARC_353
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: trace/extractor
   interface: configuration customer - extractor-trace
   object_text: Write each file as a work product on the first level of the head but d1 whose paths name
-    its path, of the kind of that level. Write a file whose path no other level names on d1.
+    its path, of the kind of that level. Write a file whose path no other level names on d1. Give a
+    file on d1 the category its own type names. Give a file on d1 that names no type the category the
+    configuration names for its path. Give any other file on d1 the category Document.
   source_ids: [SYS_15@1.2.1]
   priority: 'medium'
   safety: ''

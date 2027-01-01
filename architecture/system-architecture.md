@@ -304,7 +304,8 @@ libraries it delivers (ARC_79), and it is checked against the data of its system
 the files of the repository outside that folder. Each level of its head names the paths of its files.
 Each file is a work product on the level whose paths match it, and of the kind of that level, e.g.
 the yaml of the software requirements. A file whose path no other level names is a work product on
-d1, e.g. a README.md (ARC_353).
+d1, e.g. a README.md. A file on d1 has the category its own type names, e.g. a review result;
+where it names none, the category the configuration names for its path, else Document (ARC_353).
 
 **Figure ways** - the ways of the data of every system, file-based or attribute-based: to
 reporter-connector, and into the storage, with converter-trace where they are converted
@@ -660,3 +661,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 85.1.1 | 2026-12-30 | ARC_323: PUT /import/code/coverage, the coverage of code written already, once the coverage report is read | #337 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 86.1.1 | 2026-12-30 | ARC_353: each file a work product on the level d1, what it holds on the level of its paths | #341 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 87.1.1 | 2027-01-01 | ARC_353: each file a work product on the level of its paths, of the kind of that level, on d1 where no other level names it | trace#632 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 88.1.1 | 2027-01-01 | ARC_353: a file on d1 of the category its own type names, else the one the configuration names for its path, else Document | trace#638 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
