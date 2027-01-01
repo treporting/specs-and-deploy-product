@@ -231,6 +231,31 @@
             },
             "description": "the files of the level, each a pattern of the path from the folder of the lproject, e.g. testcases/software.yaml, *_test.go or *!(_test).go: a pattern without / matches the name of a file in any folder, !(...) anything but what it holds; left out where the level holds no files (ARC_353)"
           },
+          "categories": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["category", "paths"],
+              "additionalProperties": false,
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "paths": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "description": "on d1 only: the category of a file on d1 whose own type names none, by the paths of its files, in the form of paths, e.g. Verificationresult for verifications/*.jpg; left out, such a file is a Document (ARC_353)"
+          },
           "verification_method": {
             "type": "boolean",
             "default": true,
