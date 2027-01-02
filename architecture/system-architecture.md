@@ -304,8 +304,9 @@ libraries it delivers (ARC_79), and it is checked against the data of its system
 the files of the repository outside that folder. Each level of its head names the paths of its files.
 Each file is a work product on the level whose paths match it, and of the kind of that level, e.g.
 the yaml of the software requirements. A file whose path no other level names is a work product on
-d1, e.g. a README.md. A file on d1 has the category its own type names, e.g. a review result;
-where it names none, the category the configuration names for its path, else Document (ARC_353).
+d1, e.g. a README.md. A file on d1 has the category its own type names, e.g. a review result.
+Any other file has the category its level names for its path. Else it has the kind of its level.
+On d1 that is Document (ARC_353).
 
 **Figure ways** - the ways of the data of every system, file-based or attribute-based: to
 reporter-connector, and into the storage, with converter-trace where they are converted
@@ -663,3 +664,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 87.1.1 | 2027-01-01 | ARC_353: each file a work product on the level of its paths, of the kind of that level, on d1 where no other level names it | trace#632 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 88.1.1 | 2027-01-01 | ARC_353: a file on d1 of the category its own type names, else the one the configuration names for its path, else Document | trace#638 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 89.1.1 | 2027-01-01 | ARC_20: d1 names categories by the paths of its files, in configuration.schema.json (ARC_353) | trace#638 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 90.1.1 | 2027-01-02 | ARC_353, ARC_20: every level names categories by the paths of its files. | trace#638 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

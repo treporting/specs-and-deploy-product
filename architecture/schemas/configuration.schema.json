@@ -254,7 +254,7 @@
                 }
               }
             },
-            "description": "on d1 only: the category of a file on d1 whose own type names none, by the paths of its files, in the form of paths, e.g. Verificationresult for verifications/*.jpg; left out, such a file is a Document (ARC_353)"
+            "description": "The categories of the files of the level. Each names its files by their paths. E.g. sc1 names *.yml under Configuration. Left out, a file is of the kind of its level (ARC_353)."
           },
           "verification_method": {
             "type": "boolean",
