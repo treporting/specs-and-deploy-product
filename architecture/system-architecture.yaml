@@ -3268,6 +3268,18 @@ requirements:
   safety: ''
   status: approved
   verification_method: [test]
+- object_key: ARC_354
+  object_version: '1.1.1'
+  component: trace/extractor
+  interface: information storage-trace - extractor-trace
+  object_text: Give each work product a name of its own, derived from its file. Take the name from what
+    the file holds where it has a title, e.g. the first heading of a Markdown file. Take it from the
+    file name with its extension otherwise. Keep the path of the file as read beside the name.
+  source_ids: [SYS_15@1.2.1, SYS_68@2.2.1]
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method: [test]
 elements:
 - object_key: ARC_1
   object_version: '1.4.1'
