@@ -665,3 +665,4 @@ and their `component` in [system-architecture.yaml](system-architecture.yaml).
 | 88.1.1 | 2027-01-01 | ARC_353: a file on d1 of the category its own type names, else the one the configuration names for its path, else Document | trace#638 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 89.1.1 | 2027-01-01 | ARC_20: d1 names categories by the paths of its files, in configuration.schema.json (ARC_353) | trace#638 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 90.1.1 | 2027-01-02 | ARC_353, ARC_20: every level names categories by the paths of its files. | trace#638 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 91.1.1 | 2027-01-02 | ARC_353: a Markdown file is named by its first heading, any other file by its file name with its extension. | trace#634 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
